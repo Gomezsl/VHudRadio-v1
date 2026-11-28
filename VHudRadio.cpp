@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.102-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.103-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.102-beta"
+#define VHUDRADIO_VERSION "1.9.103-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -1460,6 +1460,94 @@ static bool g_swapHooked = false;
 static void UT_DrawFallback(const char* tag);
 // v1: reproductor de User Tracks propio (minimp3 + OpenSL). Se incluye aqui
 // porque usa las globales de arriba (g_startTrack, g_userPause, g_inVehicle...).
+// ---- v1.9.103: VIGILANTE DE CONGELAMIENTOS (solo REGISTRA; no cambia nada del juego) ----
+// Un telefono (el de la persona a la que el juego se le congela al abrir la rueda, sin
+// cerrarse) no deja rastro en el log: el hilo del juego queda bloqueado y no puede escribir.
+// Aqui cada paso importante del cuadro anota un numero (DBG_STEP) y un hilo aparte, que SI
+// sigue vivo, avisa en el log si pasan 3 s sin cuadros: dice en que paso se quedo el juego y
+// el estado de todos los hilos (S = durmiendo/esperando, R = ejecutando, D = esperando al
+// driver o al disco). Con eso se ve si es un bloqueo de GL, de audio, de SAUtils o del juego.
+#include <atomic>
+#include <dirent.h>
+#include <time.h>  // v1.9.103 (Titi): nanosleep/timespec del vigilante
+static std::atomic<int> g_dbgStep{0};
+static std::atomic<unsigned> g_dbgFrames{0};
+#define DBG_STEP(n) g_dbgStep.store((n), std::memory_order_relaxed)
+static const char* DbgStepName(int n) {
+    switch (n) {
+        case 1: return "Swap: antes de DrawFrame";
+        case 2: return "DrawFrame: SAUtilsRegisterSettings";
+        case 3: return "DrawFrame: antes de NativeWheelUpdate (boton nativo SAUtils)";
+        case 4: return "DrawFrame: despues de NativeWheelUpdate";
+        case 5: return "DrawFrame: DrawButtonGL (solo boton)";
+        case 6: return "DrawFrame: ImGui NewFrame";
+        case 7: return "DrawFrame: DrawWheel / DrawPopup";
+        case 8: return "DrawFrame: DrawSettings / DrawTrackList";
+        case 9: return "DrawFrame: ImGui Render + RenderDrawData";
+        case 10: return "Swap: despues de DrawFrame (antes de UT_Frame)";
+        case 11: return "Swap: antes de eglSwapBuffers original";
+        case 12: return "Swap: cuadro terminado";
+        case 30: return "ToggleWheel: inicio";
+        default: return "?";
+    }
+}
+static void DbgThreads() {
+    DIR* d = opendir("/proc/self/task");
+    if (!d) { Log("[watchdog] no se pudo leer /proc/self/task"); return; }
+    int n = 0;
+    while (struct dirent* e = readdir(d)) {
+        if (e->d_name[0] < '0' || e->d_name[0] > '9') continue;
+        char p[320], name[32] = "?", wch[64] = "";
+        char st = '?';
+        snprintf(p, sizeof p, "/proc/self/task/%s/stat", e->d_name);
+        FILE* f = fopen(p, "r");
+        if (f) {
+            char buf[512]; size_t k = fread(buf, 1, sizeof buf - 1, f); fclose(f); buf[k] = 0;
+            char* a = strchr(buf, '('); char* b = strrchr(buf, ')');
+            if (a && b && b > a) {
+                size_t L = (size_t)(b - a - 1); if (L > 31) L = 31;
+                memcpy(name, a + 1, L); name[L] = 0;
+                if (b[1] == ' ') st = b[2];
+            }
+        }
+        snprintf(p, sizeof p, "/proc/self/task/%s/wchan", e->d_name);
+        f = fopen(p, "r");
+        if (f) { size_t k = fread(wch, 1, sizeof wch - 1, f); fclose(f); wch[k] = 0; }
+        Log("[watchdog]   hilo %s \"%s\" estado=%c wchan=%s", e->d_name, name, st, wch[0] ? wch : "-");
+        if (++n >= 60) break;
+    }
+    closedir(d);
+}
+static void DbgWatchdog() {
+    unsigned last = 0; int still = 0; int reports = 0;
+    for (;;) {
+        struct timespec ts = {0, 500 * 1000 * 1000};
+        nanosleep(&ts, nullptr);
+        unsigned f = g_dbgFrames.load(std::memory_order_relaxed);
+        if (f != last) {
+            if (still >= 6) Log("[watchdog] los cuadros se reanudaron tras %.1f s", still * 0.5);
+            last = f; still = 0; continue;
+        }
+        if (f == 0) continue;  // aun no hay cuadros (carga inicial)
+        still++;
+        if (still == 6 || (still > 6 && (still - 6) % 20 == 0)) {  // a los 3 s y luego cada 10 s
+            if (reports++ >= 5) continue;
+            int s = g_dbgStep.load(std::memory_order_relaxed);
+            Log("[watchdog] SIN CUADROS hace %.1f s: paso=%d (%s) cuadros=%u rueda=%d pausa=%d",
+                still * 0.5, s, DbgStepName(s), f, g_open ? 1 : 0, g_paused ? 1 : 0);
+            DbgThreads();
+        }
+    }
+}
+// Anota desde que hilos se llama al eglSwapBuffers enganchado (si llega desde mas de un
+// hilo, DrawFrame podria estar dibujando con un contexto GL que no es el del juego).
+static void DbgSwapThread() {
+    static int tids[4] = {0, 0, 0, 0}; static int nt = 0;
+    int tid = (int)syscall(SYS_gettid);
+    for (int i = 0; i < nt; i++) if (tids[i] == tid) return;
+    if (nt < 4) { tids[nt++] = tid; Log("[dbg] eglSwapBuffers enganchado llamado desde el hilo tid=%d (hilos distintos vistos: %d)", tid, nt); }
+}
+
 #include "UserTracks.h"
 // v1.9.96: guarda del destructor de env-map de vehiculos personalizados.
 // El juego muere al salir (RwEngineStop -> RpClumpDestroy -> RpMaterialDestroy
@@ -1479,7 +1567,15 @@ static void EnvMatDtor_hook(void* data, int a, int b) {
     if (base) {
         void* const* g = (void* const*)(base + 0x84B558);
         void* p = *g;
-        if (!p || !*(void* const*)p) return;  // global desmontado: sin limpieza
+        if (!p || !*(void* const*)p) {
+            static int nSkip = 0;  // v1.9.103 (Titi): diagnostico de congelamiento al salir
+            if (++nSkip <= 5) Log("[dtor] env-map: salto #%d (global nulo)", nSkip);
+            return;  // global desmontado: sin limpieza
+        }
+    }
+    {
+        static int nOrig = 0;  // v1.9.103 (Titi): diagnostico de congelamiento al salir
+        if (++nOrig <= 5) Log("[dtor] env-map: original #%d", nOrig);
     }
     if (EnvMatDtor_orig) EnvMatDtor_orig(data, a, b);
 }
@@ -1495,7 +1591,15 @@ static void MatFXDtor_hook(void* data, int a, int b) {
     if (base) {
         void* const* g = (void* const*)(base + 0x84DEB8);
         void* p = *g;
-        if (!p || !*(void* const*)((uintptr_t)p + 8)) return;  // lista MatFX desmontada
+        if (!p || !*(void* const*)((uintptr_t)p + 8)) {
+            static int nSkip = 0;  // v1.9.103 (Titi): diagnostico de congelamiento al salir
+            if (++nSkip <= 5) Log("[dtor] MatFX: salto #%d (lista nula)", nSkip);
+            return;  // lista MatFX desmontada
+        }
+    }
+    {
+        static int nOrig = 0;  // v1.9.103 (Titi): diagnostico de congelamiento al salir
+        if (++nOrig <= 5) Log("[dtor] MatFX: original #%d", nOrig);
     }
     if (MatFXDtor_orig) MatFXDtor_orig(data, a, b);
 }
@@ -2717,6 +2821,7 @@ static void RefreshCurrent() {
 // por DOS caminos a la vez (widget 7 y zona tactil) y sin esto la abriria y la
 // cerraria en el mismo instante.
 static void ToggleWheel(const char* why) {
+    DBG_STEP(30);
     static auto lastToggle = std::chrono::steady_clock::now() - std::chrono::seconds(5);
     auto now = std::chrono::steady_clock::now();
     if (now - lastToggle < std::chrono::milliseconds(600)) return;
@@ -5563,6 +5668,7 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     // cuadro era el unico codigo ajeno del camino de pausa. El volumen
     // sigue funcionando: SA_OnVolChanged lo guarda en el INI al cerrar
     // Ajustes. El panel propio no se toca mientras hay pausa.
+    DBG_STEP(2);
     SAUtilsRegisterSettings();
     // v2.59: cambio de estacion aplazado (modoCambio=1): 3 cuadros despues
     // de cerrar la rueda, sin UI ni camara lenta.
@@ -5958,10 +6064,13 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     // v1.9.63: boton nativo de la rueda (widget del juego via SAUtils):
     // se crea/mueve/muestra aqui, antes de decidir que dibujar, para que
     // el widget este en su sitio cuando el juego dibuje los botones.
+    DBG_STEP(3);
     NativeWheelUpdate((float)w, (float)h);
+    DBG_STEP(4);
     bool onlyButton = g_inVehicle && !g_paused && !g_open && !g_preview && !g_settings && !g_trackList && !g_wheelClosing && g_hasRadio && g_cfg.botonVisible;
     if (onlyButton && g_inited) {
         // v2.33: solo el boton -> OpenGL directo, sin cuadro ImGui.
+        DBG_STEP(5);
         if (!DrawButtonGL((float)w, (float)h)) {
             // Si el dibujo GL fallo, volver a ImGui para que el boton se vea.
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -5983,20 +6092,31 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
         // v2.49: en el primer cuadro del panel el raton va limpio (sin el clic
         // que lo abrio): asi ese clic no activa una barra o un boton del panel.
         if (g_panelJustOpened) { io.AddMouseButtonEvent(0, false); io.AddMousePosEvent(-FLT_MAX, -FLT_MAX); }
+        DBG_STEP(6);
         ImGui_ImplOpenGL3_NewFrame(); ImGui::NewFrame();
+        DBG_STEP(7);
         if (g_inVehicle && !g_paused) DrawWheel((float)w, (float)h);
         if (g_inVehicle && !g_paused) DrawPopup((float)w, (float)h);  // v1.9.73: aviso de emisora
+        DBG_STEP(8);
         if (g_settings && !g_paused) DrawSettings((float)w, (float)h);
         if (g_trackList && !g_paused) DrawTrackList((float)w, (float)h);
+        DBG_STEP(9);
         ImGui::Render(); ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     }
     g_panelJustOpened = false;  // v2.48: el reseteo de apertura solo vale para el primer cuadro
 }
 
 static EGLBoolean Swap_hook(EGLDisplay d, EGLSurface s) {
+    DbgSwapThread();  // v1.9.103
+    DBG_STEP(1);
     DrawFrame(d, s);
+    DBG_STEP(10);
     UT_Frame();  // v1: reproductor de User Tracks propio (pausa/reanuda/para)
-    return Swap_orig(d, s);
+    DBG_STEP(11);
+    EGLBoolean r = Swap_orig(d, s);
+    DBG_STEP(12);
+    g_dbgFrames.fetch_add(1, std::memory_order_relaxed);  // v1.9.103: el vigilante cuenta cuadros
+    return r;
 }
 
 // v1.9.90: respaldo de dibujo cuando eglSwapBuffers no se pudo enganchar
@@ -6066,6 +6186,7 @@ extern "C" void OnModLoad() {
     LoadHornPos();
     Log("  centro del claxon: (%.3f, %.3f)", g_hornCx, g_hornCy);
     Log("== VHud Radio Wheel %s cargado ==", VHUDRADIO_VERSION);
+    std::thread(DbgWatchdog).detach();  // v1.9.103: vigilante de congelamientos
 
     void* h = aml->GetLibHandle("libGTASA.so");
     #define SYM(var, name) do { *(void**)&var = (void*)aml->GetSym(h, name); Log("  %s %s", var ? "ok    " : "FALTA " , name); } while (0)
