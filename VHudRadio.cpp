@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.103-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.104-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.103-beta"
+#define VHUDRADIO_VERSION "1.9.104-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -4107,6 +4107,12 @@ static bool DrawButtonGL(float W, float H) {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    // v1.9.104 (Titi): FSR/ZyZGfx (y cualquier mod que cambie el viewport)
+    // deja el viewport en el tamano del render target (1806x810) y la
+    // proyeccion de arriba asume W x H de pantalla (2408x1080): el boton
+    // salia al 75% de tamano y desplazado. Fijar el viewport a pantalla
+    // completa antes de dibujar; al final se restaura el guardado (vp).
+    glViewport(0, 0, (GLsizei)W, (GLsizei)H);
     if (g_glBtnUseVAO) g_pBindVA(g_glBtnVAO);
     else {
         glBindBuffer(GL_ARRAY_BUFFER, g_glBtnVBO);
