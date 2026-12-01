@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.106-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.107-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.106-beta"
+#define VHUDRADIO_VERSION "1.9.107-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -3967,8 +3967,15 @@ static void WheelBtnGeom(float W, float H, ImVec2& wp, float& ws) {
     if (g_cfg.btnRuedaX >= 0.0f && g_cfg.btnRuedaY >= 0.0f) {
         wx = g_cfg.btnRuedaX * W; wy = g_cfg.btnRuedaY * H;
     } else {
+        // 1.9.107: el ancla por defecto es la posicion POR DEFECTO del
+        // flotante (abajo a la derecha), NO su posicion guardada en vivo:
+        // antes el boton de la rueda seguia al flotante (al mover u ocultar
+        // el flotante, la rueda se movia con el y parecia reiniciarse).
+        // Con posicion propia guardada (btnRuedaX/Y >= 0) no cambia nada.
+        float defBs = BtnSize(H);
+        float defX = W - defBs * 1.15f, defY = H * 0.86f;  // igual que BtnPos con btnX/btnY = -1
         float gap = H * 0.03f;  // 1.9.106: separacion clara de la pastilla (la 0.012 la dejaba pegada)
-        wx = ip.x; wy = ip.y - ws - gap;
+        wx = defX; wy = defY - ws - gap;
     }
     if (wy < 0.0f) wy = 0.0f;
     if (wy + ws > H) wy = H - ws;
@@ -4836,6 +4843,12 @@ static bool DrawButtonGL(float W, float H) {
     float pulseF = LogoPulseF();
     float pillOp = opF * pillA * enterF;  // opacidad de la pastilla
     float logoA = opF * (pillA > 0.5f ? pillA : 0.5f);  // el logo queda al 50% en reposo
+    // 1.9.107 (2.0.6): con el boton flotante oculto, la pastilla y el logo no
+    // se dibujan (opacidad 0), pero el boton de la rueda SI (opRuedaF es
+    // independiente): asi DrawButtonGL puede correr como respaldo cuando no
+    // hay boton nativo, sin resucitar el flotante que Daniel oculto. El aviso
+    // de emisora (popup) no usa pillOp/logoA y sigue saliendo.
+    if (!g_cfg.botonVisible) { pillOp = 0.0f; logoA = 0.0f; }
     float pillDy = (1.0f - enterF) * H * 0.02f;  // la pastilla entra desde abajo
     // Temblor del logo si esta bloqueado y se intento mover (candado).
     float shakeX = 0.0f;
@@ -5824,6 +5837,10 @@ static void DrawWheel(float W, float H) {
     // abajo y tocaba las emisoras de abajo. Se calcula donde termina el
     // ultimo elemento y se sube todo el bloque la mitad del exceso, para que
     // el centro del bloque quede en c.y.
+    // 1.9.107: barra de progreso en la 12 (el reproductor propio ya expone
+    // posicion/duracion con UT_TrackProgressFrac). -1 = sin barra (sin pista
+    // sonando o duracion desconocida: la tarjeta queda como antes).
+    float utProgFrac = showTrack ? UT_TrackProgressFrac() : -1.0f;
     float vShift = 0.0f;
     {
         float blockTopY = c.y - nsz.y * 0.5f + nameDy;
@@ -5848,9 +5865,10 @@ static void DrawWheel(float W, float H) {
             }
             float artY0 = ty0 + tSize0 + H * 0.004f;
             if (showTrack) {
-                // v1: sin barra de progreso (el reproductor propio no
-                // expone posicion/duracion a la UI).
+                // 1.9.107: con barra de progreso, el contenido baja progY +
+                // barH (igual que al dibujar abajo); sin barra, como antes.
                 float bot0 = hasArt0 ? artY0 + aSize0 : ty0 + tSize0;
+                if (utProgFrac >= 0.0f) bot0 = artY0 + (hasArt0 ? aSize0 + H * 0.006f : H * 0.002f) + H * 0.007f;
                 float cardBot0 = bot0 + H * 0.010f;
                 float rowY0 = cardBot0 + H * 0.012f;
                 ImVec2 ltsz0 = font->CalcTextSizeA(H * 0.02f, FLT_MAX, 0.0f, S(STR_TL_BTN), nullptr);
@@ -5878,9 +5896,7 @@ static void DrawWheel(float W, float H) {
         // artista dentro de un rectangulo redondeado oscuro con borde claro,
         // y debajo la fila < + [Lista de canciones] + > en circulos con
         // BORDE (no rellenos: el circulo relleno de la 2.0.10 arruinaba el
-        // diseno). v1: sin barra de progreso (el reproductor propio no
-        // expone posicion/duracion) y sin pastilla detras del titulo: el
-        // titulo va dentro de la tarjeta.
+        // diseno). v1: sin pastilla detras del titulo: el titulo va dentro de la tarjeta.
         static std::string trkName, trkArtist, trkTitle;
         trkName = UT_TrackDisplayName();
         {
@@ -5888,10 +5904,9 @@ static void DrawWheel(float W, float H) {
             SplitArtistTitle(trkName.c_str(), a, sizeof a, t, sizeof t);
             trkArtist = a; trkTitle = t;
         }
-        // v1: sin barra de progreso (el reproductor propio no expone
-        // posicion/duracion a la UI; las funciones del juego leerian el
-        // stream nativo, que esta silenciado en la 12).
-        float progFrac = -1.0f;
+        // 1.9.107: barra de progreso del reproductor propio (UT_TrackProgressFrac;
+        // NO las funciones del juego: leerian el stream nativo, silenciado en la 12).
+        float progFrac = utProgFrac;
         float barW = H * 0.34f;
         float barL = c.x - barW * 0.5f, barR = c.x + barW * 0.5f;
         // Texto con marquesina centrado en [barL, barR] (si cabe, centrado).
@@ -6503,6 +6518,7 @@ static void DrawTrackList(float W, float H) {
     ImGui::InputTextWithHint("##buscar", S(STR_TL_SEARCH), s_search, sizeof s_search);
     ImGui::PopStyleVar(2);
     ImGui::PopStyleColor(3);
+    bool searchActive = ImGui::IsItemActive();  // 1.9.107: foco del buscador (diagnostico del teclado en pantalla; se registra abajo, con los resultados)
     {
         ImVec2 bMin = ImGui::GetItemRectMin();
         ImVec2 bSz = ImGui::GetItemRectSize();
@@ -6526,6 +6542,21 @@ static void DrawTrackList(float W, float H) {
         std::string low = base;
         for (char& ch : low) if (ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
         if (low.find(q) != std::string::npos) vis.push_back(i);
+    }
+    // 1.9.107: diagnostico del buscador (Daniel: no funciona con el teclado
+    // en pantalla ImGuiKeyboard): registrar cuando el campo toma foco y
+    // cuando cambia el texto, para ver en el log si el toque lo enfoca y si
+    // le llegan letras. El filtro de arriba ya funciona (substring sin
+    // distinguir mayusculas); si el foco llega pero el texto no cambia, el
+    // teclado no esta inyectando en este InputText.
+    {
+        static bool searchWasActive = false;
+        static std::string searchLast = "";
+        if (searchActive && !searchWasActive) Log("buscador: foco (teclado en pantalla deberia aparecer)");
+        if (!searchActive && searchWasActive) Log("buscador: sin foco");
+        searchWasActive = searchActive;
+        if (searchActive && searchLast != s_search) { searchLast = s_search; Log("buscador: texto=\"%s\" (%d resultados)", s_search, (int)vis.size()); }
+        if (!searchActive) searchLast = "";
     }
     // --- Lista (scroll tactil + inercia, como antes) ---
     float footH = ImGui::GetTextLineHeight() + ImGui::GetStyle().ItemSpacing.y;
@@ -6983,7 +7014,7 @@ static void DrawSettings(float W, float H) {
         if (PanelSlider(S(STR_BTN_RUEDA_OPAC), &g_cfg.btnRuedaOpac, 10, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
         {
             bool btnVis = g_cfg.botonVisible != 0;
-            if (PanelSwitch(S(STR_BOTONVIS), &btnVis, H)) { g_cfg.botonVisible = btnVis ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.botonVisible ? "visible" : "oculto"); }
+            if (PanelSwitch(S(STR_BOTONVIS), &btnVis, H)) { g_cfg.botonVisible = btnVis ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s (flotante=%.2f,%.2f rueda=%.2f,%.2f)", g_cfg.botonVisible ? "visible" : "oculto", g_cfg.btnX, g_cfg.btnY, g_cfg.btnRuedaX, g_cfg.btnRuedaY); }  // 1.9.107: posiciones guardadas al ocultar/mostrar (verificar que no se reinician)
             bool bloq = g_cfg.btnBloq != 0;
             if (PanelSwitch(S(STR_BTN_LOCK), &bloq, H)) { g_cfg.btnBloq = bloq ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.btnBloq ? "bloqueado" : "libre"); }
             bool bloqR = g_cfg.btnRuedaBloq != 0;
@@ -7193,22 +7224,36 @@ static bool IsMapped(const void* p) {
 // dos veces por cada doble toque al claxon: por el boton 7 y por la zona)
 // v1.9.54: LogBlocked eliminado (el claxon ya no abre la rueda).
 static bool VehicleHasRadio(void* veh) {
-    if (!veh || !IsMapped(veh)) { Log("  radio: sin vehiculo, asumo radio"); return true; }
-    if (!IsMapped((char*)veh + 0x32)) { Log("  radio: modelo no mapeado, asumo radio"); return true; }
-    uint16_t modelId = *(uint16_t*)((char*)veh + 0x32);
-    if (modelId < 400 || modelId > 611) { Log("  radio: modelo=%u fuera de rango, asumo radio", (unsigned)modelId); return true; }
-    bool noRadio = false;
-    switch (modelId) {
-        case 481: case 509: case 510:  // bicis: BMX, Bike, Mountain Bike
-        case 407: case 416: case 427: case 432: case 433: case 490: case 497: case 523: case 528: case 544:  // emergencia: bomberos, ambulancia, Enforcer, Rhino, Barracks, FBI Rancher, Police Maverick, HPV1000, FBI Truck, Firetruck LA
-        case 596: case 597: case 598: case 599: case 601:  // patrullas LSPD/SFPD/LVPD/Ranger + S.W.A.T.
-        case 441: case 449: case 457: case 464: case 465: case 485: case 501: case 530: case 531: case 532:  // especiales/trabajo: RC Bandit, Tram, Caddy, RC Baron, RC Raider, Baggage, RC Goblin, Forklift, Tractor, Combine
-        case 537: case 538: case 539: case 564: case 568: case 571: case 572: case 583: case 594:  // especiales/RC: Freight, Streak, Vortex, RC Tiger, Bandito, Kart, Mower, Tug, RC Cam
-            noRadio = true; break;
-        default: break;
+    // 1.9.107 (2.0.5): se llama cada cuadro: el log solo cuando cambia el
+    // modelo o el resultado, para no inundar el log (antes se logueaba
+    // siempre). modelo=0 con tieneRadio=1 = no se pudo leer el modelo
+    // (fail-open: se asume radio).
+    static uint16_t lm = 0; static int lh = -1;
+    bool has = true;
+    uint16_t modelId = 0;
+    if (!veh || !IsMapped(veh)) { /* sin vehiculo: asumo radio */ }
+    else if (!IsMapped((char*)veh + 0x32)) { /* modelo no mapeado: asumo radio */ }
+    else {
+        modelId = *(uint16_t*)((char*)veh + 0x32);
+        if (modelId >= 400 && modelId <= 611) {
+            bool noRadio = false;
+            switch (modelId) {
+                case 481: case 509: case 510:  // bicis: BMX, Bike, Mountain Bike
+                case 407: case 416: case 427: case 432: case 433: case 490: case 497: case 523: case 528: case 544:  // emergencia: bomberos, ambulancia, Enforcer, Rhino, Barracks, FBI Rancher, Police Maverick, HPV1000, FBI Truck, Firetruck LA
+                case 596: case 597: case 598: case 599: case 601:  // patrullas LSPD/SFPD/LVPD/Ranger + S.W.A.T.
+                case 441: case 449: case 457: case 464: case 465: case 485: case 501: case 530: case 531: case 532:  // especiales/trabajo: RC Bandit, Tram, Caddy, RC Baron, RC Raider, Baggage, RC Goblin, Forklift, Tractor, Combine
+                case 537: case 538: case 539: case 564: case 568: case 571: case 572: case 583: case 594:  // especiales/RC: Freight, Streak, Vortex, RC Tiger, Bandito, Kart, Mower, Tug, RC Cam
+                    noRadio = true; break;
+                default: break;
+            }
+            has = !noRadio;
+        }
     }
-    Log("  vehiculo: modelo=%u tieneRadio=%d", (unsigned)modelId, noRadio ? 0 : 1);
-    return !noRadio;
+    if (modelId != lm || (has ? 1 : 0) != lh) {
+        lm = modelId; lh = has ? 1 : 0;
+        Log("  vehiculo: modelo=%u tieneRadio=%d", (unsigned)modelId, has ? 1 : 0);
+    }
+    return has;
 }
 // v2.51: HexDump eliminado (solo lo usaban el volcado del vehiculo y el escaneo ptrCand).
 // v1.9.73: aviso de emisora en el cuadro ImGui (rueda/panel/lista abiertos).
@@ -7244,6 +7289,25 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     // jugador esta en vehiculo (sin esto no se distingue "no corre" de
     // "corre pero a pie").
     { static int tick = 0; if ((++tick % 600) == 0) Log("  diag DrawFrame vivo: inited=%d vehiculo=%d radio=%d", g_inited ? 1 : 0, g_inVehicle ? 1 : 0, g_hasRadio ? 1 : 0); }
+    // 1.9.107: al reentrar al juego con la rueda/panel/lista abiertos (se
+    // cerro el juego con la rueda abierta): si pasaron mas de 5 s sin
+    // cuadros, el juego estuvo en segundo plano o suspendido y la transicion
+    // de pausa se perdio (DrawFrame no corre en segundo plano). Cerrar la UI
+    // al reanudar; la emisora y la musica no se tocan. 5 s para no cerrar la
+    // rueda en un tiron de disco (Jon_sam: hasta 4.5 s y el juego se recupera solo).
+    {
+        static std::chrono::steady_clock::time_point lastDrawAt{};
+        auto nowDraw = std::chrono::steady_clock::now();
+        if (lastDrawAt.time_since_epoch().count() == 0) lastDrawAt = nowDraw;
+        float gapSec = std::chrono::duration<float>(nowDraw - lastDrawAt).count();
+        lastDrawAt = nowDraw;
+        if (gapSec > 5.0f && (g_open || g_preview || g_trackList || g_settings || g_wheelClosing)) {
+            if (g_settings) { g_settings = false; g_cfgDirty = false; SaveCfg(); }
+            g_open = false; g_preview = false; g_trackList = false; g_wheelClosing = false;
+            g_btnDrag = false; g_wheelBtnDown = false; g_wheelTouch = false; g_trackBtn = 0; g_listBtnTap = false; g_wheelCenterTap = false;
+            Log("reanudar: rueda/panel/lista cerrados (hueco de %.1f s sin cuadros)", gapSec);
+        }
+    }
     // v1: durante la pantalla de carga no hacer nada (ni leer el vehiculo ni
     // dibujar): el juego esta cargando texturas y la rueda/boton no se ven.
     // ut_loadingActive es CLoadingScreen::m_bActive (resuelto en UT_InstallHooks).
@@ -7274,16 +7338,19 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     void* veh = FindPlayerVehicle ? FindPlayerVehicle(-1, false) : nullptr;
     bool wasInVehicle = g_inVehicle;
     g_inVehicle = veh != nullptr;
-    // v2.14: radio por modelo, UNA VEZ por vehiculo (no cada frame: asi no
-    // parpadea como el rid en la v2.11). Fail-open dentro de VehicleHasRadio.
-    {
-        static void* lastVehRadio = nullptr;
-        if (!g_inVehicle) { lastVehRadio = nullptr; g_hasRadio = true; }
-        else if (veh != lastVehRadio) {
-            lastVehRadio = veh;
-            g_hasRadio = VehicleHasRadio(veh);
-            if (!g_hasRadio) g_open = false;  // rueda cerrada si no tiene radio
-        }
+    // v2.14: radio por modelo, recalculada CADA CUADRO (2.0.5, port de JPatch).
+    // La 1.9.106 la cacheaba UNA VEZ por puntero de vehiculo (lastVehRadio):
+    // al reanudar una partida guardada, el juego reusa la misma direccion
+    // de la piscina de vehiculos para el siguiente auto; el puntero no
+    // cambiaba, g_hasRadio se quedaba en falso (de la patrulla) y el boton
+    // no salia en ningun auto (Daniel, 2026-11-29, en JPatch). Leer el modelo
+    // (veh+0x32) y la lista es barato por cuadro, y ya no hay estado que se
+    // quede viejo al cargar o reanudar. (El parpadeo del rid de la v2.11 no
+    // aplica: esto usa la lista de modelos, no el rid.)
+    if (!g_inVehicle) { g_hasRadio = true; }
+    else {
+        g_hasRadio = VehicleHasRadio(veh);
+        if (!g_hasRadio) g_open = false;  // rueda cerrada si no tiene radio
     }
     // v2.51: el escaneo ptrCand y el volcado hex del vehiculo ya cumplieron
     // su funcion (encontraron la entidad de audio y m_nModelIndex en 0x32);
@@ -7304,9 +7371,13 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     // 2.0.12: al pausar se cierran rueda, panel y lista (asi no se bloquea
     // el menu de pausa por la camara lenta); la ralentizacion se restaura
     // sola al cerrar la rueda (g_open/g_wheelClosing a false).
-    if (g_paused && !wasPaused) {
+    // 1.9.107: cierre POR NIVEL, no solo en la transicion: al ir a segundo
+    // plano DrawFrame deja de correr y la transicion (g_paused && !wasPaused)
+    // se pierde; al volver, la rueda seguiria abierta. Los guardas internos
+    // hacen que solo actue una vez (g_settings/g_open pasan a false al cerrar).
+    if (g_paused) {
         if (g_settings) { g_settings = false; g_cfgDirty = false; SaveCfg(); Log("menu de pausa: panel cerrado (ajustes guardados)"); }
-        if (g_open || g_preview || g_trackList || g_wheelClosing) { g_open = false; g_preview = false; g_trackList = false; g_wheelClosing = false; g_btnDrag = false; g_wheelBtnDown = false; g_wheelTouch = false; g_trackBtn = 0; g_listBtnTap = false; g_wheelCenterTap = false; }
+        if (g_open || g_preview || g_trackList || g_wheelClosing) { g_open = false; g_preview = false; g_trackList = false; g_wheelClosing = false; g_btnDrag = false; g_wheelBtnDown = false; g_wheelTouch = false; g_trackBtn = 0; g_listBtnTap = false; g_wheelCenterTap = false; Log("menu de pausa: rueda/lista cerradas"); }
     }
     // v2.7: ralentizacion estilo GTA V - la v2.6 solo escribia los valores al
     // abrir/cerrar y el juego los borraba en el siguiente frame (el log decia
@@ -7672,7 +7743,7 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     DBG_STEP(3);
     NativeWheelUpdate((float)w, (float)h);
     DBG_STEP(4);
-    bool onlyButton = g_inVehicle && !g_paused && !g_open && !g_preview && !g_settings && !g_trackList && !g_wheelClosing && g_hasRadio && g_cfg.botonVisible;
+    bool onlyButton = g_inVehicle && !g_paused && !g_open && !g_preview && !g_settings && !g_trackList && !g_wheelClosing && g_hasRadio && (g_cfg.botonVisible || !NativeWheelActive());  // 1.9.107 (2.0.6): si no hay boton nativo (sin SAUtils, sin slot libre, fallo el icono o el juego borro el widget), el boton GL se dibuja aunque botonVisible=0: la rueda siempre tiene que poderse abrir; si no, "a veces la radio no funciona" (Rehan, 2.0.4). Con el nativo activo no cambia nada (el flotante oculto sigue sin dibujarse: DrawButtonGL pone pillOp/logoA a 0).
     if (onlyButton && g_inited) {
         // v2.33: solo el boton -> OpenGL directo, sin cuadro ImGui.
         DBG_STEP(5);

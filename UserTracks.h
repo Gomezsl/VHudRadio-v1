@@ -216,6 +216,25 @@ static bool ut_wantStop = false;             // el hilo pide parar (sin pistas d
 static bool ut_threadRunning = false;
 static pthread_t ut_thread;
 static char ut_curTrack[256] = "";           // basename de la pista actual
+// 1.9.107: progreso de la pista actual (barra en la rueda, emisora 12).
+// ut_decodedFrames cuenta los frames de salida (44100 Hz estereo) que el
+// decodificador escribio al anillo en la pista actual; ut_trackDurSec es su
+// duracion total en segundos (-1 = desconocida: sin barra). La posicion que
+// suena es lo decodificado menos lo que aun esta en el anillo y en la cola
+// de OpenSL (6 buffers x 20 ms). ut_decodedFrames lo escribe el hilo
+// decodificador y lo lee el hilo de dibujo (carrera benigna: solo la barra).
+static uint64_t ut_decodedFrames = 0;
+static double ut_trackDurSec = -1.0;
+static float UT_TrackProgressFrac() {
+    if (!ut_active || ut_trackDurSec <= 0.0) return -1.0f;
+    double totalFrames = ut_trackDurSec * (double)UT_OUT_RATE;
+    if (totalFrames <= 0.0) return -1.0f;
+    int64_t played = (int64_t)ut_decodedFrames - (int64_t)(ut_ring.avail() / 4) - (int64_t)(UT_NUM_BUFS * UT_BUF_FRAMES);
+    if (played < 0) played = 0;
+    float f = (float)((double)played / totalFrames);
+    if (f > 1.0f) f = 1.0f;
+    return f;
+}
 static int ut_underruns = 0;                 // callbacks cortos (ring vacio) desde el inicio
 static bool* ut_loadingActive = nullptr;     // CLoadingScreen::m_bActive (si resuelve)
 // v1.9.86 (Rehan): CHud::m_BigMessage+0x200 es el hueco 2 del mensaje grande
@@ -565,11 +584,17 @@ static int UT_ResampleFrame(const int16_t* pcm, int samples, int channels, int r
 static bool UT_WritePCM(const int16_t* pcm, int samples, int channels, int rate) {
     if (samples <= 0) return true;
     if (rate == UT_OUT_RATE && channels == UT_OUT_CH) {
-        return ut_ring.write((const uint8_t*)pcm, (size_t)samples * 2 * 2);
+        // 1.9.107: contar los frames escritos (barra de progreso).
+        if (!ut_ring.write((const uint8_t*)pcm, (size_t)samples * 2 * 2)) return false;
+        ut_decodedFrames += (uint64_t)samples;
+        return true;
     }
     int16_t outbuf[8192 * 2];
     int outSamples = UT_ResampleFrame(pcm, samples, channels, rate, outbuf, 8192);
-    if (outSamples > 0) return ut_ring.write((const uint8_t*)outbuf, (size_t)outSamples * 2 * 2);
+    if (outSamples > 0) {
+        if (!ut_ring.write((const uint8_t*)outbuf, (size_t)outSamples * 2 * 2)) return false;
+        ut_decodedFrames += (uint64_t)outSamples;
+    }
     return true;
 }
 
@@ -580,6 +605,10 @@ static bool UT_WritePCM(const int16_t* pcm, int samples, int channels, int rate)
 static int UT_DecodeMP3(const char* path) {
     FILE* f = fopen(path, "rb");
     if (!f) return -1;
+    // 1.9.107: duracion estimada para la barra (tamano / bitrate del primer
+    // frame; en VBR es aproximada, en CBR exacta; se limita a 0..1 al dibujar).
+    long mp3Size = 0;
+    { fseek(f, 0, SEEK_END); mp3Size = ftell(f); fseek(f, 0, SEEK_SET); }
     uint8_t inbuf[16384];
     mp3dec_t dec;
     mp3dec_init(&dec);
@@ -613,6 +642,9 @@ static int UT_DecodeMP3(const char* path) {
         }
         if (info.channels > 2) { rc = -1; break; }
         trackOk = true;
+        // 1.9.107: duracion estimada (una vez, con el primer frame valido).
+        if (ut_trackDurSec < 0.0 && info.bitrate_kbps > 0 && mp3Size > 0)
+            ut_trackDurSec = (double)mp3Size * 8.0 / ((double)info.bitrate_kbps * 1000.0);
         if (!UT_WritePCM(pcm, samples, info.channels, info.hz)) { rc = -1; break; }
     }
     fclose(f);
@@ -624,6 +656,7 @@ static int UT_DecodeWAV(const char* path) {
     drwav wav;
     if (!drwav_init_file(&wav, path, nullptr)) return -1;
     if (wav.channels > 2) { drwav_uninit(&wav); Log("UT: WAV con %d canales (solo mono/estereo): %s", (int)wav.channels, UT_Basename(path)); return -1; }
+    if (wav.sampleRate > 0) ut_trackDurSec = (double)wav.totalPCMFrameCount / (double)wav.sampleRate;  // 1.9.107: duracion exacta (barra)
     UT_ResampleReset();
     int16_t buf[1024 * 2];
     int rc = 0;
@@ -643,6 +676,7 @@ static int UT_DecodeOGG(const char* path) {
     stb_vorbis* v = stb_vorbis_open_filename(path, &error, nullptr);
     if (!v) return -1;
     stb_vorbis_info info = stb_vorbis_get_info(v);
+    if (info.sample_rate > 0) { int total = stb_vorbis_stream_length_in_samples(v); if (total > 0) ut_trackDurSec = (double)total / (double)info.sample_rate; }  // 1.9.107: duracion exacta (barra)
     UT_ResampleReset();
     int16_t buf[1024 * 2];
     int rc = 0;
@@ -662,6 +696,7 @@ static int UT_DecodeFLAC(const char* path) {
     drflac* f = drflac_open_file(path, nullptr);
     if (!f) return -1;
     if (f->channels > 2) { drflac_close(f); Log("UT: FLAC con %d canales (solo mono/estereo): %s", (int)f->channels, UT_Basename(path)); return -1; }
+    if (f->sampleRate > 0) ut_trackDurSec = (double)f->totalPCMFrameCount / (double)f->sampleRate;  // 1.9.107: duracion exacta (barra)
     UT_ResampleReset();
     int16_t buf[1024 * 2];
     int rc = 0;
@@ -692,6 +727,10 @@ typedef uint32_t (*BASS_ChannelGetData_t)(uint32_t, void*, uint32_t);
 typedef int (*BASS_ChannelGetInfo_t)(uint32_t, BASSChannelInfo*);
 typedef int (*BASS_StreamFree_t)(uint32_t);
 typedef int (*BASS_ErrorGetCode_t)();
+typedef uint64_t (*BASS_ChannelGetLength_t)(uint32_t, uint32_t);  // 1.9.107: duracion M4A (BASS_POS_BYTE = 0)
+typedef double (*BASS_ChannelBytes2Seconds_t)(uint32_t, uint64_t);
+static BASS_ChannelGetLength_t ut_BASS_ChannelGetLength = nullptr;  // opcional: sin el, solo falta la barra, el audio sigue igual
+static BASS_ChannelBytes2Seconds_t ut_BASS_ChannelBytes2Seconds = nullptr;
 static void* ut_bassLib = nullptr;
 static BASS_Init_t ut_BASS_Init = nullptr;
 static BASS_StreamCreateFile_t ut_BASS_StreamCreateFile = nullptr;
@@ -721,6 +760,10 @@ static bool UT_BassLoad() {
         int e = ut_BASS_ErrorGetCode();
         if (e != 14) { Log("UT: BASS_Init fallo (error %d: sin M4A)", e); return false; }
     }
+    // 1.9.107: duracion de M4A (opcional: si falta un simbolo, solo no hay
+    // barra en ese M4A; el audio no depende de ellos).
+    ut_BASS_ChannelGetLength = (BASS_ChannelGetLength_t)dlsym(ut_bassLib, "BASS_ChannelGetLength");
+    ut_BASS_ChannelBytes2Seconds = (BASS_ChannelBytes2Seconds_t)dlsym(ut_bassLib, "BASS_ChannelBytes2Seconds");
     ut_bassOk = true;
     Log("UT: BASS listo (M4A disponible)");
     return true;
@@ -734,6 +777,11 @@ static int UT_DecodeM4A(const char* path) {
         ut_BASS_StreamFree(stream);
         Log("UT: M4A con %d canales (solo mono/estereo): %s", (int)info.chans, UT_Basename(path));
         return -1;
+    }
+    // 1.9.107: duracion exacta del M4A (barra); si BASS no da los simbolos, queda -1 (sin barra, el audio sigue igual).
+    if (ut_BASS_ChannelGetLength && ut_BASS_ChannelBytes2Seconds) {
+        uint64_t blen = ut_BASS_ChannelGetLength(stream, 0);  // BASS_POS_BYTE
+        if (blen != (uint64_t)-1) { double d = ut_BASS_ChannelBytes2Seconds(stream, blen); if (d > 0.0) ut_trackDurSec = d; }
     }
     UT_ResampleReset();
     int16_t buf[1024 * 2];
@@ -754,6 +802,7 @@ static int UT_DecodeM4A(const char* path) {
 // Decodifica una pista completa. 0 = terminada, 1 = saltada, -1 = fallo.
 static int UT_DecodeTrack(const char* path) {
     snprintf(ut_curTrack, sizeof ut_curTrack, "%s", UT_Basename(path));
+    ut_decodedFrames = 0; ut_trackDurSec = -1.0;  // 1.9.107: progreso de la pista nueva (cada formato pone su duracion al abrir)
     switch (UT_AudioExt(path)) {
         case UT_FMT_MP3: return UT_DecodeMP3(path);
         case UT_FMT_WAV: return UT_DecodeWAV(path);
