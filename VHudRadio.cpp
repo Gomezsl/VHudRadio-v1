@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.104-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.105-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.104-beta"
+#define VHUDRADIO_VERSION "1.9.105-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -1071,14 +1071,14 @@ static const char* kStationProgram[14] = { "", "Forth Right MC", "Mary-Beth Mayb
 enum LangId { L_ES = 0, L_EN, L_ID, L_PT, L_FR, L_DE, L_COUNT };
 static const char* kLangNames[L_COUNT] = { "Español", "English", "Bahasa Indonesia", "Portugues (BR)", "Francais", "Deutsch" };
 static const char* kLangCodes[L_COUNT] = { "es", "en", "id", "pt", "fr", "de" };
-enum StrId { STR_TITLE, STR_HINT, STR_FONDO, STR_TAMANO, STR_ANILLO, STR_TEXTO, STR_PREVIEW, STR_RESET, STR_CLOSE, STR_PREVIEW_LABEL, STR_LANG, STR_BTN_SIZE, STR_BTN_OPAC, STR_BTN_LOCK, STR_BTN_RESET_POS, STR_FONDO_LBL, STR_DESLIZA, STR_CREDIT, STR_ICONOSCOLOR, STR_CAMARALENTA, STR_BOTONVIS, STR_SEC_RUEDA, STR_SEC_BOTON, STR_GENERO, STR_OCULTARNOMBRE, STR_POPUPICONO, STR_POPUPTEXTO, STR_POPUPTAM, STR_FONDOICONO, STR_ANIMACION, STR_BLUR, STR_BLOQUEARJUEGO, STR_TL_BTN, STR_TL_TITLE, STR_TL_PLAYING, STR_BTN_RUEDA_SIZE, STR_BTN_RUEDA_OPAC, STR_BTN_RUEDA_LOCK, STR_BOTONRUEDAVIS, STR_VOLUT, STR_COUNT };  // v1.6: lista de canciones traducida  // v2.50: titulos de seccion del panel; v2.53: funciones de Discord; v2.55: sin iconos propios; v2.56: blur de fondo; v2.57: bloquear juego // v1.9.68: interruptor nativo eliminado, el nativo es el unico boton // v1.9.73: aviso de emisora (icono/texto) // v1.9.74: tamano del aviso // v1.9.81: visibilidad propia del boton de la rueda // v1.9.86: volumen de User Tracks
+enum StrId { STR_TITLE, STR_HINT, STR_FONDO, STR_TAMANO, STR_ANILLO, STR_TEXTO, STR_PREVIEW, STR_RESET, STR_CLOSE, STR_PREVIEW_LABEL, STR_LANG, STR_BTN_SIZE, STR_BTN_OPAC, STR_BTN_LOCK, STR_BTN_RESET_POS, STR_FONDO_LBL, STR_DESLIZA, STR_CREDIT, STR_ICONOSCOLOR, STR_CAMARALENTA, STR_BOTONVIS, STR_SEC_RUEDA, STR_SEC_BOTON, STR_GENERO, STR_OCULTARNOMBRE, STR_POPUPICONO, STR_POPUPTEXTO, STR_POPUPTAM, STR_FONDOICONO, STR_ANIMACION, STR_BLUR, STR_BLOQUEARJUEGO, STR_TL_BTN, STR_TL_TITLE, STR_TL_PLAYING, STR_BTN_RUEDA_SIZE, STR_BTN_RUEDA_OPAC, STR_BTN_RUEDA_LOCK, STR_BOTONRUEDAVIS, STR_VOLUT, STR_ENGRANAJE_OPAC, STR_TAB_RUEDA, STR_TAB_BOTON, STR_TAB_AVISO, STR_TAB_AVANZADO, STR_PANEL_TAM, STR_PANELCOLOR, STR_RESET_TAB, STR_EN_VIVO, STR_TL_SEARCH, STR_TL_GOTO, STR_PILL_TIEMPO, STR_TL_NOTE, STR_COUNT };  // v1.6: lista de canciones traducida  // v2.50: titulos de seccion del panel; v2.53: funciones de Discord; v2.55: sin iconos propios; v2.56: blur de fondo; v2.57: bloquear juego // v1.9.68: interruptor nativo eliminado, el nativo es el unico boton // v1.9.73: aviso de emisora (icono/texto) // v1.9.74: tamano del aviso // v1.9.81: visibilidad propia del boton de la rueda // v1.9.86: volumen de User Tracks
 static const char* kUI[L_COUNT][STR_COUNT] = {
-    { "Personalizar rueda de radio", "Fondo, tamano y colores. Se guardan en configs/VHudRadio.ini", "Oscuridad del fondo", "Tamano de la rueda", "Anillo", "Texto del centro", "Vista previa de la rueda", "Restablecer todo", "Cerrar", "VISTA PREVIA", "Idioma", "Tamano del boton", "Opacidad del boton", "Bloquear posicion del boton", "Restablecer posicion del boton", "Fondo", "Desliza para ver más", "rueda de radio GTAV de Hunter09", "Iconos de las emisoras a color", "Camara lenta al abrir la rueda", "Mostrar boton flotante", "Rueda de radio", "Boton flotante", "Mostrar género en la rueda", "Ocultar ventana de emisora", "Icono en el aviso de emisora", "Texto en el aviso de emisora", "Tamaño del aviso de emisora", "Fondo de color del icono", "Animación al abrir la rueda", "Desenfoque de fondo", "Bloquear juego con la rueda abierta", "Lista de canciones", "LISTA DE CANCIONES", "SONANDO", "Tamano del boton de la rueda", "Opacidad del boton de la rueda", "Bloquear posicion del boton de la rueda", "Mostrar botón de la rueda", "Volumen de User Tracks" },
-    { "Customize radio wheel", "Background, size and colors. Saved in configs/VHudRadio.ini", "Background darkness", "Wheel size", "Ring", "Center text", "Preview the wheel", "Reset all", "Close", "PREVIEW", "Language", "Button size", "Button opacity", "Lock button position", "Reset button position", "Background", "Swipe to see more", "GTAV radio wheel by Hunter09", "Color radio station icons", "Slow motion when opening the wheel", "Show floating button", "Radio wheel", "Floating button", "Show genre on the wheel", "Hide station pop-up", "Icon in the station pop-up", "Text in the station pop-up", "Station pop-up size", "Icon background color", "Wheel open animation", "Background blur", "Block game input while wheel is open", "Song list", "TRACK LIST", "PLAYING", "Wheel button size", "Wheel button opacity", "Lock wheel button position", "Show wheel button", "User Tracks volume" },
-    { "Sesuaikan roda radio", "Latar, ukuran dan warna. Disimpan di configs/VHudRadio.ini", "Kegelapan latar", "Ukuran roda", "Cincin", "Teks tengah", "Pratinjau roda", "Atur ulang semua", "Tutup", "PRATINJAU", "Bahasa", "Ukuran tombol", "Opasitas tombol", "Kunci posisi tombol", "Atur ulang posisi tombol", "Latar", "Geser untuk melihat lebih banyak", "roda radio GTAV oleh Hunter09", "Ikon stasiun radio berwarna", "Gerakan lambat saat membuka roda", "Tampilkan tombol melayang", "Roda radio", "Tombol melayang", "Tampilkan genre di roda", "Sembunyikan jendela stasiun", "Ikon di pop-up stasiun", "Teks di pop-up stasiun", "Ukuran pop-up stasiun", "Warna latar ikon", "Animasi buka roda", "Blur latar belakang", "Blokir input game saat roda terbuka", "Daftar lagu", "DAFTAR LAGU", "MEMUTAR", "Ukuran tombol roda", "Opasitas tombol roda", "Kunci posisi tombol roda", "Tampilkan tombol roda", "Volume User Tracks" },
-    { "Personalizar roda de radio", "Fundo, tamanho e cores. Salvo em configs/VHudRadio.ini", "Escuridao do fundo", "Tamanho da roda", "Anel", "Texto do centro", "Pre-visualizar a roda", "Redefinir tudo", "Fechar", "PREVIA", "Idioma", "Tamanho do botao", "Opacidade do botao", "Bloquear posicao do botao", "Redefinir posicao do botao", "Fundo", "Deslize para ver mais", "roda de rádio GTAV de Hunter09", "Icones coloridos das estacoes", "Camera lenta ao abrir a roda", "Mostrar botao flutuante", "Roda de radio", "Botao flutuante", "Mostrar gênero na roda", "Ocultar janela da estação", "Ícone no aviso da estação", "Texto no aviso da estação", "Tamanho do aviso da estação", "Cor de fundo do ícone", "Animação ao abrir a roda", "Desfoque de fundo", "Bloquear jogo com a roda aberta", "Lista de músicas", "LISTA DE MÚSICAS", "TOCANDO", "Tamanho do botao da roda", "Opacidade do botao da roda", "Bloquear posicao do botao da roda", "Mostrar botão da roda", "Volume do User Tracks" },
-    { "Personnaliser la roue radio", "Fond, taille et couleurs. Enregistre dans configs/VHudRadio.ini", "Obscurite du fond", "Taille de la roue", "Anneau", "Texte central", "Apercu de la roue", "Tout reinitialiser", "Fermer", "APERCU", "Langue", "Taille du bouton", "Opacite du bouton", "Verrouiller la position du bouton", "Reinitialiser la position du bouton", "Fond", "Faites glisser pour voir plus", "roue radio GTAV de Hunter09", "Icones de stations en couleur", "Ralenti a l'ouverture de la roue", "Afficher le bouton flottant", "Roue radio", "Bouton flottant", "Afficher le genre sur la roue", "Masquer la fenêtre de station", "Icône dans l'avis de station", "Texte dans l'avis de station", "Taille de l'avis de station", "Couleur de fond de l'icône", "Animation d'ouverture de la roue", "Flou d'arrière-plan", "Bloquer le jeu quand la roue est ouverte", "Liste des chansons", "LISTE DES CHANSONS", "EN LECTURE", "Taille du bouton de la roue", "Opacite du bouton de la roue", "Verrouiller la position du bouton de la roue", "Afficher le bouton de la roue", "Volume User Tracks" },
-    { "Radiorad anpassen", "Hintergrund, Groesse und Farben. Gespeichert in configs/VHudRadio.ini", "Hintergrund-Dunkelheit", "Radgroesse", "Ring", "Mitteltext", "Rad-Vorschau", "Alles zuruecksetzen", "Schliessen", "VORSCHAU", "Sprache", "Buttongroesse", "Button-Deckkraft", "Buttonposition sperren", "Buttonposition zuruecksetzen", "Hintergrund", "Wischen, um mehr zu sehen", "GTAV-Radiorad von Hunter09", "Farbige Radiosender-Symbole", "Zeitlupe beim Oeffnen des Rades", "Schwebenden Button anzeigen", "Radiorad", "Schwebender Button", "Genre auf dem Rad anzeigen", "Stationsfenster ausblenden", "Symbol im Sender-Popup", "Text im Sender-Popup", "Größe des Sender-Popups", "Symbol-Hintergrundfarbe", "Animation beim Öffnen des Rads", "Hintergrundunschärfe", "Spiel sperren, während das Rad offen ist", "Songliste", "SONGLISTE", "LÄUFT", "Rad-Button-Grosse", "Rad-Button-Deckkraft", "Rad-Button-Position sperren", "Rad-Button anzeigen", "User-Tracks-Lautstärke" },
+    { "Personalizar rueda de radio", "Fondo, tamano y colores. Se guardan en configs/VHudRadio.ini", "Oscuridad del fondo", "Tamano de la rueda", "Anillo", "Texto del centro", "Vista previa de la rueda", "Restablecer todo", "Cerrar", "VISTA PREVIA", "Idioma", "Tamano del boton", "Opacidad del boton", "Bloquear posicion del boton", "Restablecer posicion del boton", "Fondo", "Desliza para ver más", "rueda de radio GTAV de Hunter09", "Iconos de las emisoras a color", "Camara lenta al abrir la rueda", "Mostrar boton flotante", "Rueda de radio", "Boton flotante", "Mostrar género en la rueda", "Ocultar ventana de emisora", "Icono en el aviso de emisora", "Texto en el aviso de emisora", "Tamaño del aviso de emisora", "Fondo de color del icono", "Animación al abrir la rueda", "Desenfoque de fondo", "Bloquear juego con la rueda abierta", "Lista de canciones", "LISTA DE CANCIONES", "SONANDO", "Tamano del boton de la rueda", "Opacidad del boton de la rueda", "Bloquear posicion del boton de la rueda", "Mostrar botón de la rueda", "Volumen de User Tracks" , "Opacidad del engranaje", "Rueda", "Botón", "Aviso", "Avanzado", "Tamaño del panel", "Color del panel", "Restablecer", "EN VIVO", "Buscar título o artista", "Ir a la actual", "Tiempo en completo", "Toca una canción para saltar a ella" },
+    { "Customize radio wheel", "Background, size and colors. Saved in configs/VHudRadio.ini", "Background darkness", "Wheel size", "Ring", "Center text", "Preview the wheel", "Reset all", "Close", "PREVIEW", "Language", "Button size", "Button opacity", "Lock button position", "Reset button position", "Background", "Swipe to see more", "GTAV radio wheel by Hunter09", "Color radio station icons", "Slow motion when opening the wheel", "Show floating button", "Radio wheel", "Floating button", "Show genre on the wheel", "Hide station pop-up", "Icon in the station pop-up", "Text in the station pop-up", "Station pop-up size", "Icon background color", "Wheel open animation", "Background blur", "Block game input while wheel is open", "Song list", "TRACK LIST", "PLAYING", "Wheel button size", "Wheel button opacity", "Lock wheel button position", "Show wheel button", "User Tracks volume" , "Gear opacity", "Wheel", "Button", "Notice", "Advanced", "Panel size", "Panel color", "Reset", "LIVE", "Search title or artist", "Go to current", "Time in full", "Tap a song to jump to it" },
+    { "Sesuaikan roda radio", "Latar, ukuran dan warna. Disimpan di configs/VHudRadio.ini", "Kegelapan latar", "Ukuran roda", "Cincin", "Teks tengah", "Pratinjau roda", "Atur ulang semua", "Tutup", "PRATINJAU", "Bahasa", "Ukuran tombol", "Opasitas tombol", "Kunci posisi tombol", "Atur ulang posisi tombol", "Latar", "Geser untuk melihat lebih banyak", "roda radio GTAV oleh Hunter09", "Ikon stasiun radio berwarna", "Gerakan lambat saat membuka roda", "Tampilkan tombol melayang", "Roda radio", "Tombol melayang", "Tampilkan genre di roda", "Sembunyikan jendela stasiun", "Ikon di pop-up stasiun", "Teks di pop-up stasiun", "Ukuran pop-up stasiun", "Warna latar ikon", "Animasi buka roda", "Blur latar belakang", "Blokir input game saat roda terbuka", "Daftar lagu", "DAFTAR LAGU", "MEMUTAR", "Ukuran tombol roda", "Opasitas tombol roda", "Kunci posisi tombol roda", "Tampilkan tombol roda", "Volume User Tracks" , "Opasitas roda gigi", "Roda", "Tombol", "Pemberitahuan", "Lanjutan", "Ukuran panel", "Warna panel", "Atur ulang", "LANGSUNG", "Cari judul atau artis", "Ke lagu saat ini", "Waktu lengkap", "Ketuk lagu untuk melompat ke lagu itu" },
+    { "Personalizar roda de radio", "Fundo, tamanho e cores. Salvo em configs/VHudRadio.ini", "Escuridao do fundo", "Tamanho da roda", "Anel", "Texto do centro", "Pre-visualizar a roda", "Redefinir tudo", "Fechar", "PREVIA", "Idioma", "Tamanho do botao", "Opacidade do botao", "Bloquear posicao do botao", "Redefinir posicao do botao", "Fundo", "Deslize para ver mais", "roda de rádio GTAV de Hunter09", "Icones coloridos das estacoes", "Camera lenta ao abrir a roda", "Mostrar botao flutuante", "Roda de radio", "Botao flutuante", "Mostrar gênero na roda", "Ocultar janela da estação", "Ícone no aviso da estação", "Texto no aviso da estação", "Tamanho do aviso da estação", "Cor de fundo do ícone", "Animação ao abrir a roda", "Desfoque de fundo", "Bloquear jogo com a roda aberta", "Lista de músicas", "LISTA DE MÚSICAS", "TOCANDO", "Tamanho do botao da roda", "Opacidade do botao da roda", "Bloquear posicao do botao da roda", "Mostrar botão da roda", "Volume do User Tracks" , "Opacidade da engrenagem", "Roda", "Botão", "Aviso", "Avançado", "Tamanho do painel", "Cor do painel", "Redefinir", "AO VIVO", "Buscar título ou artista", "Ir para a atual", "Tempo em completo", "Toque numa música para saltar para ela" },
+    { "Personnaliser la roue radio", "Fond, taille et couleurs. Enregistre dans configs/VHudRadio.ini", "Obscurite du fond", "Taille de la roue", "Anneau", "Texte central", "Apercu de la roue", "Tout reinitialiser", "Fermer", "APERCU", "Langue", "Taille du bouton", "Opacite du bouton", "Verrouiller la position du bouton", "Reinitialiser la position du bouton", "Fond", "Faites glisser pour voir plus", "roue radio GTAV de Hunter09", "Icones de stations en couleur", "Ralenti a l'ouverture de la roue", "Afficher le bouton flottant", "Roue radio", "Bouton flottant", "Afficher le genre sur la roue", "Masquer la fenêtre de station", "Icône dans l'avis de station", "Texte dans l'avis de station", "Taille de l'avis de station", "Couleur de fond de l'icône", "Animation d'ouverture de la roue", "Flou d'arrière-plan", "Bloquer le jeu quand la roue est ouverte", "Liste des chansons", "LISTE DES CHANSONS", "EN LECTURE", "Taille du bouton de la roue", "Opacite du bouton de la roue", "Verrouiller la position du bouton de la roue", "Afficher le bouton de la roue", "Volume User Tracks" , "Opacité de l'engrenage", "Roue", "Bouton", "Avis", "Avancé", "Taille du panneau", "Couleur du panneau", "Réinitialiser", "EN DIRECT", "Rechercher titre ou artiste", "Aller à l'actuelle", "Temps en complet", "Touchez un titre pour y sauter" },
+    { "Radiorad anpassen", "Hintergrund, Groesse und Farben. Gespeichert in configs/VHudRadio.ini", "Hintergrund-Dunkelheit", "Radgroesse", "Ring", "Mitteltext", "Rad-Vorschau", "Alles zuruecksetzen", "Schliessen", "VORSCHAU", "Sprache", "Buttongroesse", "Button-Deckkraft", "Buttonposition sperren", "Buttonposition zuruecksetzen", "Hintergrund", "Wischen, um mehr zu sehen", "GTAV-Radiorad von Hunter09", "Farbige Radiosender-Symbole", "Zeitlupe beim Oeffnen des Rades", "Schwebenden Button anzeigen", "Radiorad", "Schwebender Button", "Genre auf dem Rad anzeigen", "Stationsfenster ausblenden", "Symbol im Sender-Popup", "Text im Sender-Popup", "Größe des Sender-Popups", "Symbol-Hintergrundfarbe", "Animation beim Öffnen des Rads", "Hintergrundunschärfe", "Spiel sperren, während das Rad offen ist", "Songliste", "SONGLISTE", "LÄUFT", "Rad-Button-Grosse", "Rad-Button-Deckkraft", "Rad-Button-Position sperren", "Rad-Button anzeigen", "User-Tracks-Lautstärke" , "Deckkraft des Zahnrads", "Rad", "Button", "Hinweis", "Erweitert", "Panelgröße", "Panel-Farbe", "Zurücksetzen", "LIVE", "Titel oder Künstler suchen", "Zur aktuellen", "Zeit in voll", "Tippe auf einen Titel, um dorthin zu springen" },
 };
 // v2.0: genero de cada estacion, para el centro de la rueda estilo GTA V
 static const char* kGenre[L_COUNT][14] = {
@@ -1170,7 +1170,7 @@ static void LoadHornPos() {
 //   (posicion del panel, fraccion de W/H; -1 = centrado) panelAncho=0.44
 //   (ancho del panel, fraccion de W, 0.36..0.70) (v2.17)
 // iconosColor=0 (0 = iconos normales de radio/, 1 = iconos a color de radio_color/) (v2.28)
-struct WheelCfg { int fondo = 30; int tamano = 36; int ringR = 0; int ringG = 210; int ringB = 255; int textoR = 255; int textoG = 255; int textoB = 255; int idioma = 0; float btnX = -1.0f; float btnY = -1.0f; float btnRuedaX = -1.0f; float btnRuedaY = -1.0f; int btnTam = 100; int btnOpac = 100; int btnBloq = 0; int btnRuedaTam = 100; int btnRuedaOpac = 100; int btnRuedaBloq = 0; int botonRuedaVisible = 1; int fondoR = 0; int fondoG = 0; int fondoB = 0; float panelX = -1.0f; float panelY = -1.0f; float panelAncho = 0.44f; float panelAlto = -1.0f; int iconosColor = 0; int camaraLenta = 1; int botonVisible = 1; int mostrarGenero = 1; int ocultarNombre = 0; int popupIcono = 1; int popupTexto = 1; int popupTam = 100; int fondoIcono = 0; int fondoIconoR = 20; int fondoIconoG = 40; int fondoIconoB = 80; int animacion = 1; int blur = 0; int bloquearJuego = 1; int modoCambio = 0; int volUT = 100; };
+struct WheelCfg { int fondo = 30; int tamano = 36; int ringR = 0; int ringG = 210; int ringB = 255; int textoR = 255; int textoG = 255; int textoB = 255; int idioma = 0; float btnX = -1.0f; float btnY = -1.0f; float btnRuedaX = -1.0f; float btnRuedaY = -1.0f; int btnTam = 100; int btnOpac = 100; int btnBloq = 0; int btnRuedaTam = 100; int btnRuedaOpac = 100; int engranajeOpac = 100; int btnRuedaBloq = 0; int botonRuedaVisible = 1; int fondoR = 0; int fondoG = 0; int fondoB = 0; float panelX = -1.0f; float panelY = -1.0f; float panelAncho = 0.44f; float panelAlto = -1.0f; int iconosColor = 0; int camaraLenta = 1; int botonVisible = 1; int mostrarGenero = 1; int ocultarNombre = 0; int popupIcono = 1; int popupTexto = 1; int popupTam = 100; int fondoIcono = 0; int fondoIconoR = 20; int fondoIconoG = 40; int fondoIconoB = 80; int animacion = 1; int blur = 0; int bloquearJuego = 1; int modoCambio = 0; int volUT = 100; int panelTam = 100; int panelR = 5; int panelG = 13; int panelB = 33; int pillTiempo = 5; };
 static WheelCfg g_cfg;
 static const char* S(int id) { int l = g_cfg.idioma; if (l < 0 || l >= L_COUNT) l = 0; if (id < 0 || id >= STR_COUNT) return ""; return kUI[l][id]; }  // v2.16: texto del panel en el idioma elegido
 static const char* Genre(int id) { int l = g_cfg.idioma; if (l < 0 || l >= L_COUNT) l = 0; if (id < 1 || id > 13) return ""; return kGenre[l][id]; }  // v2.16: genero en el idioma elegido
@@ -1246,10 +1246,14 @@ static void SaveCfg() {
     fprintf(f, "bloquearJuego=%d\n", g_cfg.bloquearJuego);
     fprintf(f, "modoCambio=%d\n", g_cfg.modoCambio);
     fprintf(f, "volUT=%d\n", g_cfg.volUT);  // v1.9.86: volumen propio de User Tracks (0-100%)
+    fprintf(f, "panelTam=%d\n", g_cfg.panelTam);  // 2.0.13: tamano del panel (70-150%)
+    fprintf(f, "panelColor=%d,%d,%d\n", g_cfg.panelR, g_cfg.panelG, g_cfg.panelB);  // 2.0.13: color de fondo del panel
+    fprintf(f, "pillTiempo=%d\n", g_cfg.pillTiempo);  // 2.0.23: segundos en completo del boton flotante (1-10)
+    fprintf(f, "engranajeOpac=%d\n", g_cfg.engranajeOpac);  // 2.0.8: opacidad del engranaje (10-100%)
     fclose(f);
 }
 static void LoadCfg() {
-    g_cfg.fondo = 30; g_cfg.tamano = 36; g_cfg.ringR = 0; g_cfg.ringG = 210; g_cfg.ringB = 255; g_cfg.textoR = 255; g_cfg.textoG = 255; g_cfg.textoB = 255; g_cfg.idioma = 0; g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnRuedaX = -1.0f; g_cfg.btnRuedaY = -1.0f; g_cfg.btnTam = 100; g_cfg.btnOpac = 100; g_cfg.btnBloq = 0; g_cfg.btnRuedaTam = 100; g_cfg.btnRuedaOpac = 100; g_cfg.btnRuedaBloq = 0; g_cfg.botonRuedaVisible = 1; g_cfg.fondoR = 0; g_cfg.fondoG = 0; g_cfg.fondoB = 0; g_cfg.panelX = -1.0f; g_cfg.panelY = -1.0f; g_cfg.panelAncho = 0.44f; g_cfg.panelAlto = -1.0f; g_cfg.iconosColor = 0; g_cfg.camaraLenta = 1; g_cfg.botonVisible = 1; g_cfg.mostrarGenero = 1; g_cfg.ocultarNombre = 0; g_cfg.popupIcono = 1; g_cfg.popupTexto = 1; g_cfg.popupTam = 100; g_cfg.fondoIcono = 0; g_cfg.fondoIconoR = 20; g_cfg.fondoIconoG = 40; g_cfg.fondoIconoB = 80; g_cfg.animacion = 1; g_cfg.blur = 0; g_cfg.bloquearJuego = 1; g_cfg.modoCambio = 0; g_cfg.volUT = 100;
+    g_cfg.fondo = 30; g_cfg.tamano = 36; g_cfg.ringR = 0; g_cfg.ringG = 210; g_cfg.ringB = 255; g_cfg.textoR = 255; g_cfg.textoG = 255; g_cfg.textoB = 255; g_cfg.idioma = 0; g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnRuedaX = -1.0f; g_cfg.btnRuedaY = -1.0f; g_cfg.btnTam = 100; g_cfg.btnOpac = 100; g_cfg.btnBloq = 0; g_cfg.btnRuedaTam = 100; g_cfg.btnRuedaOpac = 100; g_cfg.btnRuedaBloq = 0; g_cfg.botonRuedaVisible = 1; g_cfg.fondoR = 0; g_cfg.fondoG = 0; g_cfg.fondoB = 0; g_cfg.panelX = -1.0f; g_cfg.panelY = -1.0f; g_cfg.panelAncho = 0.44f; g_cfg.panelAlto = -1.0f; g_cfg.iconosColor = 0; g_cfg.camaraLenta = 1; g_cfg.botonVisible = 1; g_cfg.mostrarGenero = 1; g_cfg.ocultarNombre = 0; g_cfg.popupIcono = 1; g_cfg.popupTexto = 1; g_cfg.popupTam = 100; g_cfg.fondoIcono = 0; g_cfg.fondoIconoR = 20; g_cfg.fondoIconoG = 40; g_cfg.fondoIconoB = 80; g_cfg.animacion = 1; g_cfg.blur = 0; g_cfg.bloquearJuego = 1; g_cfg.modoCambio = 0; g_cfg.volUT = 100; g_cfg.panelTam = 100; g_cfg.panelR = 5; g_cfg.panelG = 13; g_cfg.panelB = 33; g_cfg.pillTiempo = 5; g_cfg.engranajeOpac = 100;
     bool fromOld = false;
     FILE* f = fopen(CfgPath().c_str(), "r");
     if (!f) {
@@ -1295,9 +1299,12 @@ static void LoadCfg() {
         else if (strcmp(k, "botonRuedaY") == 0) g_cfg.btnRuedaY = (float)atof(v);
         else if (strcmp(k, "botonTam") == 0) g_cfg.btnTam = atoi(v);
         else if (strcmp(k, "botonOpac") == 0) g_cfg.btnOpac = atoi(v);
+        else if (strcmp(k, "panelTam") == 0) g_cfg.panelTam = atoi(v);  // 2.0.13
+        else if (strcmp(k, "pillTiempo") == 0) g_cfg.pillTiempo = atoi(v);  // 2.0.23
         else if (strcmp(k, "botonBloq") == 0) g_cfg.btnBloq = atoi(v);
         else if (strcmp(k, "botonRuedaTam") == 0) g_cfg.btnRuedaTam = atoi(v);  // v1.9.60
         else if (strcmp(k, "botonRuedaOpac") == 0) g_cfg.btnRuedaOpac = atoi(v);
+        else if (strcmp(k, "engranajeOpac") == 0) g_cfg.engranajeOpac = atoi(v);
         else if (strcmp(k, "botonRuedaBloq") == 0) g_cfg.btnRuedaBloq = atoi(v);
         else if (strcmp(k, "botonRuedaVisible") == 0) g_cfg.botonRuedaVisible = atoi(v);  // v1.9.81
         else if (strcmp(k, "fondoColor") == 0) {
@@ -1316,6 +1323,10 @@ static void LoadCfg() {
         else if (strcmp(k, "popupIcono") == 0) g_cfg.popupIcono = atoi(v);  // v1.9.73
         else if (strcmp(k, "popupTexto") == 0) g_cfg.popupTexto = atoi(v);  // v1.9.73
         else if (strcmp(k, "popupTam") == 0) g_cfg.popupTam = atoi(v);  // v1.9.74
+        else if (strcmp(k, "panelColor") == 0) {  // 2.0.13
+            int r, g, b;
+            if (sscanf(v, "%d,%d,%d", &r, &g, &b) == 3) { g_cfg.panelR = r; g_cfg.panelG = g; g_cfg.panelB = b; }
+        }
         else if (strcmp(k, "fondoIcono") == 0) g_cfg.fondoIcono = atoi(v);
         else if (strcmp(k, "fondoIconoColor") == 0) {
             int r = 20, g = 40, b = 80;
@@ -1343,9 +1354,12 @@ static void LoadCfg() {
     if (g_cfg.btnRuedaY < -1.0f) g_cfg.btnRuedaY = -1.0f; if (g_cfg.btnRuedaY > 1.0f) g_cfg.btnRuedaY = 1.0f;
     if (g_cfg.btnTam < 50) g_cfg.btnTam = 50; if (g_cfg.btnTam > 150) g_cfg.btnTam = 150;
     if (g_cfg.btnOpac < 30) g_cfg.btnOpac = 30; if (g_cfg.btnOpac > 100) g_cfg.btnOpac = 100;
+    if (g_cfg.panelTam < 70) g_cfg.panelTam = 70; if (g_cfg.panelTam > 150) g_cfg.panelTam = 150;  // 2.0.13
+    if (g_cfg.pillTiempo < 1) g_cfg.pillTiempo = 1; if (g_cfg.pillTiempo > 10) g_cfg.pillTiempo = 10;  // 2.0.23
     if (g_cfg.btnBloq != 0 && g_cfg.btnBloq != 1) g_cfg.btnBloq = 0;
     if (g_cfg.btnRuedaTam < 50) g_cfg.btnRuedaTam = 50; if (g_cfg.btnRuedaTam > 200) g_cfg.btnRuedaTam = 200;  // v1.9.60
     if (g_cfg.btnRuedaOpac < 10) g_cfg.btnRuedaOpac = 10; if (g_cfg.btnRuedaOpac > 100) g_cfg.btnRuedaOpac = 100;
+    if (g_cfg.engranajeOpac < 10) g_cfg.engranajeOpac = 10; if (g_cfg.engranajeOpac > 100) g_cfg.engranajeOpac = 100;
     if (g_cfg.btnRuedaBloq != 0 && g_cfg.btnRuedaBloq != 1) g_cfg.btnRuedaBloq = 0;
     if (g_cfg.botonRuedaVisible != 0 && g_cfg.botonRuedaVisible != 1) g_cfg.botonRuedaVisible = 1;  // v1.9.81
     if (g_cfg.fondoR < 0) g_cfg.fondoR = 0; if (g_cfg.fondoR > 255) g_cfg.fondoR = 255;
@@ -1363,6 +1377,9 @@ static void LoadCfg() {
     if (g_cfg.popupIcono != 0 && g_cfg.popupIcono != 1) g_cfg.popupIcono = 1;  // v1.9.73
     if (g_cfg.popupTexto != 0 && g_cfg.popupTexto != 1) g_cfg.popupTexto = 1;  // v1.9.73
     if (g_cfg.popupTam < 50 || g_cfg.popupTam > 200) g_cfg.popupTam = 100;  // v1.9.74
+    if (g_cfg.panelR < 0) g_cfg.panelR = 0; if (g_cfg.panelR > 255) g_cfg.panelR = 255;
+    if (g_cfg.panelG < 0) g_cfg.panelG = 0; if (g_cfg.panelG > 255) g_cfg.panelG = 255;
+    if (g_cfg.panelB < 0) g_cfg.panelB = 0; if (g_cfg.panelB > 255) g_cfg.panelB = 255;  // 2.0.13
     if (g_cfg.fondoIcono != 0 && g_cfg.fondoIcono != 1) g_cfg.fondoIcono = 0;
     if (g_cfg.fondoIconoR < 0) g_cfg.fondoIconoR = 0; if (g_cfg.fondoIconoR > 255) g_cfg.fondoIconoR = 255;
     if (g_cfg.fondoIconoG < 0) g_cfg.fondoIconoG = 0; if (g_cfg.fondoIconoG > 255) g_cfg.fondoIconoG = 255;
@@ -2019,6 +2036,22 @@ static const char kWheelIconB64[] =
     "BfT/ARHK4jZPsuvzAAAAAElFTkSuQmCC";
 static GLuint g_texWheel = 0;  // textura GL del icono del boton de la rueda
 static GLuint g_texGear = 0;   // v1.9.102: textura GL del engranaje de ajustes (PNG de Daniel)
+static GLuint g_texGlyphGoTo = 0;   // 2.0.21: glifo ir-a-la-actual (lista)
+static GLuint g_texGlyphNext = 0;   // 2.0.21: glifo siguiente (pastilla y rueda)
+static GLuint g_texGlyphLock = 0;   // 2.0.21: glifo candado (boton bloqueado)
+static GLuint g_texGlyphMusic = 0;  // 2.0.21: glifo nota musical (sin logo de emisora)
+static GLuint g_texGlyphClose = 0;      // 2.0.22: glifo cerrar X (panel y lista)
+static GLuint g_texGlyphEqualizer = 0;  // 2.0.22: glifo ecualizador (fila actual de la lista)
+static GLuint g_texGlyphSearch = 0;     // 2.0.22: glifo lupa (buscador de la lista)
+static GLuint g_texGlyphPreview = 0;    // 2.0.22: glifo vista previa (boton del panel)
+static GLuint g_texGlyphRestore = 0;    // 2.0.22: glifo restablecer (boton del panel)
+static GLuint g_texGlyphGearKit = 0;    // 2.0.22: glifo engranaje del kit (rueda; reemplaza el PNG de Daniel)
+static GLuint g_texGlyphChevron = 0;    // 2.0.22: glifo chevron abajo (combo de idioma)
+static GLuint g_texGlyphLiveDot = 0;    // 2.0.23: glifo punto EN VIVO (rueda)
+static GLuint g_texGlyphNoStation = 0;  // 2.0.23: glifo sin emisora (rueda, estacion 13)
+static GLuint g_texGlyphSliderThumb = 0; // 2.0.23: glifo pomo del deslizador (panel)
+static GLuint g_texGlyphSwitchOn = 0;   // 2.0.23: glifo interruptor encendido (panel)
+static GLuint g_texGlyphSwitchOff = 0;  // 2.0.23: glifo interruptor apagado (panel)
 // v1.9.102: engranaje de ajustes (PNG de Daniel, 128x128 con transparencia).
 static const char kGearIconB64[] =
     "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAABgWklEQVR42u19d3wVVdr/95wzc/u9aaRREhJCCKGXANICUkRRXEuw"
@@ -2352,6 +2385,482 @@ static const char kGearIconB64[] =
     "T77barXK+G5XFEVmZGQECgoKXr/yyivPklJa/2+3nyTzYLPZcOWVV44pKip6q3v37iumTZv2F0IITubAyPYaasaMGVRKmTxixIgF"
     "Ho9H5ubm7h4/fvzDTzzxRJ9DbLtyon2Rk3H8P4Y+gOX7EfMjAAAAAElFTkSuQmCC";
 
+static const char kGlyphGoToB64[] =
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAADTUlE"
+    "QVR4nO3dP05UURTH8XMhEzfAAihpLFkCOwCCxobOtVCyCajUwhXYsgBKG0uSMSHRRIM/C85LTESZ"
+    "d9/9896c7yexmbx3750530xmYjKYAQAAAAAAAAAAAAAAAAAAYPFS7wP0IGnPzM7M7NAfujGz65TS"
+    "Xb9ToQlJp5LW+tta0mnv86EiSeeSHp4Y/uBB0nnvc6KCDYZPBNtqxPCJYNtkDJ8ItsWE4Q9+SXrb"
+    "+3kgQ4HhE8FSFRw+ESxNheEP+EwwdxWHP+CdYK4aDJ8I5qrh8IlgbjoMf8Bngt46Dn/AO0EvMxj+"
+    "gAha03yGPyCCVjS/4Q+IoDZNG/6XStf+iQ+GtWja8D9KejPi+teS3mXuxTtBaZo+/BeSTkbccyJp"
+    "JSLoTwWG7+uMCsDvIYKeVGj4vtboAPw+IuhBBYfv62UF4PcSQUsqPHxfMzsAv58IWlCF4fu6kwLw"
+    "NYigJlUavq89OQBfhwhqUMXh+/pFAvC1iKAkVR6+71EsAF+PCEpQg+H7PkUD8DWJYAo1Gr7vVTwA"
+    "X5cIcqjh8H2/KgH42kQwhhoP3/esFoCvTwSb0LThv5e0yty3agC+x8rPmGP7/ytZ0pE6DN/3rh6A"
+    "7zM1gqPcvXPstNpIUjKzy8w9P5jZaUrpZ9lTlednPLXHM4+1Y2aX/lo10SwAM3tpZgcZ9y1m+IOJ"
+    "ERzY42vVRMsA9jPuWdzwBxMj2C97mn9rGcDXkdcvdviDCRGMfa2ytQzgxszuN7x28cMfZERwb4+v"
+    "VRPNAkgpfTeziw0u3ZrhD0ZGcOGv1faRtCvp6j9fg66mfNV7Zu8mXwOfOcNqg+e/W2Pv2ZCUJL2S"
+    "9EnSN//3yR+r9vVnDgH4Obo8//DmEsDctPwQiBkigOAIIDgCCI4AgiOA4AggOAIIjgCCI4DgCCA4"
+    "AgiOAIIjgOAIIDgCCI4AgiOA4AggOAIIjgCCI4DgCCA4AgiOAIIjgOAIIDgCCI4AgiOA4AggOAII"
+    "jgCCI4DgCCA4AgguUgA/Kl27aJEC+FzpWiyB/z7f7QY/EXfL7/VtKT3/Byua/8EGNCbpWNL6ieGv"
+    "JR33Pl9rId/qJO2Z2ZmZHfpDN2Z2nVK663cqAAAAAAAAAAAAAAAAAAAAINNvO7TA/AwZ+h4AAAAA"
+    "SUVORK5CYII=";
+
+static const char kGlyphNextB64[] =
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAADdUlE"
+    "QVR4nO3dv2oUURTH8d8VK/88QBIxFj6ApjWgELD2GcRCwV4fwQcQfItgLUmhYhtIYWeRiGifiF3y"
+    "s3BGJzGbzMzOzN177/fTbWDZc2bP+e0s2Z2VAAAAAAAAAAAAAAAAAAAAAAAAAKQnxHpg28uS1qqb"
+    "OyGE77FqiaHY/m2v2N60feR/jqq/rcaub2wX9L8Su75R2V62ve/ZDmw/tR0tmcbUov/9KhnyVE15"
+    "G1u2b8Wud2gt+9+MXecobC/ZPm45AHZmadCh/2PbS1PVdWmqB5J0V91OOq9LeiPpg+3b45Q0qbb9"
+    "B0l3Rq7lrykH4GrP+61L2rX9wvaU9Q6tS//XRqvilFQO6BVJryS9zyQNFkYqA1DLJQ0WRooHkTQY"
+    "UIoDUFuXtJPTO4UYUh4AKb93CpNLfQBqnBv0lNPB4tygh5wGoEYadJDrAarT4J0z/J/CkHIdgNqG"
+    "pM+kwWwlHBTODc5RwgDUODc4Q2kHgjQ4pbQBqJEGlZKbJw1U9gDUik6D4hqeodg0YABOKi4Nimiy"
+    "o6LSgAGYrYg0yLaxgWSfBgxAO9mmQVbNjCzLNGAAussqDZJvIJJs0oABmE/yaZBk0Qum+emjG7GL"
+    "6YoBGM6GpE9O7Pv9DMCwbkp6HbuILhiA4T2a8vv982IAhjfp9/vnxQCMw7ELaIsBGJ4l7cYuoi0G"
+    "YHhvQwg/YhfRFgMwrK+SnscuogsGYDjbku6ldsVPBmB+vyS9lPQwhPAtdjFdXY5dQOI+SnocQvgS"
+    "u5C+SIB+6q1/kPKTL5EAfSS/9U0kQHvZbH0TCdBOVlvfRAKcL8utbyIBZst265tIgP9lv/VNJMBJ"
+    "RWx9EwnwR1Fb30QCFLj1TSUnQLFb31RqAhS99U2lJQBbf0pJCcDWn6GEBGDrz5F7AmxLehJC2Itd"
+    "yKLKNQGan9LZi1zLQssxAXit7yCnBOC1vodcEoCt7yn1BDiU9EzSfZ78flJOALZ+ACkmAK/1A0ot"
+    "Adj6gaWSAGz9SKZMgJ8975fL1nfp/3C0KmKxvWT72O0d5PTD0B36P07pEjOd2N5s+eRvOcMffGzZ"
+    "/2bsOkdje9n2/jnNZ7X1p7Xof9+JXWauM9sr1SYcNRo/qv62Gru+sV3Q/8rU9UTbtGrS16qbO6ld"
+    "WGFepfcPAAAAAAAAAAAAAAAAAAAAAAAAYB6/AZdooZdnFaU6AAAAAElFTkSuQmCC";
+
+static const char kGlyphLockB64[] =
+    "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"
+    "rdB4asUAAAAASUVORK5CYII=";
+
+static const char kGlyphMusicB64[] =
+    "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";
+
+// 2.0.22: mas glifos del kit (rueda, panel, lista) - SVG de Daniel rasterizados a PNG.
+static const char* kGlyphCloseB64 =
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAADKElEQVR4nO3dQVITURDG8X7qIYSs"
+    "WbgDbqBVXpcjaJUHYOvCVaiIXiJ+LnygVgnOZOa9193z/+1IkUp3f01mpgiMGQAAAAAAAAAAAAAAAAAAAAAAAIB4yqgXlnRuZtf1"
+    "y9tSyv2oWkbYbP+SdpJuJB3127E+thtdX2ub7l/SuaS9nnYn6WJ0na1Iuqg9PmVf3xlyqlv+P4eMS1DDP0zo/2Z0rU1IOpP0Y8IA"
+    "0i3BjPBVZ3TWq7YXvV7IzK5s+knnzsw+SXrTsJ4u6iJ/tF89TVHM7LJdRX/ruQCa+f2vzexD5CU4IfzHpzYoZ6yZh4Dwh4OZb/vD"
+    "DgFdadpJYPglWBC+lPUk0OzxMvDUwYRYgoXhH5T5MtBs8YC+yfE5QebeVpVxUBl7airTwDL10lWGwWXoYajIA4xcuysRBxmxZtci"
+    "DTRSraFEGGyEGkPzPGDPtaXicdAea0rN08A91bIpHgbvoYZNGxkA4TsxIgjCd6ZnIITvVI9gCN+5lgERfhAtgiL8YNYMjPCDWiM4"
+    "wg9uYYCHhc91/yHVTVi4BKfgJ9+bjktA+F51WALC967hEhB+FA2WgPCjWXEJCD+qFZYg/aVez/8PENFLM3s1ugicgEPAhq0YPksQ"
+    "TYPwWYIoGobPEnjXIXyWwKuO4bME3iwMn18HR7YwfD4QEtmawbEEwbQIjCUIomVQLIFzPQJiCZzqGQxL4MyIQFgCJ0YGwRIM5iEA"
+    "DzVskqfBe6plEzwO3GNNKXketOfaUogw4Ag1hhRpsJFqDSHiQCPW7FLkQUau3YUMA8zQwxCZBpeply4yDixjT01kHlTm3lYhbhw5"
+    "pce8N44Ut46dIuetY8XNo6fqevPonn8efmVmZeZzvpvZ+1LKlwb1NFVrfmtmX+c+1cwu16/o33ougGZ+/3cze1dK+dyimB4WLMHc"
+    "Wfk38xAQ8m3/KTMPB10PAV1p2klgqvAfzFiCnCeBZo+Xgftnmr/LGP6DugR3z/S/V+bLQDMzSbv6TnD8o/FjfWw3ur7WvPU/96x8"
+    "NXXTr+uXt6WU+1G1jLD1/gEAAAAAAAAAAAAAAAAAAAAAAAAs8RPqSBOamOSSkAAAAABJRU5ErkJggg=="
+    ;
+
+static const char* kGlyphEqualizerB64 =
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAAC10lEQVR4nO3cMW4TQRjF8W8iJAs6"
+    "wgHoaMBXiIRcQ586BXXOEjm3wUjcIS6oyAEIlUNlP4osBYZ4s7uzO+t9/5/kxvKnb3bnecf2rBwBAAAAAAAAAAAAAAAAAAAAAABw"
+    "JCTNJV1JWkvaVI919dy89PjQE0kzSdeStnrctnrNrPR4kVE1+asDE79vRQgmRNKyweT/sSw9bmSghzX/0GX/MVsZfCY4KT2AAXyK"
+    "dsd5UtVOmkMA3heqPQqp9AD6Juk+Ip63LP+VUnqRczxj4xAAdalPKU36HDksATiAAJgjAOYIgDkCYI4AmCMA5giAOQJgjgCYIwDm"
+    "CIC5Z6UH4EZSioiziFhExOvq6duI+BwRX1NKnTavsKfFnUB/yTyWhaSbA+1uJC1y9rQ3lgBIutTTbk3bSrrM1dfeGAIg6VzSrkHb"
+    "naTzHL3rTPpmh4jyN4RIOo2IbxHxqmHpj4h4k1K669K/Dt8C+ncRzSc/qpqLzGP5BwHo38cOtR+yjeIRLAE1MiwBdxHxsmX5z5TS"
+    "aZf+dQhAjQwB2EX786yUUq9XaZaA/nUJUO9vUAJgjgCYIwDmCIA5AmCOAJgb/H4AsR/uSwX2w5vu/u079v6joUL74aUnoHT/UVDB"
+    "/fDSE1C6f53ef2pU4f3wricxw17AqP+gYohvAaPeD3c3RABGvR/ubogAvO1Q+y7bKPBfQ3wGKLofXnoNLt2/zhBXgFHvh7vjp2Bz"
+    "BMAcATBHAMwRAHMEwBwBMEcAzBEAcwTAHAEwRwDMEQBzBMAcATBHAMwRAHMEwBwBMEcAzBEAcwTAHAEwRwDMEQBzQwTgvkPthv79"
+    "GiIA3zvU3tK/X0ME4EuhWvqPgaS5nvbfQPu2kub0nwBJyxYnYEn/iZA0k7RqcPArSTP6T0h1Eq51+HK4rV6T/eDd+4+GHtbEK0lr"
+    "SZvqsa6e633Nc+8PAAAAAAAAAAAAAAAAAAAAAACm4zcdloj2f+xisgAAAABJRU5ErkJggg=="
+    ;
+
+static const char* kGlyphSearchB64 =
+    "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"
+    "rVOyRILF7SIAAAAASUVORK5CYII="
+    ;
+
+static const char* kGlyphPreviewB64 =
+    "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"
+    ;
+
+static const char* kGlyphRestoreB64 =
+    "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"
+    ;
+
+static const char* kGlyphGearKitB64 =
+    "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"
+    ;
+
+static const char* kGlyphChevronDownB64 =
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABmJLR0QA/wD/AP+gvaeTAAACCklEQVR4nO3cTW4TQRAG0DKnIMk6"
+    "C3bAwXMEkDgAdwiy4BShWDAKQkoU2+Oe7up5b2fLlqvrq/mTrI4AAAAAAAAAAAAAAAAAAAAAAAAAAAD6O/T64cy8jYjPy8vvh8Ph"
+    "Z69aetjt+jPzLjMfMvMp/3la3rvrXV9ru15/Zt5m5mO+7kdm3veus5XMvF/W+JrH5cwwp2XK33KccQiW8I8nrP+hd61NZOZNZv4+"
+    "oQHTDcEZ4efSo5utanu31Q9FxKc4/abzLiK+ZeaHhvVsYhnkr/F3Tac4RMTHdhX9b8sByDM//z4ivlQeggvCf/5qg3L6OvMSUP5y"
+    "cOZpv9slYFN52k1g+SFYEX7mrDeBEc+PgZc2psQQrAz/mDM/BkasbtCvHPieYOa1XdWMjZpxTU3N1LCZ1rKpGRo3wxq6qtzAyrUP"
+    "pWIjK9Y8tEoNrVRrKRUaW6HG0kZu8Mi1TWXERo9Y09RGavhItezKCI0foYZd6xmA8AfRIwjhD2bLQIQ/qC2CEf7gWgYk/CJaBCX8"
+    "Yq4ZmPCLukZwwi9uZYDHld8d/k+qu7ByCC7hyB/NhkMg/FFtMATCH13DIXDNr6LBEDjyq7niEAi/qisMgdN+dSuGwJE/iwuGQPiz"
+    "OWMIhD+rfHubtqm3qSN2vlHjC7ptFdtb7nWrVgAAAAAAAAAAAAAAAAAAAAAAAAAAYEB/ADMcGrRTBGVoAAAAAElFTkSuQmCC"
+    ;
+// 2.0.23: mas glifos del kit (rueda y panel) - SVG de Daniel rasterizados a PNG.
+static const char* kGlyphLiveDotB64 =
+    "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"
+    "gg=="
+    ;
+
+static const char* kGlyphNoStationB64 =
+    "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"
+    "AAAAAElFTkSuQmCC"
+    ;
+
+static const char* kGlyphSliderThumbB64 =
+    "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"
+    ;
+
+static const char* kGlyphSwitchOnB64 =
+    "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"
+    "5UJdAAAAAElFTkSuQmCC"
+    ;
+
+static const char* kGlyphSwitchOffB64 =
+    "iVBORw0KGgoAAAANSUhEUgAAAKAAAABYCAYAAAByDvxZAAAABmJLR0QA/wD/AP+gvaeTAAAOX0lEQVR4nO2deVRU5/nHv+87MMgi"
+    "iywq4sqmP5XIalMisqg5mLQmaVDTbNWTYxKR2PQkNkuNJGn2nvZERY0nMe1Pk2iw8RfPz5gmsqi1reCISySsKiAYw1JWh23u0z9Q"
+    "C+q9zHBn5s6F+zmHc5g7z/u+X16e+977rg+Dg5CWlqarbhoXLgim6QJDGMDCGRAGYDQAdwb4EOAOQK+wVEenE0DLtZ9mAA0g+o5x"
+    "nCGTcNoD40ry8zN7lZX4X5iSZUelPD1bB10SESUDSADgraCekUIngKMA7SfuvN9w6P1qJcXY3QHjUtLDiPAoAY8CmGzv8jVuguEU"
+    "I/ZJZ7fpo7N/3/pv+xdvB6KjVzkzT6eHwNhTAO60R5kaFtMBwi4GbCrMyzpnr0Jt6oAhqRkuXl3CSgDrGDDFlmVpWA0C6EsQvXAi"
+    "b2uprQuzlQOymKT0FeDs9yAab6MyNGxLDwjbTb381aKjm+ptVYjVHTAq5ekITnwLgHhr562hCK1gtO5EzpbtAMjamVvNAUNSM1x8"
+    "uoQ3CFgLwMla+Wo4CnTQpONPFH27uc6auVrFAaOTM4I5aA+BouXkwznH9NCJCJ0WiMkTx2JSUAAmBPrBdZQeoz3c4OrqAgAwGrvQ"
+    "1n4Vxs5u1NY1oOrSj6iuuYKy87UoLb8EQRCs8Wdp3EoTgT1lyN2cba0MZTtgdMqa+zjRDgJ8hpI+wN8bKQmRiI0KR1RECNzdRsnS"
+    "095hRNGZChScLEXOkVOob2iWlZ/GrTCGjYXz/J9FZqbsO12WA8Ykr8kEaIOl6VxcnJGSEIl7Fs1FTGQYOLNNX0gQBBQWleHAN8eR"
+    "c+QUurt7bFLOCGW/S5fxkWPHdrTJyWRI//m0tDTdxcaATQQ8bUk6N1cX/Dz1Tjy2fCH8fb2GUvSQ+XdzO/buP4JP9+ahvcNo17KH"
+    "MWedYUr9Z+622qFmYLEDhqRmuHh3CbsAPGhuGicnHR76RRJ+9dAieI52s7RIq9LadhUff/I37N6Xj95ek6JahgkVzImSC7/ZUjOU"
+    "xJY5YGYmjz1Sv5uANHOTRM4Oxm/XLkPw1ECLxdmSqporeHfj5yg4afOx1pFAFXdiSQXfbL5gaUKdJcaxfGYWAY+bY6vXO+O59Aex"
+    "bu0yjPHxtFSXzfH28sDihXHw8vTAiaIymLSesxy8BQFLgkJjv6irLGy1JKHZLWB0UvqrjOEVc2zHj/PFm79bgVkzpliiRTFKymvw"
+    "0us7UFNrswH/kcI54j3xhkPbW8xNYFYLGJOy+kEGlmWObVxUOD7441oEBfqZq0Fx/Hy9cM+iuSguqULdD41Ky1EzAUzQzQmbcs+e"
+    "ixfzzXqkDOqA0ckZwQw4AGDQAbrEu+7Au5lPwHWUizllOxR6vTMWJceg+tKPOH/xstJy1AtDSBc3+l2+UPCVOeaSDhiSmuHiZqKD"
+    "AKYOltH998bj1Rceg5OTRa+VDoWOcyQlzEFDYytKyofUqdMAwIDYwKlx5+suFJ4ZzJZLfdk3tzv49FpifAReWLvMZgPK9oQzhhef"
+    "XY4FiVFKS1E7WVGJq0MGMxJtrmISn5oFxndI2QBAbGQY3nttlapbvpthjGF+fATOlVThUl2D0nLUigtnPN4nZvGf64vzRQdcxVpA"
+    "Bq7bBsBZqoSJE/zx3muroHcefotfnJ10eOuVlarqTDkaBIp2baiXnKq9rQPGJKWvwCDr+fTOTnhz/UrZiwccGQ93V7y5fuWwvMHs"
+    "BsNzUQtWzxD7+hYHDEnNcAHD64Pl++zTD2B66ES58hyeGWGT8MyT9ystQ83oucC3QmTM+RYHvLaHQ3LeLHJ2MH7x83nWkacClt6X"
+    "gKg7QpWWoWJofmzKmqW3+2aAA0ZHr3IGsE4qK52O4/lnloINgx6vuTDGsC4jbVh1tOwNEb1zzb8GMMABmafTQ4PtXvvlg8kInTbB"
+    "yvIcn+CpgVh633ylZaiZydzL6Vc3XxzogFx6fZ+bqwseX77QyrrUw8qH74abq/pmeRwFAnt5ZlrmgKNVbjhg34kF7CdSGaQtSYCX"
+    "p7ut9Dk8Xp7ueODeu5SWoWYmuzbUP9L/wg0HJMKjUin1emcsfyDRRrrUwyNLU+DiIjk8qiEFw9r+H687IBOAR25jfoOFiVHws/My"
+    "ekfEd4wnku66Q2kZaiYiOjn9xjwnB4C4pIyIwTofixfG2ViXetDqQh6MsPL67xwABCYkSSXw9/NGzBxtHOw6c2NmwN9PO0luyDA8"
+    "HJKa4QL89xEs6YAL5keCc8mFMyMKzpj2GJaHt08P5gEAT0tL06HvcEhRYqPC7aJKTcRGhiktQdUIguluAODVTePCIXEyKeccc2YF"
+    "202YWoieE6Y9FWTAwFIBgBMJks3b9NCJGO3hah9VKmK0hyvCQ4KUlqFmZkYuXBPIiTBdyioseORNu5lLyDTH2uusNpwEIYIDkGwB"
+    "JwUF2EmO+tDqRh4ksNmcAMkXvMkTx9pLj+qYotWNPBhmczAmOaA1ftwYe8lRHYHjfJWWoGoYo1AO0GgpIw93rQMihofWOZMFEfPh"
+    "6ItEJMpw3vMhF21plmy8OQAPKQtXrZJFcdNuTrl4c9jg5HMNDXPh6AtoJ4rR2GUnKerj6tVOpSWonTaOvqiKonRolSzKVe3mlAf1"
+    "OaBkC6idpyxOe7tWN7JgaONEKJeyufxDk73kqA7tLEHZNHMw+k7Koqrmir3EqI6LWt3Ig6GCg+islI3mgOJU1fyotASVw0q5ntEp"
+    "KZPy81YNDTasqDg/5PAYGgAgUCm/FmTkezGbkvIatGkv27fQ1m5EWaXmgHIgYqXXlvSyr8WMBEHAqbMV9tKkGgynyrSgiPJoMiT6"
+    "lfXtiiP8TcpSC+ZyK1qdyIQhD5mZAgcAT2o/DIkB6ZzDRdrd3g9BEJB7VPLVWWMwiPKBa9sy8/P/3AnQZ2K29Y0tKCwqs5Myx+e4"
+    "oQSNTRYFBNK4CYEjB+h3NoxA9KFUgq++LbC1JtWg1YVsKk4e2lIC9HPAk3lbDQAViaU4dLgI9Y1mR2AatjQ2tSLv76eVlqFqGMNO"
+    "XFuFNXBjK+Oi4bi6u3vw2V/zbKtMBezccwhdXVrgaxkQmLDr+ocBDkjN3f8LgmjIzb1fHkFzS7stxTk0La0d2HfgmNIy1A3hWOGh"
+    "reevfxzggAbD9h5wekcsrbGzG3/57FtbynNoPtx5UFuCJRPGaVv/z7ecLWEcE/AxCKKB0j77Ig/lI3AGoPJCHfbuP6q0DLVTMWVM"
+    "/e7+F25xwHPZmd0E9oJYDiaTgHc3fg6ikbOSn4jw7qZs9PaKRpzSMAfG3s7Ozh5Qibc9XceQt/lTAKI9jlPfVeLz/ztiZXWOy559"
+    "h3HytOSySY3BqTaO8dt580XR4504w1MARF94Nn6wD9+XVVtJm+NSXFqFjR/sU1qG6iFiL57Lzuy++bpo5JXaC4WN46fFuTHgtiGR"
+    "TIKAwqJS3Hv3XOj1w/PQ7rZ2I9Kf34SW1g6lpagbQr4hL+v5230lfcBdc88GAMfFvr5U14Dn1m9Hd/fwGxfr6TXhxdc+0pbdy6eX"
+    "dOwZiGz/lYw9dfmyQZgYcudhIloBQH9bmytNqLx4GQvmRw6b8F0CEda/8TGO/lNyt4KGGRDDO4acLNF1BoMGP6s9f7xp/LS4Ogbc"
+    "J2ZTVXMFDU2tuOsns1TvhIIg4K0/7cZXhwqVljIcKOj09X9cKmC1WdH3Ll8oPD1hatxYALFiNiXlNaiorEVifAR0OnUG9evu6cX6"
+    "t/6iLTawDk0mYMGZA+9Jbqs021PiY6Z83Wx0j4TEgZYXa67gbPEFzI+PUF3HpK3diN+8vA3Hjp9TWspwgIixh0/mZon2H65jtgMW"
+    "FxfT1MDZ/9/r5LyYAePE7Op+aMQ3uQbMmjEFY/19zM1eUb4vq8aadZtRWnFJaSnDAgJeNORmfWSOrUXPypqaou6g0NgDJLD7mcTJ"
+    "+u0dRhw8VAgPd1fMnD7ZYd8LiQh79h3Gy6/vQHOLNtRiDQj0viF3y3pz7S1+WaurLGwNCo39AgL7GQDR41NNgoB/FBSj8GQZZoRP"
+    "gq+Pp6VF2ZTy87X47asfYt+BYxCEkTOtaGN2GxICnkR+vtkVOuSmaW5iRlAvN+UysEFjeOl0HMvuT8SKXy6Ct5fkcYQ2p7mlHR/t"
+    "+hrZXx6ByaTtc7Eiu42+/o/fbrZDClnPxsiFawJ1JjoIIMIce9dReixZ/FM8tmyB3WOtNTW34a/7j+KT7FztxC8rQ6D3DQkBv0Fm"
+    "psV3tOyXs5mJqz1cdWwXCEvMTaPXOyN53hwsXhiHudHhNos4JAgCjhtK8NW3Bcg9enpYztgoDBHoJUPulreHmoG1egcsJnnNBoBe"
+    "sTRPP18vJM+bg9iocERFhMBztJssIa1tV3HyTAUKDCXIPXpK271mO1rA6IkTOVv2ysnEqt3T6OQ1aQy0FcCQ4hdwzhEWPAFhIUGY"
+    "FBSAyUEBCBznC3f3URjt4XbjvGqjsQtt7VfR0dGJuh8aUXXpR1TVXEF5ZS3KKmu1Pcw2hjH6Vy+x5UW5WVWy87KGoP5Ez1s1njk7"
+    "fwhgsbXz1lCcHmL4A5p7NhgM263yPmOrAToWm7z6CQJ7D4CXjcrQsCeEfB3n6cdzNhVbM1ubjhBHJ67yY1y/AaAnAahrbk7jOtWM"
+    "0UuFOVs+hQ0iKthliiIuJT1MIHoHYEvsVaaGbCrA2NvGMX47LR3bswS7OsPclIz/MZEpA2CPAnC3Z9kaZkEgHGOctk0ZU7/75g1E"
+    "tkCR1mhO4q+9dbqelYzwMIBIpXRo3KCCMewEE3b13zRuDxT/x8cuWj0RPfgZMb4EoAQAWvwr29MEsHxAyNMxXa61OxaWoLgD9icx"
+    "MdOpg9WHE6MIBnYHMTYLRH7o60l7X/vRHFSabgDtAJoJaGOENoBKwXkZAWVMMH1/Yv7Y8qFMm9mC/wDNq6nIlm6ggQAAAABJRU5E"
+    "rkJggg=="
+    ;
 static bool g_texTried = false;
 // v2.29: decodifica base64 (los PNG incrustados vienen en base64)
 static int B64Val(char c) {
@@ -2629,6 +3138,46 @@ static void LoadRadioTextures() {
         if (!raw.empty()) g_texGear = LoadPngFromMemory(raw.data(), raw.size(), false, false);
         Log("  engranaje: %s", g_texGear ? "ok (textura incrustada)" : "FALTA (se dibuja a mano)");
     }
+    // 2.0.21: glifos del kit (SVG de Daniel rasterizados a PNG).
+    {
+        std::vector<unsigned char> raw = B64Decode(kGlyphGoToB64);
+        if (!raw.empty()) g_texGlyphGoTo = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphNextB64);
+        if (!raw.empty()) g_texGlyphNext = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphLockB64);
+        if (!raw.empty()) g_texGlyphLock = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphMusicB64);
+        if (!raw.empty()) g_texGlyphMusic = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        Log("  glifos: ir=%s sig=%s cand=%s nota=%s", g_texGlyphGoTo ? "ok" : "FALTA", g_texGlyphNext ? "ok" : "FALTA", g_texGlyphLock ? "ok" : "FALTA", g_texGlyphMusic ? "ok" : "FALTA");
+        // 2.0.22: mas glifos del kit (rueda, panel, lista).
+        raw = B64Decode(kGlyphCloseB64);
+        if (!raw.empty()) g_texGlyphClose = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphEqualizerB64);
+        if (!raw.empty()) g_texGlyphEqualizer = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphSearchB64);
+        if (!raw.empty()) g_texGlyphSearch = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphPreviewB64);
+        if (!raw.empty()) g_texGlyphPreview = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphRestoreB64);
+        if (!raw.empty()) g_texGlyphRestore = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphGearKitB64);
+        if (!raw.empty()) g_texGlyphGearKit = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphChevronDownB64);
+        if (!raw.empty()) g_texGlyphChevron = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        Log("  glifos2: x=%s eq=%s lupa=%s prev=%s rest=%s engr=%s chev=%s", g_texGlyphClose ? "ok" : "FALTA", g_texGlyphEqualizer ? "ok" : "FALTA", g_texGlyphSearch ? "ok" : "FALTA", g_texGlyphPreview ? "ok" : "FALTA", g_texGlyphRestore ? "ok" : "FALTA", g_texGlyphGearKit ? "ok" : "FALTA", g_texGlyphChevron ? "ok" : "FALTA");
+        // 2.0.23: mas glifos del kit (rueda y panel).
+        raw = B64Decode(kGlyphLiveDotB64);
+        if (!raw.empty()) g_texGlyphLiveDot = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphNoStationB64);
+        if (!raw.empty()) g_texGlyphNoStation = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphSliderThumbB64);
+        if (!raw.empty()) g_texGlyphSliderThumb = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphSwitchOnB64);
+        if (!raw.empty()) g_texGlyphSwitchOn = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        raw = B64Decode(kGlyphSwitchOffB64);
+        if (!raw.empty()) g_texGlyphSwitchOff = LoadPngFromMemory(raw.data(), raw.size(), false, false);
+        Log("  glifos3: vivo=%s sinem=%s pomo=%s swon=%s swoff=%s", g_texGlyphLiveDot ? "ok" : "FALTA", g_texGlyphNoStation ? "ok" : "FALTA", g_texGlyphSliderThumb ? "ok" : "FALTA", g_texGlyphSwitchOn ? "ok" : "FALTA", g_texGlyphSwitchOff ? "ok" : "FALTA");
+    }
 }
 // v2.55: recargar iconos (al cambiar el interruptor de fondo de color):
 // borra las texturas GL y marca para recargar en el siguiente cuadro, con el
@@ -2838,6 +3387,7 @@ static std::vector<TouchEv> g_evs;
 static bool g_cap = false;
 static uintptr_t (*Touch_orig)(int, int, int, int);
 static bool g_touchForWheel = false;  // v2.57: el toque es de la rueda (el juego no lo ve)
+static bool g_panelClosedOutside = false;  // 2.0.14: el panel se cerro por tocar fuera (Touch_hook lo pone, DrawFrame guarda y registra)
 static uintptr_t Touch_hook(int type, int idx, int x, int y) {
     bool down = (type == 2), up = (type == 1 || type == 4);
     if (idx == 0) {
@@ -2861,6 +3411,13 @@ static uintptr_t Touch_hook(int type, int idx, int x, int y) {
                           (float)y >= g_trackListRectY && (float)y <= g_trackListRectY + g_trackListRectH;
             }
             g_touchForPanel = inPanel;
+            // 2.0.14: tocar fuera del panel (a la derecha, juego visible) lo
+            // cierra; el toque se traga entero (ni el juego ni el mod lo
+            // procesan). El guardado y el registro los hace DrawFrame.
+            if (g_settings && !inPanel && g_panelRectW > 0.0f) {
+                g_settings = false; g_panelClosedOutside = true;
+                return 0;
+            }
             // v2.57: con la rueda abierta (y no el panel), el toque es de la
             // rueda: el juego no lo ve, asi no se mueve la camara ni
             // responden los botones del juego. El doble toque del claxon
@@ -2955,6 +3512,205 @@ static ImFont* g_fontUI = nullptr;  // v2.3: letra del panel (32 px, legible al 
 // v2.16: tamano y posicion del boton flotante (se arrastra con el dedo y se
 // bloquea desde el panel; la etiqueta va a la izquierda, o a la derecha si
 // el boton esta en la mitad izquierda de la pantalla para que no se salga).
+struct RadioSong { int station; int trackId; const char* title; };
+static const RadioSong kRadioSongs[] = {
+    {1, 231, "Masta Ace - Me and the Biz"},
+    {1, 238, "Big Daddy Kane - Warm It Up, Kane"},
+    {1, 245, "Kool G Rap & DJ Polo - Road to the Riches"},
+    {1, 252, "Public Enemy - Rebel Without a Pause"},
+    {1, 259, "Rob Base and DJ E-Z Rock - It Takes Two"},
+    {1, 266, "Eric B. & Rakim - I Know You Got Soul"},
+    {1, 273, "Brand Nubian - Brand Nubian"},
+    {1, 280, "Slick Rick - Children's Story"},
+    {1, 287, "Gang Starr - B.Y.S."},
+    {1, 294, "Ultramagnetic MCs - Critical Beatdown"},
+    {1, 301, "Biz Markie - The Vapors"},
+    {1, 308, "Spoonie Gee - The Godfather"},
+    {2, 365, "Jerry Reed - Amos Moses"},
+    {2, 372, "Conway Twitty and Loretta Lynn - Louisiana Woman, Mississippi Man"},
+    {2, 379, "The Desert Rose Band - One Step Forward"},
+    {2, 386, "Statler Brothers - New York City"},
+    {2, 393, "Statler Brothers - Bed of Rose's"},
+    {2, 400, "Asleep At The Wheel - The Letter That Johnny Walker Read"},
+    {2, 407, "Juice Newton - Queen of Hearts"},
+    {2, 414, "Hank Williams - Hey Good Lookin'"},
+    {2, 421, "Patsy Cline - Three Cigarettes in an Ashtray"},
+    {2, 428, "Eddie Rabbitt - I Love a Rainy Night"},
+    {2, 435, "Willie Nelson - Crazy (1961 Demo)"},
+    {2, 442, "Mickey Gilley - Make the World Go Away"},
+    {2, 449, "Ed Bruce - Mammas Don't Let Your Babies Grow Up to Be Cowboys"},
+    {2, 456, "Merle Haggard - Always Wanting You"},
+    {2, 463, "Whitey Shafer - All My Ex's Live in Texas"},
+    {3, 513, "Tom Petty - Runnin' Down a Dream"},
+    {3, 520, "Heart - Barracuda"},
+    {3, 527, "Joe Cocker - Woman to Woman"},
+    {3, 534, "Rod Stewart - Young Turks"},
+    {3, 541, "David Bowie - Somebody Up There Likes Me"},
+    {3, 547, "Grand Funk Railroad - Some Kind of Wonderful"},
+    {3, 554, "Kiss - Strutter"},
+    {3, 561, "Toto - Hold the Line"},
+    {3, 564, "Creedence Clearwater Revival - Green River"},
+    {3, 570, "The Who - Eminence Front"},
+    {3, 577, "America - A Horse with No Name"},
+    {3, 584, "Foghat - Slow Ride"},
+    {3, 591, "Billy Idol - White Wedding"},
+    {3, 598, "Humble Pie - Get Down to It"},
+    {3, 605, "Eddie Money - Two Tickets to Paradise"},
+    {3, 612, "Boston - Smokin'"},
+    {3, 619, "Lynyrd Skynyrd - Free Bird"},
+    {4, 827, "Ohio Players - Love Rollercoaster"},
+    {4, 834, "George Clinton - Loopzilla"},
+    {4, 841, "Cameo - Candy"},
+    {4, 848, "Gap Band - You Dropped a Bomb on Me"},
+    {4, 855, "Rick James - Cold Blooded"},
+    {4, 862, "Zapp - I Can Make You Dance"},
+    {4, 869, "Kool & The Gang - Hollywood Swinging"},
+    {4, 876, "Maze - Twilight"},
+    {4, 883, "Fatback Band - Yum Yum (Gimme Some)"},
+    {4, 890, "Ronnie Hudson and The Street People - West Coast Poplock"},
+    {4, 897, "Lakeside - Fantastic Voyage"},
+    {4, 904, "Dazz Band - Let It Whip"},
+    {4, 911, "The Isley Brothers - Between The Sheets"},
+    {4, 918, "MFSB feat. The Three Degrees - Love Is The Message (Love Groove Bonus)"},
+    {4, 925, "Ohio Players - Funky Worm"},
+    {4, 932, "Roy Ayers - Running Away"},
+    {4, 939, "Johnny Harris - Odyssey"},
+    {5, 981, "Joe Smooth (feat. Anthony Thomas) - Promised Land (Club Mix)"},
+    {5, 986, "808 State - Pacific 202"},
+    {5, 991, "A Guy Called Gerald - Voodoo Ray"},
+    {5, 996, "Frankie Knuckles (feat. Jamie Principle) - Your Love"},
+    {5, 1001, "Raze - Break 4 Love"},
+    {5, 1006, "Cultural Vibe - Ma Foom Bey (Love Chant Version)"},
+    {5, 1011, "Jomanda - Make My Body Rock (The Basic Mix)"},
+    {5, 1016, "CeCe Rogers - Someday"},
+    {5, 1021, "The Night Writers - Let The Music Use You"},
+    {5, 1026, "Mr. Fingers - Can You Feel It? (Chuck D. Mix)"},
+    {5, 1031, "Marshall Jefferson - Move Your Body"},
+    {5, 1036, "Maurice - This Is Acid (K & T Mix)"},
+    {5, 1041, "The Todd Terry Project - Weekend"},
+    {5, 1046, "Fallout - The Morning After (Sunrise Mix)"},
+    {5, 1051, "Robert Owens - I'll Be Your Friend (Original DEF Mix)"},
+    {5, 1056, "The 28th Street Crew - I Need A Rhythm"},
+    {6, 1111, "Dr. Dre feat. (Snoop Dogg) - Fuck wit Dre Day (And Everybody's Celebratin')"},
+    {6, 1118, "2Pac (feat. Pogo) - I Don't Give a Fuck"},
+    {6, 1125, "Dr. Dre feat. (Snoop Dogg) - Nuthin' But A 'G' Thang"},
+    {6, 1132, "Compton's Most Wanted - Hood Took Me Under"},
+    {6, 1139, "The D.O.C. - It's Funky Enough"},
+    {6, 1146, "N.W.A. - Alwayz into Somethin'"},
+    {6, 1152, "N.W.A. - Express Yourself"},
+    {6, 1158, "Kid Frost - La Raza"},
+    {6, 1164, "Cypress Hill - How I Could Just Kill a Man"},
+    {6, 1169, "Above the Law - Murder Rap"},
+    {6, 1176, "Eazy-E - Eazy-Er Said Than Dunn"},
+    {6, 1183, "Da Lench Mob (feat. Ice Cube) - Guerillas in tha Mist"},
+    {6, 1190, "Ice Cube - It Was a Good Day"},
+    {6, 1195, "Ice Cube (feat. Das EFX) - Check Yo Self (The Message Remix)"},
+    {6, 1202, "Dr. Dre (feat. Snoop Dogg) - Deep Cover"},
+    {6, 1208, "Too $hort - The Ghetto"},
+    {7, 1259, "Faith No More - Midlife Crisis"},
+    {7, 1266, "Primal Scream - Movin' on Up"},
+    {7, 1273, "Depeche Mode - Personal Jesus"},
+    {7, 1280, "Danzig - Mother"},
+    {7, 1287, "Helmet - Unsung"},
+    {7, 1294, "Living Colour - Cult of Personality"},
+    {7, 1301, "Ozzy Osbourne - Hellraiser"},
+    {7, 1308, "Rage Against the Machine - Killing in the Name"},
+    {7, 1315, "Guns N' Roses - Welcome to the Jungle"},
+    {7, 1322, "Jane's Addiction - Been Caught Stealing"},
+    {7, 1329, "Soundgarden - Rusty Cage"},
+    {7, 1336, "L7 - Pretend We're Dead"},
+    {7, 1343, "The Stone Roses - Fools Gold"},
+    {7, 1350, "Alice in Chains - Them Bones"},
+    {7, 1357, "Stone Temple Pilots - Plush"},
+    {8, 1399, "Soul II Soul - Keep On Movin'"},
+    {8, 1406, "Samuelle - So You Like What You See"},
+    {8, 1413, "Ralph Tresvant - Sensitivity"},
+    {8, 1420, "En Vogue - My Lovin' (You're Never Gonna Get It)"},
+    {8, 1427, "SWV - I'm So Into You"},
+    {8, 1434, "Guy - Groove Me"},
+    {8, 1441, "Johnny Gill - Rub You the Right Way"},
+    {8, 1448, "Boyz II Men - Motownphilly"},
+    {8, 1455, "Bobby Brown - Don't Be Cruel"},
+    {8, 1462, "Aaron Hall - Don't Be Afraid (Jazz You Up)"},
+    {8, 1469, "Bell Biv DeVoe - Poison"},
+    {8, 1476, "Wreckx-n-Effect - New Jack Swing"},
+    {8, 1483, "Today - I Got the Feeling"},
+    {9, 1542, "Augustus Pablo - King Tubby Meets Rockers Uptown"},
+    {9, 1549, "Toots & The Maytals - Funky Kingston"},
+    {9, 1556, "Blood Sisters - Ring My Bell"},
+    {9, 1563, "Black Harmony - Don't Let It Go to Your Head"},
+    {9, 1570, "Dennis Brown - Revolution"},
+    {9, 1577, "I-Roy - Sidewalk Killer"},
+    {9, 1584, "Shabba Ranks - Wicked Inna Bed"},
+    {9, 1591, "Buju Banton - Batty Rider"},
+    {9, 1598, "Dillinger - Cokane in My Brain"},
+    {9, 1605, "Willi Williams - Armagideon Time"},
+    {9, 1612, "Barrington Levy - Here I Come"},
+    {9, 1619, "Black Uhuru - Great Train Robbery"},
+    {9, 1625, "Reggie Stepper - Drum Pan Sound"},
+    {9, 1632, "Toots & The Maytals - Pressure Drop"},
+    {9, 1639, "Max Romeo & The Upsetters - Chase The Devil"},
+    {9, 1645, "Pliers - Bam Bam"},
+    {10, 1706, "Charles Wright & the Watts 103rd Street Rhythm Band - Express Yourself"},
+    {10, 1713, "Booker T. & the MG's - Green Onions"},
+    {10, 1720, "Maceo & The Macks - Cross The Tracks (We Better Go Back)"},
+    {10, 1727, "Bobby Byrd - Hot Pants - I'm Coming, I'm Coming, I'm Coming"},
+    {10, 1734, "Lyn Collins - Think (About It)"},
+    {10, 1741, "The Blackbyrds - Rock Creek Park"},
+    {10, 1748, "Bob James - Nautilus"},
+    {10, 1754, "James Brown - Funky President"},
+    {10, 1761, "The JB's - The Grunt"},
+    {10, 1768, "The Chakachas - Jungle Fever"},
+    {10, 1775, "War - Low Rider"},
+    {10, 1782, "Maceo & The Macks - Soul Power '74"},
+    {10, 1787, "Gloria Jones - Tainted Love"},
+    {10, 1790, "Sir Joe Quarterman & Free Soul - (I Got) So Much Trouble In My Mind"},
+    {10, 1796, "Lyn Collins - Rock Me Again And Again"},
+    {10, 1803, "Bobby Byrd - I Know You Got Soul"},
+    {10, 1809, "James Brown - The Payback"},
+    {10, 1814, "Harlem Underground Band - Smokin' Cheeba Cheeba"},
+    {11, 1829, "Area 53: A Coast to Coast AM"},
+    {11, 1835, "Area 53: A Coast to Coast AM"},
+    {11, 1844, "Entertaining America with Lazlow"},
+    {11, 1850, "I Say & You Say"},
+    {11, 1853, "I Say & You Say"},
+    {11, 1856, "Lonely Hearts"},
+    {11, 1862, "Lonely Hearts"},
+    {11, 1865, "Gardening with Maurice"},
+    {11, 1874, "Entertaining America"},
+    {11, 1877, "WCTR News"},
+    {11, 1907, "WCTR News"},
+    {11, 1910, "The Tight End Zone"},
+    {11, 1913, "The Tight End Zone"},
+    {11, 1916, "The Wild Traveler"},
+    {11, 1919, "The Wild Traveler"},
+};
+
+// ID de la pista que suena en una emisora normal (1-11): el primer valor
+// valido de TM+0xd8/dc/c4 que sea un ID pequeno (< 1297612800). Para la 12
+// los IDs son 1297612800+n y los da UT_CurrentTrackIdx, no esta funcion. -1 si no hay ninguno.
+// (El log de la 2.0.10 lo confirma: en la 2, d8=407, c4=407; 407 es
+// "Juice Newton - Queen of Hearts" en la tabla de abajo.)
+static int RadioTrackId() {
+    if (!g_trackManager) return -1;
+    const char* tm = (const char*)g_trackManager;
+    int d8 = *(const int*)(tm + 0xd8);
+    int dc = *(const int*)(tm + 0xdc);
+    int c4 = *(const int*)(tm + 0xc4);
+    if (d8 >= 0 && d8 < 1297612800) return d8;
+    if (dc >= 0 && dc < 1297612800) return dc;
+    if (c4 >= 0 && c4 < 1297612800) return c4;
+    return -1;
+}
+// Titulo "Artista - Titulo" de la cancion que suena en una emisora normal,
+// por (emisora, ID de pista). nullptr si no esta en la tabla.
+static const char* RadioSongTitle(int station, int trackId) {
+    if (station < 1 || station > 11 || trackId < 0) return nullptr;
+    for (size_t i = 0; i < sizeof(kRadioSongs)/sizeof(kRadioSongs[0]); ++i)
+        if (kRadioSongs[i].station == station && kRadioSongs[i].trackId == trackId)
+            return kRadioSongs[i].title;
+    return nullptr;
+}
 static float BtnSize(float H) { return H * 0.06f * g_cfg.btnTam / 100.0f; }
 static ImVec2 BtnPos(float W, float H, float bs) {
     if (g_cfg.btnX >= 0.0f && g_cfg.btnY >= 0.0f) return ImVec2(g_cfg.btnX * W, g_cfg.btnY * H);
@@ -2967,12 +3723,21 @@ static ImVec2 BtnPos(float W, float H, float bs) {
 // (van sincronizados).
 static std::string g_marqTrack;
 static std::chrono::steady_clock::time_point g_marqStart = std::chrono::steady_clock::now();
-static float MarqueeOff(const char* track, float textW, float availW) {
+static float MarqueeOffFor(const char* track, float textW, float availW, std::string& lastTrack, std::chrono::steady_clock::time_point& start) {
     if (textW <= availW) return 0.0f;
-    if (g_marqTrack != track) { g_marqTrack = track; g_marqStart = std::chrono::steady_clock::now(); }
-    double el = std::chrono::duration<double>(std::chrono::steady_clock::now() - g_marqStart).count();
+    if (lastTrack != track) { lastTrack = track; start = std::chrono::steady_clock::now(); }
+    double el = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
     if (el <= 1.0) return 0.0f;
     return (float)fmod((el - 1.0) * 40.0, (double)textW + 60.0);
+}
+static float MarqueeOff(const char* track, float textW, float availW) {
+    return MarqueeOffFor(track, textW, availW, g_marqTrack, g_marqStart);
+}
+static std::string g_marqTitleTrack;
+static std::chrono::steady_clock::time_point g_marqTitleStart = std::chrono::steady_clock::now();
+// 2.0.22: marquesina del titulo de la cancion (independiente de la del artista/sublinea).
+static float MarqueeOffTitle(const char* track, float textW, float availW) {
+    return MarqueeOffFor(track, textW, availW, g_marqTitleTrack, g_marqTitleStart);
 }
 // v1.3: segunda linea de la etiqueta del boton flotante. En la 12 muestra
 // la cancion que suena COMPLETA (la marquesina la desplaza si no cabe);
@@ -3018,6 +3783,101 @@ static float g_lblClipL = 0, g_lblClipR = 0;  // hueco del nombre entre las flec
 static float g_lblTrackY = 0;  // Y de la linea de la cancion en la etiqueta
 // v2.2: geometria del boton flotante (icono + etiqueta con estacion y genero).
 // El toque vale en todo el conjunto (icono o etiqueta).
+// 2.0.23: SplitArtistTitle se define mas abajo (antes de DrawTrackList);
+// PillSongParts y DrawWheel la usan antes, asi que va declarada aqui.
+static void SplitArtistTitle(const char* name, char* artist, size_t aCap, char* title, size_t tCap);
+// ---- pastilla del boton flotante (2.0.21-2.0.23, adaptado a v1) ----
+// Estado de animacion de la pastilla (ocultar a los pillTiempo s, entrada,
+// pulso del logo) y del temblor del candado (boton bloqueado).
+static std::chrono::steady_clock::time_point g_pillLastChange = std::chrono::steady_clock::now();
+static std::chrono::steady_clock::time_point g_pillAnimStart = std::chrono::steady_clock::now();
+static std::chrono::steady_clock::time_point g_logoPulseStart = std::chrono::steady_clock::now();
+static bool g_pillAnimInit = false;
+static std::chrono::steady_clock::time_point g_lockShakeStart = std::chrono::steady_clock::now();
+static bool g_lockShakeInit = false;
+static std::chrono::steady_clock::time_point g_btnDragStart = std::chrono::steady_clock::now();
+static bool g_lockShook = false;  // 2.0.21: el temblor del candado ya se disparo en esta pulsacion
+static float PillAlphaF() {
+    if (!g_pillAnimInit) return 1.0f;
+    float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_pillLastChange).count();
+    float target = (g_current == 12) ? 0.5f : 0.0f;
+    float pt = (float)g_cfg.pillTiempo;  // 2.0.23: segundos en completo (ajuste del panel, 1-10)
+    if (dt < pt) return 1.0f;
+    if (dt >= pt + 0.3f) return target;
+    float t = (dt - pt) / 0.3f;
+    return 1.0f + (target - 1.0f) * t;
+}
+// true si la pastilla de la 12 esta en compacto (mas de pillTiempo s sin cambio).
+static bool PillCompact() {
+    if (g_current != 12) return false;
+    if (!g_pillAnimInit) return false;
+    float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_pillLastChange).count();
+    return dt >= (float)g_cfg.pillTiempo;  // 2.0.23
+}
+// 0..1: progreso de la animacion de entrada de la pastilla (0.25 s).
+static float PillEnterF() {
+    if (!g_pillAnimInit) return 1.0f;
+    float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_pillAnimStart).count();
+    if (dt >= 0.25f) return 1.0f;
+    if (dt <= 0.0f) return 0.0f;
+    return dt / 0.25f;
+}
+// 1.0..1.12: pulso del logo al cambiar/tocar (150 ms).
+static float LogoPulseF() {
+    if (!g_pillAnimInit) return 1.0f;
+    float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_logoPulseStart).count();
+    if (dt >= 0.15f || dt <= 0.0f) return 1.0f;
+    return 1.0f + 0.12f * sinf(3.14159265f * dt / 0.15f);
+}
+// Marca un cambio de emisora/cancion (o un toque que reabre la pastilla):
+// reinicia el temporizador de ocultar y la animacion de entrada + pulso.
+static void PillMarkChange() {
+    auto now = std::chrono::steady_clock::now();
+    g_pillLastChange = now;
+    g_pillAnimStart = now;
+    g_logoPulseStart = now;
+    g_pillAnimInit = true;
+}
+// Detecta un cambio de emisora o de cancion y reinicia la pastilla. Se
+// llama al empezar a dibujar el boton flotante (GL e ImGui).
+// v1: la pista actual la da UT_CurrentTrackIdx (reproductor propio).
+static void PillTick() {
+    static int s_lastStation = -1;
+    static int s_lastTrack = -2;
+    int cur = UT_CurrentTrackIdx();
+    if (g_current != s_lastStation || cur != s_lastTrack) {
+        s_lastStation = g_current;
+        s_lastTrack = cur;
+        PillMarkChange();
+    }
+}
+// 2.0.10: la 2a linea de la etiqueta (genero/cancion) se muestra si
+// mostrarGenero esta activo, o siempre en la 12 con canciones escaneadas
+// (v1.9.88: en la 12 la 2a linea es el nombre de la cancion y no depende
+// de ese ajuste).
+static bool BtnShowSub() {
+    if (g_cfg.mostrarGenero) return true;
+    return g_current == 12 && !ut_tracks.empty();
+}
+// Titulo y artista de la cancion actual de la 12 (para la pastilla).
+// v1: el nombre lo da UT_TrackDisplayName (la que suena, o la siguiente si
+// aun no arranco); se divide con SplitArtistTitle como en la lista.
+static void PillSongParts(std::string& artist, std::string& title) {
+    artist.clear(); title.clear();
+    if (g_current != 12 || ut_tracks.empty()) return;
+    const char* disp = UT_TrackDisplayName();
+    if (!disp || !disp[0]) return;
+    char a[256], t[256];
+    SplitArtistTitle(disp, a, sizeof a, t, sizeof t);
+    artist = a; title = t;
+    if (title.empty()) { title = disp; artist.clear(); }
+}
+// Color de acento de la emisora para la barra de la pastilla (2.0.21).
+static ImU32 StationAccentCol(int st, int alpha) {
+    if (st == 2) return IM_COL32(43, 217, 106, alpha);   // K-Rose #2BD96A
+    if (st == 12) return IM_COL32(31, 210, 255, alpha);  // User tracks #1FD2FF
+    return IM_COL32(g_cfg.ringR, g_cfg.ringG, g_cfg.ringB, alpha);
+}
 static void FloatBtnGeom(float W, float H, ImVec2& iconPos, ImVec2& labelPos, ImVec2& labelSize, float& bs) {
     bs = BtnSize(H);
     iconPos = BtnPos(W, H, bs);
@@ -3026,43 +3886,62 @@ static void FloatBtnGeom(float W, float H, ImVec2& iconPos, ImVec2& labelPos, Im
     BtnLabelSizes(H, ns, ts);
     ImVec2 nsz = font->CalcTextSizeA(ns, FLT_MAX, 0.0f, kStationName[g_current], nullptr);
     ImVec2 tsz = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, BtnSubLine(), nullptr);
-    // v1.7: "Ocultar genero" solo quita la SEGUNDA linea (genero/cancion);
-    // la ventana (nombre de la emisora) sigue. Antes ocultaba toda la
-    // ventana; para eso ya esta "Ocultar ventana de emisora" (ocultarNombre).
-    // v1.8: en la 12 la 2a linea es el NOMBRE DE LA CANCION (no un genero) y
-    // las flechas cambian de cancion: "Ocultar genero" NO quita nada en la
-    // 12 (ni el nombre ni las flechas). Solo quita el genero en la 1-11.
-    bool showSub = g_cfg.mostrarGenero || (g_current == 12 && ut_active);
-    float subW = 0.0f;
-    float arrowW = 0.0f;
-    float ar = ts * 0.8f;
-    float agap = H * 0.008f;
-    if (showSub) {
-        subW = tsz.x;
+    bool showSub = BtnShowSub();
+    bool is12 = (g_current == 12 && !ut_tracks.empty() && !g_cfg.ocultarNombre);
+    bool compact = PillCompact();  // 2.0.21: la 12 en compacto (una linea) tras pillTiempo s
+    float btnD = 0.0f;  // diametro de los botones circulares < > (solo en la 12)
+    float lw = 0.0f, lh = 0.0f;
+    if (is12 && compact) {
+        // Compacto: una linea ("Artista - Titulo") + botones < > de 40 px.
+        btnD = bs * 0.625f;
         float cap = H * 0.22f * (g_cfg.btnTam / 100.0f);
-        if (g_current == 12 && ut_active && subW > cap) subW = cap;  // v1.3: la etiqueta no crece con nombres largos (marquesina)
-        if (g_current == 12 && ut_active) arrowW = 2.0f * (2.0f * ar + agap);
+        float subW = tsz.x;
+        if (subW > cap) subW = cap;
+        lw = subW + 2.0f * btnD + H * 0.008f + H * 0.012f + H * 0.02f;
+        lh = ts + H * 0.02f;
+    } else if (is12) {
+        // Completo: nombre + titulo + artista (3 lineas) + botones < > de 44 px.
+        btnD = bs * 0.69f;
+        std::string pArtist, pTitle;
+        PillSongParts(pArtist, pTitle);
+        ImVec2 tiSz = font->CalcTextSizeA(ns, FLT_MAX, 0.0f, pTitle.c_str(), nullptr);
+        ImVec2 arSz = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, pArtist.c_str(), nullptr);
+        float cap = H * 0.22f * (g_cfg.btnTam / 100.0f);
+        float tw = tiSz.x; if (tw > cap) tw = cap;
+        float aw = arSz.x; if (aw > cap) aw = cap;
+        float txtW = nsz.x;
+        if (tw > txtW) txtW = tw;
+        if (aw > txtW) txtW = aw;
+        lw = txtW + 2.0f * btnD + H * 0.008f + H * 0.012f + H * 0.02f;
+        lh = ns + ns + ts + H * 0.02f;
+    } else {
+        // Emisora normal: nombre + genero (2 lineas), sin botones.
+        float subW = 0.0f;
+        if (showSub) subW = tsz.x;
+        lw = (nsz.x > subW ? nsz.x : subW) + H * 0.02f;
+        lh = ns + (showSub ? ts : 0.0f) + H * 0.02f;
     }
-    float lw = (nsz.x > subW + arrowW ? nsz.x : subW + arrowW) + H * 0.02f;
-    float lh = ns + (showSub ? ts : 0.0f) + H * 0.02f;
     labelSize = ImVec2(lw, lh);
     if (iconPos.x < W * 0.5f) labelPos = ImVec2(iconPos.x + bs + H * 0.015f, iconPos.y + bs * 0.5f - lh * 0.5f);
     else labelPos = ImVec2(iconPos.x - H * 0.015f - lw, iconPos.y + bs * 0.5f - lh * 0.5f);
-    // Geometria de las flechas dentro de la etiqueta (para dibujarlas y tocarlas).
-    // v1.9.88 (Daniel): igual que el centro de la rueda, las flechas de la
-    // etiqueta aparecen en cuanto la carpeta esta escaneada, sin esperar a
-    // que el reproductor este activo.
-    g_lblArrows = (g_current == 12 && !ut_tracks.empty() && !g_cfg.ocultarNombre);  // v1.8: las flechas de la 12 NO dependen de mostrarGenero (cambian la cancion, no son genero)
+    // Geometria de los botones circulares < > (para dibujarlos y tocarlos).
+    // Solo en la 12; v1 TIENE anterior (el reproductor propio salta atras),
+    // asi que van los dos a la derecha de la etiqueta, el < a la izquierda
+    // del > (en JPatch solo hay >, la cola solo avanza).
+    g_lblArrows = is12;
     if (g_lblArrows) {
-        g_lblArrowR = ar;
-        float subY = labelPos.y + H * 0.008f + ns;  // Y de la linea 2 (la cancion)
-        float cy = subY + ts * 0.5f;
+        g_lblArrowR = btnD * 0.5f;
         float pad = H * 0.01f;
-        g_lblPrevC = ImVec2(labelPos.x + pad + ar, cy);
-        g_lblNextC = ImVec2(labelPos.x + lw - pad - ar, cy);
-        g_lblClipL = g_lblPrevC.x + ar + agap;
-        g_lblClipR = g_lblNextC.x - ar - agap;
-        g_lblTrackY = subY;
+        float cy = labelPos.y + lh * 0.5f;
+        g_lblNextC = ImVec2(labelPos.x + lw - pad - g_lblArrowR, cy);
+        g_lblPrevC = ImVec2(g_lblNextC.x - 2.0f * g_lblArrowR - H * 0.008f, cy);
+        g_lblClipL = labelPos.x + H * 0.01f;
+        g_lblClipR = g_lblPrevC.x - g_lblArrowR - H * 0.008f;
+        if (compact) {
+            g_lblTrackY = labelPos.y + H * 0.008f;  // la unica linea
+        } else {
+            g_lblTrackY = labelPos.y + H * 0.008f + ns + ns;  // la linea del artista (la que se desplaza)
+        }
     }
 }
 static bool FloatBtnHit(float x, float y, float W, float H) {
@@ -3070,6 +3949,9 @@ static bool FloatBtnHit(float x, float y, float W, float H) {
     ImVec2 ip, lp, ls; float bs;
     FloatBtnGeom(W, H, ip, lp, ls, bs);
     if (x >= ip.x && x <= ip.x + bs && y >= ip.y && y <= ip.y + bs) return true;
+    // 2.0.21: con la pastilla oculta (reposo tras pillTiempo s) los gestos
+    // solo cuentan en el logo (piezas.md); la pastilla invisible no se toca.
+    if (PillAlphaF() <= 0.0f) return false;
     if (x >= lp.x && x <= lp.x + ls.x && y >= lp.y && y <= lp.y + ls.y) return true;
     return false;
 }
@@ -3941,18 +4823,39 @@ static bool DrawButtonGL(float W, float H) {
     FloatBtnGeom(W, H, bp, lp, ls, bs);
     float ns, ts;
     BtnLabelSizes(H, ns, ts);  // v1.5: la etiqueta escala con el tamano del boton
+    // 2.0.12: al tocar el boton usa la opacidad "al tocar" (g_btnDrag es
+    // true mientras el dedo esta sobre el boton); en reposo, btnOpac.
     int op = g_cfg.btnOpac * 255 / 100;
     float opF = op / 255.0f;
     float opRuedaF = g_cfg.btnRuedaOpac / 100.0f;  // v1.9.60: opacidad PROPIA del boton de la rueda (10..100%), separada de la del flotante
-    std::vector<GLBtnVert> vBg, vTxt, vIco, vTrk, vWheel;  // v1.3: vTrk = nombre de la cancion (se dibuja con tijera); v1.9.54: vWheel = icono del boton de la rueda
+    // 2.0.21: estado de la pastilla (ocultar a los 3 s, animacion de entrada,
+    // pulso del logo). PillTick detecta cambios de emisora/cancion.
+    PillTick();
+    float pillA = PillAlphaF();
+    float enterF = PillEnterF();
+    float pulseF = LogoPulseF();
+    float pillOp = opF * pillA * enterF;  // opacidad de la pastilla
+    float logoA = opF * (pillA > 0.5f ? pillA : 0.5f);  // el logo queda al 50% en reposo
+    float pillDy = (1.0f - enterF) * H * 0.02f;  // la pastilla entra desde abajo
+    // Temblor del logo si esta bloqueado y se intento mover (candado).
+    float shakeX = 0.0f;
+    if (g_lockShakeInit) {
+        float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_lockShakeStart).count();
+        if (dt < 0.35f) shakeX = sinf(dt * 90.0f) * H * 0.004f;
+    }
+    float logoScale = PillCompact() ? 1.0f : 1.25f;  // 2.0.22: logo grande en completo, normal en compacto (Daniel)
+    float bsP = bs * pulseF * logoScale;  // logo con pulso (y escala)
+    ImVec2 bpP(bp.x + (bs - bsP) * 0.5f + shakeX, bp.y + (bs - bsP) * 0.5f);
+    std::vector<GLBtnVert> vBg, vTxt, vIco, vTrk, vWheel, vGlyphNext, vGlyphMusic;  // v1.3: vTrk = nombre de la cancion (se dibuja con tijera); v1.9.54: vWheel = icono del boton de la rueda; 2.0.21: vGlyphNext/vGlyphMusic = glifos del kit (cada uno con su textura)
     // v1.9.60 (optimizar): reservar capacidad para no realocar los vectores
     // varias veces por cuadro al ir anadiendo vertices; y la geometria del
     // boton de la rueda se calcula UNA vez aqui (antes se calculaba 2 veces
     // por cuadro: disco/icono y contorno).
-    vBg.reserve(256); vTxt.reserve(64); vIco.reserve(12); vTrk.reserve(64); vWheel.reserve(12);
+    vBg.reserve(256); vTxt.reserve(64); vIco.reserve(12); vTrk.reserve(64); vWheel.reserve(12); vGlyphNext.reserve(6); vGlyphMusic.reserve(6);
     ImVec2 wp; float ws;
     WheelBtnGeom(W, H, wp, ws);
     float trkSubY = 0;  // v1.3: Y de la linea de la cancion (para la tijera)
+    float trkTitleY = -1.0f;  // 2.0.22: Y de la fila del titulo (para la tijera; -1 = sin marquesina de titulo)
     auto quadTo = [&](std::vector<GLBtnVert>& dst, float x0, float y0, float x1, float y1, float u0, float vv0, float u1, float v1, float r, float g, float b, float a) {
         dst.push_back({x0, y0, u0, vv0, r, g, b, a});
         dst.push_back({x1, y0, u1, vv0, r, g, b, a});
@@ -3973,11 +4876,46 @@ static bool DrawButtonGL(float W, float H) {
             dst.push_back({cx + cosf(a1) * rr, cy + sinf(a1) * rr, 0.0f, 0.0f, r, g, b, a});
         }
     };
-    // Fondo de la etiqueta (negro semitransparente, textura blanca 1x1).
-    // v2.54: el recuadro entero se oculta como en ImGui (ver DrawWheel).
-    // v1.7: "Ocultar genero" ya no oculta la ventana (solo la 2a linea);
-    // la ventana la oculta "Ocultar ventana de emisora" (ocultarNombre).
-    if (!g_cfg.ocultarNombre) quadTo(vBg, lp.x, lp.y, lp.x + ls.x, lp.y + ls.y, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 140.0f * opF / 255.0f);
+    // 2.0.21: rectangulo redondeado relleno (para la pastilla): banda central
+    // + bandas superior/inferior + 4 abanicos de cuarto de circulo en las
+    // esquinas (el camino GL no tiene AddRectFilled con radio). Y va hacia
+    // abajo, asi que los angulos se miden con sin positivo = abajo.
+    auto roundRectTo = [&](std::vector<GLBtnVert>& dst, float x0, float y0, float x1, float y1, float rr, float r, float g, float b, float a) {
+        if (rr <= 0.0f) { quadTo(dst, x0, y0, x1, y1, 0.0f, 0.0f, 1.0f, 1.0f, r, g, b, a); return; }
+        float cx0 = x0 + rr, cx1 = x1 - rr, cy0 = y0 + rr, cy1 = y1 - rr;
+        if (cx1 < cx0) { cx0 = cx1 = (x0 + x1) * 0.5f; }
+        if (cy1 < cy0) { cy0 = cy1 = (y0 + y1) * 0.5f; }
+        quadTo(dst, x0, cy0, x1, cy1, 0.0f, 0.0f, 1.0f, 1.0f, r, g, b, a);
+        quadTo(dst, cx0, y0, cx1, cy0, 0.0f, 0.0f, 1.0f, 1.0f, r, g, b, a);
+        quadTo(dst, cx0, cy1, cx1, y1, 0.0f, 0.0f, 1.0f, 1.0f, r, g, b, a);
+        const int SEG = 8;
+        const float PI = 3.14159265f;
+        auto fan = [&](float ccx, float ccy, float a0, float a1) {
+            for (int i = 0; i < SEG; i++) {
+                float t0 = a0 + (a1 - a0) * (float)i / SEG;
+                float t1 = a0 + (a1 - a0) * (float)(i + 1) / SEG;
+                dst.push_back({ccx, ccy, 0.0f, 0.0f, r, g, b, a});
+                dst.push_back({ccx + cosf(t0) * rr, ccy + sinf(t0) * rr, 0.0f, 0.0f, r, g, b, a});
+                dst.push_back({ccx + cosf(t1) * rr, ccy + sinf(t1) * rr, 0.0f, 0.0f, r, g, b, a});
+            }
+        };
+        fan(cx0, cy0, PI, PI * 1.5f);        // superior izquierda
+        fan(cx1, cy0, PI * 1.5f, PI * 2.0f); // superior derecha
+        fan(cx1, cy1, 0.0f, PI * 0.5f);      // inferior derecha
+        fan(cx0, cy1, PI * 0.5f, PI);        // inferior izquierda
+    };
+    // 2.0.21: pastilla redisenada (plantilla + kit UI): fondo #080E20 al 88%,
+    // esquinas redondeadas, barra de acento de 4 px a la izquierda (color de
+    // la emisora). Se oculta a los 3 s (pillA) y entra desde abajo al cambiar
+    // (enterF). Solo si no esta oculta por "Ocultar ventana de emisora".
+    if (!g_cfg.ocultarNombre && pillOp > 0.01f) {
+        float rC = H * 0.008f;
+        roundRectTo(vBg, lp.x, lp.y + pillDy, lp.x + ls.x, lp.y + pillDy + ls.y, rC, 8.0f/255.0f, 14.0f/255.0f, 32.0f/255.0f, 225.0f * pillOp / 255.0f);
+        ImU32 acc = StationAccentCol(g_current, 255);
+        float accR = (float)(acc & 0xFF) / 255.0f, accG = (float)((acc >> 8) & 0xFF) / 255.0f, accB = (float)((acc >> 16) & 0xFF) / 255.0f;
+        float barW = H * 0.004f;
+        quadTo(vBg, lp.x, lp.y + pillDy + rC, lp.x + barW, lp.y + pillDy + ls.y - rC, 0.0f, 0.0f, 1.0f, 1.0f, accR, accG, accB, 230.0f * pillOp / 255.0f);
+    }
     // Texto: nombre y genero con los glifos del atlas de ImGui (UTF-8).
     auto drawTextTo = [&](std::vector<GLBtnVert>& dst, const char* str, float x, float y, float size, float r, float g, float b, float a) {
         float scale = size / font->FontSize;
@@ -3999,38 +4937,50 @@ static bool DrawButtonGL(float W, float H) {
     auto drawText = [&](const char* str, float x, float y, float size, float r, float g, float b, float a) {
         drawTextTo(vTxt, str, x, y, size, r, g, b, a);
     };
-    if (!g_cfg.ocultarNombre) {
-        drawText(kStationName[g_current], lp.x + H * 0.01f, lp.y + H * 0.008f, ns, 1.0f, 1.0f, 1.0f, opF);
-        // v1.3: en la 12, el nombre de la cancion se desplaza si no cabe en la etiqueta.
-        // v1.5: el nombre va ENTRE las flechas (dentro de la etiqueta) y la
-        // tijera recorta solo ese hueco (antes era toda la etiqueta).
-        // v1.7: la 2a linea (genero/cancion) solo se dibuja si mostrarGenero;
-        // la ventana y el nombre quedan aunque el genero este oculto.
-        // v1.8: en la 12 la 2a linea es el nombre de la cancion (no genero):
-        // se dibuja siempre, aunque mostrarGenero este apagado.
-        if (!g_cfg.mostrarGenero && !(g_current == 12 && ut_active)) {
-            // Solo el nombre de la emisora.
-        } else {
-        const char* sub = BtnSubLine();
-        float subX = lp.x + H * 0.01f;
-        float subY = lp.y + H * 0.008f + ns;
-        if (g_current == 12 && ut_active) {
+    // 2.0.21: texto de la pastilla (3 disenios). El titulo se queda fijo
+    // (recortado con "…" si no cabe); solo la linea del artista (o la unica
+    // linea en compacto) se desplaza (marquesina, tijera vTrk).
+    if (!g_cfg.ocultarNombre && pillOp > 0.01f) {
+        float tx0 = lp.x + H * 0.01f;
+        float ty0 = lp.y + pillDy + H * 0.008f;
+        bool is12 = (g_current == 12 && !ut_tracks.empty());
+        bool compact = PillCompact();
+        if (is12 && compact) {
+            const char* sub = BtnSubLine();
             float subW = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, sub, nullptr).x;
             float availW = g_lblClipR - g_lblClipL;
             float off = MarqueeOff(sub, subW, availW);
-            trkSubY = subY;
-            drawTextTo(vTrk, sub, g_lblClipL - off, subY, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * opF / 255.0f);
-            if (off > 0) drawTextTo(vTrk, sub, g_lblClipL - off + subW + 60.0f, subY, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * opF / 255.0f);
+            trkSubY = g_lblTrackY + pillDy;
+            drawTextTo(vTrk, sub, g_lblClipL - off, g_lblTrackY + pillDy, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * pillOp / 255.0f);
+            if (off > 0) drawTextTo(vTrk, sub, g_lblClipL - off + subW + 60.0f, g_lblTrackY + pillDy, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * pillOp / 255.0f);
+        } else if (is12) {
+            std::string pArtist, pTitle;
+            PillSongParts(pArtist, pTitle);
+            drawText(kStationName[g_current], tx0, ty0, ns, 1.0f, 1.0f, 1.0f, pillOp);
+            // 2.0.22: el titulo tambien se desliza (marquesina) si no cabe, como antes (Daniel); antes se recortaba con "…".
+            float titleW = font->CalcTextSizeA(ns, FLT_MAX, 0.0f, pTitle.c_str(), nullptr).x;
+            float offT = MarqueeOffTitle(pTitle.c_str(), titleW, g_lblClipR - g_lblClipL);
+            trkTitleY = ty0 + ns;  // la tijera cubre tambien la fila del titulo
+            drawTextTo(vTrk, pTitle.c_str(), g_lblClipL - offT, ty0 + ns, ns, 1.0f, 1.0f, 1.0f, pillOp);
+            if (offT > 0) drawTextTo(vTrk, pTitle.c_str(), g_lblClipL - offT + titleW + 60.0f, ty0 + ns, ns, 1.0f, 1.0f, 1.0f, pillOp);
+            float artW = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, pArtist.c_str(), nullptr).x;
+            float availW = g_lblClipR - g_lblClipL;
+            float off = MarqueeOff(pArtist.c_str(), artW, availW);
+            trkSubY = g_lblTrackY + pillDy;
+            drawTextTo(vTrk, pArtist.c_str(), g_lblClipL - off, g_lblTrackY + pillDy, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * pillOp / 255.0f);
+            if (off > 0) drawTextTo(vTrk, pArtist.c_str(), g_lblClipL - off + artW + 60.0f, g_lblTrackY + pillDy, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * pillOp / 255.0f);
         } else {
-            drawText(sub, subX, subY, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * opF / 255.0f);
-        }
+            drawText(kStationName[g_current], tx0, ty0, ns, 1.0f, 1.0f, 1.0f, pillOp);
+            if (BtnShowSub()) {
+                const char* sub = BtnSubLine();
+                drawText(sub, tx0, ty0 + ns, ts, 200.0f/255.0f, 225.0f/255.0f, 235.0f/255.0f, 230.0f * pillOp / 255.0f);
+            }
         }
     }
     // Icono de la estacion.
-    // v2.55: fondo negro detras del icono (como en ImGui: el fondo negro que
-    // siempre tuvo el boton; el icono puede ser transparente con el fondo de
-    // color encendido). v2.56: DISCO negro (no cuadro: se notaba el cuadrado).
-    circleTo(vBg, bp.x + bs / 2, bp.y + bs / 2, bs / 2, 0.0f, 0.0f, 0.0f, opF);
+    // 2.0.21: fondo #0A0A0F (kit UI) en vez de negro puro; con pulso (bsP) y
+    // opacidad logoA (queda al 50% en reposo). El temblor (shakeX) va en bpP.
+    circleTo(vBg, bpP.x + bsP / 2, bpP.y + bsP / 2, bsP / 2, 10.0f/255.0f, 10.0f/255.0f, 15.0f/255.0f, logoA);
     GLuint it = IconTex(g_current);
     if (it) {
         // v1.9.85: el icono Void es un logo cuadrado sin fondo; a tamano
@@ -4038,8 +4988,11 @@ static bool DrawButtonGL(float W, float H) {
         // el disco solo tiene 0.5x bs). Al 70% cabe dentro del disco
         // (esquinas a 0.495x bs) y ya no se sale. (La 1.9.84 arreglo solo
         // el camino ImGui; el boton que se ve en el juego es este camino GL.)
-        float fi = (g_cfg.iconosColor && g_cfg.fondoIcono) ? bs * 0.15f : 0.0f;
-        quadTo(vIco, bp.x + fi, bp.y + fi, bp.x + bs - fi, bp.y + bs - fi, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, opF);
+        float fi = (g_cfg.iconosColor && g_cfg.fondoIcono) ? bsP * 0.15f : 0.0f;
+        quadTo(vIco, bpP.x + fi, bpP.y + fi, bpP.x + bsP - fi, bpP.y + bsP - fi, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, logoA);
+    } else if (g_texGlyphMusic) {  // 2.0.21: sin logo, nota musical del kit sobre el disco
+        float ms = bsP * 0.55f;
+        quadTo(vGlyphMusic, bpP.x + (bsP - ms) * 0.5f, bpP.y + (bsP - ms) * 0.5f, bpP.x + (bsP + ms) * 0.5f, bpP.y + (bsP + ms) * 0.5f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, logoA);
     }
     // v1.9.54: boton propio de la rueda (encima del flotante): disco negro +
     // icono de rueda incrustado (si no cargo, el icono de la emisora).
@@ -4054,20 +5007,32 @@ static bool DrawButtonGL(float W, float H) {
         GLuint wt = g_texWheel ? g_texWheel : it;
         if (wt) quadTo(vWheel, wp.x, wp.y, wp.x + ws, wp.y + ws, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, opRuedaF);
     }
-    // v1.5: flechas anterior/siguiente DENTRO de la etiqueta (solo en la 12),
-    // a los lados del nombre de la cancion.
+    // 2.0.21: la flecha > de la 12 ahora es un BOTON circular (plantilla:
+    // botones de 44 px en completo, 40 px en compacto). El triangulo va en
+    // vBg; el anillo blanco del circulo se dibuja al final (linea, 2 px).
+    // Sin anterior (la cola solo avanza).
     if (g_lblArrows) {
-        ImVec2 ap = g_lblPrevC, an = g_lblNextC;
+        // v1: anterior (<) a la izquierda del siguiente: el reproductor
+        // propio salta atras (en JPatch solo hay > porque la cola avanza).
+        {
+            ImVec2 an = g_lblPrevC;
+            float ar = g_lblArrowR;
+            float tr = ar * 0.68f;
+            vBg.push_back({an.x - tr*0.4f, an.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            vBg.push_back({an.x - tr*0.4f, an.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            vBg.push_back({an.x + tr*0.6f, an.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+        }
+        ImVec2 an = g_lblNextC;
         float ar = g_lblArrowR;
-        circleTo(vBg, ap.x, ap.y, ar, 1.0f, 1.0f, 1.0f, 60.0f * opF / 255.0f);
-        circleTo(vBg, an.x, an.y, ar, 1.0f, 1.0f, 1.0f, 60.0f * opF / 255.0f);
-        float tr = ar * 0.55f;
-        vBg.push_back({ap.x - tr*0.4f, ap.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
-        vBg.push_back({ap.x - tr*0.4f, ap.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
-        vBg.push_back({ap.x + tr*0.6f, ap.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
-        vBg.push_back({an.x + tr*0.4f, an.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
-        vBg.push_back({an.x + tr*0.4f, an.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
-        vBg.push_back({an.x - tr*0.6f, an.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * opF / 255.0f});
+        float tr = ar * 0.68f;
+        if (g_texGlyphNext) {  // 2.0.21: glifo next.svg del kit
+            float gs = tr * 2.0f;
+            quadTo(vGlyphNext, an.x - gs * 0.5f, an.y - gs * 0.5f, an.x + gs * 0.5f, an.y + gs * 0.5f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f);
+        } else {
+            vBg.push_back({an.x + tr*0.4f, an.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            vBg.push_back({an.x + tr*0.4f, an.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            vBg.push_back({an.x - tr*0.6f, an.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+        }
     }
     // v1.9.73: aviso de emisora (icono + nombre) en el camino GL (cuando
     // solo esta el boton, el cuadro ImGui no corre). El icono va en vIco
@@ -4099,6 +5064,7 @@ static bool DrawButtonGL(float W, float H) {
     GLboolean prevScissor = glIsEnabled(GL_SCISSOR_TEST);
     GLboolean prevDepth = glIsEnabled(GL_DEPTH_TEST);
     GLint vp[4]; glGetIntegerv(GL_VIEWPORT, vp);
+    GLfloat prevLineW = 1.0f; glGetFloatv(GL_LINE_WIDTH, &prevLineW);  // 2.0.21: el borde del logo es de 3 px
     // Proyeccion ortografica (pixeles -> NDC, Y hacia abajo).
     float proj[16] = {0};
     proj[0] = 2.0f / W; proj[5] = -2.0f / H; proj[10] = -1.0f; proj[12] = -1.0f; proj[13] = 1.0f; proj[15] = 1.0f;
@@ -4143,22 +5109,60 @@ static bool DrawButtonGL(float W, float H) {
         glEnable(GL_SCISSOR_TEST);
         float scX = g_lblArrows ? g_lblClipL : lp.x;
         float scW = g_lblArrows ? (g_lblClipR - g_lblClipL) : ls.x;
-        glScissor((GLint)scX, (GLint)(H - (trkSubY + ts * 1.2f)), (GLint)scW, (GLint)(ts * 1.2f));
+        float clipTop = (trkTitleY >= 0.0f) ? trkTitleY : trkSubY;  // 2.0.22: la tijera cubre tambien el titulo
+        float clipBot = trkSubY + ts * 1.2f;
+        glScissor((GLint)scX, (GLint)(H - clipBot), (GLint)scW, (GLint)(clipBot - clipTop));
         drawVerts(vTrk, atlasTex);
         glDisable(GL_SCISSOR_TEST);
     }
     drawVerts(vIco, it ? it : g_glBtnWhite);
+    if (!vGlyphNext.empty()) drawVerts(vGlyphNext, g_texGlyphNext);  // 2.0.21: glifo > del kit
+    if (!vGlyphMusic.empty()) drawVerts(vGlyphMusic, g_texGlyphMusic);  // 2.0.21: nota musical del kit
     if (!vWheel.empty()) drawVerts(vWheel, g_texWheel ? g_texWheel : (it ? it : g_glBtnWhite));  // v1.9.54: icono del boton de la rueda
-    // Circulo blanco alrededor del icono (linea).
+    // 2.0.21: circulo blanco de 3 px alrededor del icono (kit UI), con
+    // pulso (bpP/bsP) y opacidad logoA. El anillo del boton > (2 px) va
+    // despues, con la opacidad de la pastilla.
     {
         const int SEG = 40;
         std::vector<GLBtnVert> circ;
-        float cx = bp.x + bs / 2, cy = bp.y + bs / 2, rr = bs / 2;
+        float cx = bpP.x + bsP / 2, cy = bpP.y + bsP / 2, rr = bsP / 2;
         for (int i = 0; i <= SEG; i++) {
             float a = (float)i / SEG * 2.0f * 3.14159265f;
-            circ.push_back({cx + cosf(a) * rr, cy + sinf(a) * rr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 200.0f * opF / 255.0f});
+            circ.push_back({cx + cosf(a) * rr, cy + sinf(a) * rr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 200.0f * logoA / 255.0f});
         }
         if (!circ.empty()) {
+            glLineWidth(3.0f);
+            glBindTexture(GL_TEXTURE_2D, g_glBtnWhite);
+            glBufferData(GL_ARRAY_BUFFER, circ.size() * sizeof(GLBtnVert), circ.data(), GL_STREAM_DRAW);
+            glDrawArrays(GL_LINE_STRIP, 0, (GLsizei)circ.size());
+        }
+    }
+    if (g_lblArrows && pillOp > 0.01f) {
+        const int SEG = 32;
+        std::vector<GLBtnVert> circ;
+        float cx = g_lblNextC.x, cy = g_lblNextC.y, rr = g_lblArrowR;
+        for (int i = 0; i <= SEG; i++) {
+            float a = (float)i / SEG * 2.0f * 3.14159265f;
+            circ.push_back({cx + cosf(a) * rr, cy + sinf(a) * rr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 200.0f * pillOp / 255.0f});
+        }
+        if (!circ.empty()) {
+            glLineWidth(2.0f);
+            glBindTexture(GL_TEXTURE_2D, g_glBtnWhite);
+            glBufferData(GL_ARRAY_BUFFER, circ.size() * sizeof(GLBtnVert), circ.data(), GL_STREAM_DRAW);
+            glDrawArrays(GL_LINE_STRIP, 0, (GLsizei)circ.size());
+        }
+    }
+    // v1: anillo del boton anterior (<), igual que el del siguiente.
+    if (g_lblArrows && pillOp > 0.01f) {
+        const int SEG = 32;
+        std::vector<GLBtnVert> circ;
+        float cx = g_lblPrevC.x, cy = g_lblPrevC.y, rr = g_lblArrowR;
+        for (int i = 0; i <= SEG; i++) {
+            float a = (float)i / SEG * 2.0f * 3.14159265f;
+            circ.push_back({cx + cosf(a) * rr, cy + sinf(a) * rr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 200.0f * pillOp / 255.0f});
+        }
+        if (!circ.empty()) {
+            glLineWidth(2.0f);
             glBindTexture(GL_TEXTURE_2D, g_glBtnWhite);
             glBufferData(GL_ARRAY_BUFFER, circ.size() * sizeof(GLBtnVert), circ.data(), GL_STREAM_DRAW);
             glDrawArrays(GL_LINE_STRIP, 0, (GLsizei)circ.size());
@@ -4196,6 +5200,7 @@ static bool DrawButtonGL(float W, float H) {
     if (prevScissor) glEnable(GL_SCISSOR_TEST); else glDisable(GL_SCISSOR_TEST);
     if (prevDepth) glEnable(GL_DEPTH_TEST); else glDisable(GL_DEPTH_TEST);
     glViewport(vp[0], vp[1], vp[2], vp[3]);
+    glLineWidth(prevLineW);
     return true;
 }
 
@@ -4559,60 +5564,127 @@ static void DrawWheel(float W, float H) {
     // fondo y los segmentos, para que lo que suena NO se quite ni lo tape
     // el fondo oscuro o el desenfoque.
     auto drawFloatBtn = [&]() {
-        // v2.2: boton flotante + etiqueta con estacion y genero; v2.16: sin radio
-        // el boton no se ve (y el panel tampoco se puede abrir); con opacidad ajustable
+        // 2.0.21: boton flotante redisenado (plantilla + kit UI), mismo
+        // disenio que el camino GL: pastilla #080E20 con barra de acento,
+        // logo #0A0A0F con borde blanco de 3 px, ocultar a los 3 s, entrada
+        // desde abajo + pulso del logo, titulo/artista separados en la 12.
         if (g_hasRadio && g_cfg.botonVisible) {
+            PillTick();
+            float pillA = PillAlphaF();
+            float enterF = PillEnterF();
+            float pulseF = LogoPulseF();
             ImVec2 bp, lp, ls; float bs;
             FloatBtnGeom(W, H, bp, lp, ls, bs);
             float ns, ts;
-            BtnLabelSizes(H, ns, ts);  // v1.5: la etiqueta escala con el tamano del boton
+            BtnLabelSizes(H, ns, ts);
             int op = g_cfg.btnOpac * 255 / 100;
-            // v2.54: el recuadro ENTERO (fondo + estacion + genero) se oculta si
-            // esta activa "Ocultar ventana de emisora".
-            // v1.7: "Ocultar genero" ya no oculta la ventana (solo la 2a linea).
-            if (!g_cfg.ocultarNombre) {
-                dl->AddRectFilled(lp, ImVec2(lp.x + ls.x, lp.y + ls.y), IM_COL32(0, 0, 0, 140 * op / 255), H * 0.01f);
-                dl->AddText(font, ns, ImVec2(lp.x + H * 0.01f, lp.y + H * 0.008f), IM_COL32(255,255,255,op), kStationName[g_current]);
-                // v1.3: en la 12, el nombre de la cancion se desplaza si no cabe en la etiqueta.
-                // v1.5: el nombre va ENTRE las flechas (dentro de la etiqueta).
-                // v1.7: la 2a linea (genero/cancion) solo si mostrarGenero.
-                // v1.8: en la 12 la 2a linea es el nombre de la cancion: siempre.
-                if (g_cfg.mostrarGenero || (g_current == 12 && ut_active)) {
-                const char* sub = BtnSubLine();
-                float subX = lp.x + H * 0.01f;
-                float subY = lp.y + H * 0.008f + ns;
-                if (g_current == 12 && ut_active) {
+            float opF = op / 255.0f;
+            float pillOp = opF * pillA * enterF;
+            float logoA = opF * (pillA > 0.5f ? pillA : 0.5f);
+            float pillDy = (1.0f - enterF) * H * 0.02f;
+            float shakeX = 0.0f;
+            bool showLock = false;
+            if (g_lockShakeInit) {
+                float dt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_lockShakeStart).count();
+                if (dt < 0.35f) shakeX = sinf(dt * 90.0f) * H * 0.004f;
+                if (dt < 1.0f) showLock = true;
+            }
+            float logoScale = PillCompact() ? 1.0f : 1.25f;  // 2.0.22: logo grande en completo, normal en compacto (Daniel)
+            float bsP = bs * pulseF * logoScale;
+            ImVec2 bpP(bp.x + (bs - bsP) * 0.5f + shakeX, bp.y + (bs - bsP) * 0.5f);
+            if (!g_cfg.ocultarNombre && pillOp > 0.01f) {
+                float rC = H * 0.008f;
+                dl->AddRectFilled(ImVec2(lp.x, lp.y + pillDy), ImVec2(lp.x + ls.x, lp.y + pillDy + ls.y), IM_COL32(8, 14, 32, (int)(225.0f * pillOp)), rC);
+                ImU32 acc = StationAccentCol(g_current, 255);
+                float barW = H * 0.004f;
+                dl->AddRectFilled(ImVec2(lp.x, lp.y + pillDy + rC), ImVec2(lp.x + barW, lp.y + pillDy + ls.y - rC), IM_COL32((acc & 0xFF), ((acc >> 8) & 0xFF), ((acc >> 16) & 0xFF), (int)(230.0f * pillOp)));
+                float tx0 = lp.x + H * 0.01f;
+                float ty0 = lp.y + pillDy + H * 0.008f;
+                bool is12 = (g_current == 12 && !ut_tracks.empty());
+                bool compact = PillCompact();
+                int pA = (int)(255.0f * pillOp);
+                if (is12 && compact) {
+                    const char* sub = BtnSubLine();
                     float subW = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, sub, nullptr).x;
                     float availW = g_lblClipR - g_lblClipL;
                     float off = MarqueeOff(sub, subW, availW);
-                    dl->PushClipRect(ImVec2(g_lblClipL, subY), ImVec2(g_lblClipR, subY + ts * 1.2f), true);
+                    dl->PushClipRect(ImVec2(g_lblClipL, g_lblTrackY + pillDy), ImVec2(g_lblClipR, g_lblTrackY + pillDy + ts * 1.2f), true);
                     if (off <= 0.0f) {
-                        dl->AddText(font, ts, ImVec2(g_lblClipL, subY), IM_COL32(200,225,235,230 * op / 255), sub);
+                        dl->AddText(font, ts, ImVec2(g_lblClipL, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), sub);
                     } else {
-                        dl->AddText(font, ts, ImVec2(g_lblClipL - off, subY), IM_COL32(200,225,235,230 * op / 255), sub);
-                        dl->AddText(font, ts, ImVec2(g_lblClipL - off + subW + 60.0f, subY), IM_COL32(200,225,235,230 * op / 255), sub);
+                        dl->AddText(font, ts, ImVec2(g_lblClipL - off, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), sub);
+                        dl->AddText(font, ts, ImVec2(g_lblClipL - off + subW + 60.0f, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), sub);
+                    }
+                    dl->PopClipRect();
+                } else if (is12) {
+                    std::string pArtist, pTitle;
+                    PillSongParts(pArtist, pTitle);
+                    dl->AddText(font, ns, ImVec2(tx0, ty0), IM_COL32(255,255,255,pA), kStationName[g_current]);
+                    // 2.0.22: el titulo tambien se desliza (marquesina) si no cabe, como antes (Daniel).
+                    float titleW = font->CalcTextSizeA(ns, FLT_MAX, 0.0f, pTitle.c_str(), nullptr).x;
+                    float offT = MarqueeOffTitle(pTitle.c_str(), titleW, g_lblClipR - g_lblClipL);
+                    dl->PushClipRect(ImVec2(g_lblClipL, ty0 + ns), ImVec2(g_lblClipR, ty0 + ns + ns * 1.2f), true);
+                    if (offT <= 0.0f) {
+                        dl->AddText(font, ns, ImVec2(tx0, ty0 + ns), IM_COL32(255,255,255,pA), pTitle.c_str());
+                    } else {
+                        dl->AddText(font, ns, ImVec2(g_lblClipL - offT, ty0 + ns), IM_COL32(255,255,255,pA), pTitle.c_str());
+                        dl->AddText(font, ns, ImVec2(g_lblClipL - offT + titleW + 60.0f, ty0 + ns), IM_COL32(255,255,255,pA), pTitle.c_str());
+                    }
+                    dl->PopClipRect();
+                    float artW = font->CalcTextSizeA(ts, FLT_MAX, 0.0f, pArtist.c_str(), nullptr).x;
+                    float availW = g_lblClipR - g_lblClipL;
+                    float off = MarqueeOff(pArtist.c_str(), artW, availW);
+                    dl->PushClipRect(ImVec2(g_lblClipL, g_lblTrackY + pillDy), ImVec2(g_lblClipR, g_lblTrackY + pillDy + ts * 1.2f), true);
+                    if (off <= 0.0f) {
+                        dl->AddText(font, ts, ImVec2(g_lblClipL, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), pArtist.c_str());
+                    } else {
+                        dl->AddText(font, ts, ImVec2(g_lblClipL - off, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), pArtist.c_str());
+                        dl->AddText(font, ts, ImVec2(g_lblClipL - off + artW + 60.0f, g_lblTrackY + pillDy), IM_COL32(200,225,235,(int)(230.0f * pillOp)), pArtist.c_str());
                     }
                     dl->PopClipRect();
                 } else {
-                    dl->AddText(font, ts, ImVec2(subX, subY), IM_COL32(200,225,235,230 * op / 255), sub);
-                }
+                    dl->AddText(font, ns, ImVec2(tx0, ty0), IM_COL32(255,255,255,pA), kStationName[g_current]);
+                    if (BtnShowSub()) {
+                        const char* sub = BtnSubLine();
+                        dl->AddText(font, ts, ImVec2(tx0, ty0 + ns), IM_COL32(200,225,235,(int)(230.0f * pillOp)), sub);
+                    }
                 }
             }
-            // v2.55: disco negro detras del icono de la emisora (el fondo negro
-            // que siempre tuvo el boton; con el fondo de color encendido el icono
-            // queda transparente y sin esto se veria el fondo del boton).
-            { GLuint it = IconTex(g_current); if (it) { dl->AddCircleFilled(ImVec2(bp.x + bs/2, bp.y + bs/2), bs/2, IM_COL32(0, 0, 0, op)); if (g_cfg.iconosColor && g_cfg.fondoIcono) { float fi = bs * 0.15f; dl->AddImage((ImTextureID)(uintptr_t)it, ImVec2(bp.x + fi, bp.y + fi), ImVec2(bp.x + bs - fi, bp.y + bs - fi), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, op)); } else dl->AddImageRounded((ImTextureID)(uintptr_t)it, bp, ImVec2(bp.x + bs, bp.y + bs), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, op), bs/2); } else dl->AddCircleFilled(ImVec2(bp.x + bs/2, bp.y + bs/2), bs/2, IM_COL32(30,30,40,220 * op / 255)); }  // v1.9.84: el Void sin recorte circular (le cortaba las esquinas, como en la rueda) y al 70% para que el cuadrado quepa dentro del disco negro (esquinas a 0.495x bs)
-            dl->AddCircle(ImVec2(bp.x + bs/2, bp.y + bs/2), bs/2, IM_COL32(255,255,255,200 * op / 255), 0, 2.0f);
-            // v1.5: flechas anterior/siguiente DENTRO de la etiqueta (solo en la 12),
-            // a los lados del nombre de la cancion.
-            if (g_lblArrows) {
-                ImVec2 ap = g_lblPrevC, an = g_lblNextC;
+            { GLuint it = IconTex(g_current); if (it) { dl->AddCircleFilled(ImVec2(bpP.x + bsP/2, bpP.y + bsP/2), bsP/2, IM_COL32(10, 10, 15, (int)(255.0f * logoA))); if (g_cfg.iconosColor && g_cfg.fondoIcono) { float fi = bsP * 0.15f; dl->AddImage((ImTextureID)(uintptr_t)it, ImVec2(bpP.x + fi, bpP.y + fi), ImVec2(bpP.x + bsP - fi, bpP.y + bsP - fi), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255.0f * logoA))); } else dl->AddImageRounded((ImTextureID)(uintptr_t)it, bpP, ImVec2(bpP.x + bsP, bpP.y + bsP), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255.0f * logoA)), bsP/2); } else { dl->AddCircleFilled(ImVec2(bpP.x + bsP/2, bpP.y + bsP/2), bsP/2, IM_COL32(30,30,40,(int)(220.0f * logoA))); if (g_texGlyphMusic) { float ms = bsP * 0.55f; dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphMusic, ImVec2(bpP.x + (bsP - ms) * 0.5f, bpP.y + (bsP - ms) * 0.5f), ImVec2(bpP.x + (bsP + ms) * 0.5f, bpP.y + (bsP + ms) * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(220.0f * logoA))); } } }
+            dl->AddCircle(ImVec2(bpP.x + bsP/2, bpP.y + bsP/2), bsP/2, IM_COL32(255,255,255,(int)(200.0f * logoA)), 0, 3.0f);
+            // v1: boton circular < de la 12 (el reproductor propio tiene
+            // anterior; en JPatch solo hay > porque la cola avanza).
+            if (g_lblArrows && pillOp > 0.01f) {
+                ImVec2 an = g_lblPrevC;
                 float ar = g_lblArrowR;
-                dl->AddCircleFilled(ap, ar, IM_COL32(255,255,255,(int)(60 * op / 255)), 24);
-                dl->AddCircleFilled(an, ar, IM_COL32(255,255,255,(int)(60 * op / 255)), 24);
-                float tr = ar * 0.55f;
-                dl->AddTriangleFilled(ImVec2(ap.x - tr*0.4f, ap.y - tr), ImVec2(ap.x - tr*0.4f, ap.y + tr), ImVec2(ap.x + tr*0.6f, ap.y), IM_COL32(255,255,255,(int)(230 * op / 255)));
-                dl->AddTriangleFilled(ImVec2(an.x + tr*0.4f, an.y - tr), ImVec2(an.x + tr*0.4f, an.y + tr), ImVec2(an.x - tr*0.6f, an.y), IM_COL32(255,255,255,(int)(230 * op / 255)));
+                dl->AddCircle(an, ar, IM_COL32(255,255,255,(int)(200.0f * pillOp)), 0, 2.0f);
+                float tr = ar * 0.68f;
+                dl->AddTriangleFilled(ImVec2(an.x - tr*0.4f, an.y - tr), ImVec2(an.x - tr*0.4f, an.y + tr), ImVec2(an.x + tr*0.6f, an.y), IM_COL32(255,255,255,(int)(230.0f * pillOp)));
+            }
+            // 2.0.21: boton circular > de la 12 (anillo blanco 2 px + triangulo).
+            if (g_lblArrows && pillOp > 0.01f) {
+                ImVec2 an = g_lblNextC;
+                float ar = g_lblArrowR;
+                dl->AddCircle(an, ar, IM_COL32(255,255,255,(int)(200.0f * pillOp)), 0, 2.0f);
+                float tr = ar * 0.68f;
+                if (g_texGlyphNext) {  // 2.0.21: glifo next.svg del kit
+                    float gs = tr * 2.0f;
+                    dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphNext, ImVec2(an.x - gs * 0.5f, an.y - gs * 0.5f), ImVec2(an.x + gs * 0.5f, an.y + gs * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(230.0f * pillOp)));
+                } else {
+                    dl->AddTriangleFilled(ImVec2(an.x + tr*0.4f, an.y - tr), ImVec2(an.x + tr*0.4f, an.y + tr), ImVec2(an.x - tr*0.6f, an.y), IM_COL32(255,255,255,(int)(230.0f * pillOp)));
+                }
+            }
+            // 2.0.21: candado si esta bloqueado y se intento mover (1 s).
+            if (showLock) {
+                float lcX = bpP.x + bsP * 0.5f, lcY = bpP.y - H * 0.012f;
+                float lw2 = H * 0.012f, lh2 = H * 0.014f;
+                if (g_texGlyphLock) {  // 2.0.21: glifo lock.svg del kit
+                    float ls = lh2 * 1.6f;
+                    dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphLock, ImVec2(lcX - ls * 0.5f, lcY - ls), ImVec2(lcX + ls * 0.5f, lcY), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 230));
+                } else {
+                    dl->AddCircle(ImVec2(lcX, lcY - lh2 * 0.4f), lw2 * 0.45f, IM_COL32(255,255,255,230), 16, 2.0f);
+                    dl->AddRectFilled(ImVec2(lcX - lw2 * 0.5f, lcY - lh2 * 0.4f), ImVec2(lcX + lw2 * 0.5f, lcY + lh2 * 0.6f), IM_COL32(255,255,255,230), H * 0.004f);
+                }
             }
         }
 
@@ -4627,6 +5699,14 @@ static void DrawWheel(float W, float H) {
     BlurDrawBackground(W, H);  // v2.56: escena borrosa detras (si el blur esta activo)
     dl->AddRectFilled(ImVec2(0, 0), ImVec2(W, H), IM_COL32(g_cfg.fondoR, g_cfg.fondoG, g_cfg.fondoB, (int)(g_cfg.fondo * 255 / 100 * anim)));  // v2.17: color de fondo ajustable (oscuridad = alfa)
     dl->AddCircle(c, Ri, IM_COL32(255, 255, 255, (int)(70 * anim)), 64, 2.0f);  // anillo fino (v1.9.60: con anim, antes era fijo 70 y era lo ultimo en cerrarse)
+    // 2.0.15: arco del color del anillo junto a la emisora seleccionada
+    // (como la plantilla: el anillo se vuelve de color cerca de la seleccionada).
+    {
+        float aSel = -3.14159265f/2 + (g_selected-1) * 2*3.14159265f/13.0f;
+        float aHalf = 3.14159265f/13.0f;
+        dl->PathArcTo(c, Ri, aSel - aHalf, aSel + aHalf, 32);
+        dl->PathStroke(RingColor(anim), 0, 3.0f);
+    }
     for (int i = 1; i <= 13; i++) {
         float a0 = -3.14159265f/2 + (i-1) * 2*3.14159265f/13.0f;
         float a1 = a0 + 2*3.14159265f/13.0f;
@@ -4635,7 +5715,13 @@ static void DrawWheel(float W, float H) {
         bool sel = (i == g_selected);
         float si = sel ? s * 1.12f : s;
         GLuint it = IconTex(i);
-        if (g_cfg.fondoIcono) dl->AddCircleFilled(p, si, IM_COL32(g_cfg.fondoIconoR, g_cfg.fondoIconoG, g_cfg.fondoIconoB, (int)(255 * anim)));  // v2.53: fondo de color del icono
+        // 2.0.13: el disco de fondo se dibuja SIEMPRE (antes solo con fondoIcono):
+        // con fondoIcono es el color elegido, sin el es negro (el "fondo negro
+        // normal"). Asi el fondo ya no depende de como se creo la textura al
+        // cargarla: un cambio de interruptor o un Restablecer sin recarga ya no
+        // deja los iconos blancos "sin fondo" (eso paso una vez en la 2.0.12).
+        ImU32 discCol = g_cfg.fondoIcono ? IM_COL32(g_cfg.fondoIconoR, g_cfg.fondoIconoG, g_cfg.fondoIconoB, (int)(255 * anim)) : IM_COL32(0, 0, 0, (int)(255 * anim));
+        dl->AddCircleFilled(p, si, discCol);
         if (it) {
             ImVec4 tint = sel ? ImVec4(1, 1, 1, anim) : ImVec4(0.55f, 0.55f, 0.55f, 0.75f * anim);
             // v1.9.83: los iconos Void (color + fondoIcono) llenan casi todo
@@ -4661,15 +5747,31 @@ static void DrawWheel(float W, float H) {
                 dl->AddImageRounded((ImTextureID)(uintptr_t)it, ImVec2(p.x-siIcon, p.y-siIcon), ImVec2(p.x+siIcon, p.y+siIcon), ImVec2(0, 0), ImVec2(1, 1), ImColor(tint), siIcon);
             }
         } else dl->AddCircleFilled(p, si*0.5f, IM_COL32(255,255,255,(int)(120 * anim)));
-        if (sel) dl->AddCircle(p, si, RingColor(anim), 48, 3.5f);  // anillo de seleccion (color ajustable, v1.9.60: con anim)
-        else if (i == g_current) dl->AddCircle(p, si, IM_COL32(255, 255, 255, (int)(220 * anim)), 48, 2.0f);  // v1.9.60: con anim
+        if (sel) {
+            // 2.0.16: brillo alrededor de la seleccionada (de la plantilla):
+            // dos halos concentricos del color del anillo, cada vez mas
+            // tenues, mas el anillo principal.
+            dl->AddCircle(p, si + H*0.008f, IM_COL32(g_cfg.ringR, g_cfg.ringG, g_cfg.ringB, (int)(70 * anim)), 48, 3.0f);
+            dl->AddCircle(p, si + H*0.014f, IM_COL32(g_cfg.ringR, g_cfg.ringG, g_cfg.ringB, (int)(30 * anim)), 48, 3.0f);
+            dl->AddCircle(p, si, RingColor(anim), 48, 3.5f);  // anillo de seleccion (color ajustable, v1.9.60: con anim)
+        } else {
+            dl->AddCircle(p, si, IM_COL32(255, 255, 255, (int)(50 * anim)), 48, 1.5f);
+            if (i == g_current) dl->AddCircle(p, si, IM_COL32(255, 255, 255, (int)(220 * anim)), 48, 2.0f);  // v1.9.60: con anim
+        }
     }
     // centro: nombre de la estacion seleccionada + genero (estilo GTA V)
-    float nameSize = H * 0.05f, tagSize = H * 0.024f;
+    float nameSize = H * 0.058f, tagSize = H * 0.024f;  // 2.0.17: nombre un poco mas grande (Daniel)
     const char* name = kStationName[g_selected];
     const char* tag = Genre(g_selected);
     ImVec2 nsz = font->CalcTextSizeA(nameSize, FLT_MAX, 0.0f, name, nullptr);
     ImVec2 tsz = font->CalcTextSizeA(tagSize, FLT_MAX, 0.0f, tag, nullptr);
+    // 2.0.17: si el nombre es muy largo (Radio Los Santos) no cabe entre las
+    // emisoras laterales a este tamano: se achica lo justo para que quepa.
+    float maxNameW = H * 0.44f;
+    if (nsz.x > maxNameW && nsz.x > 0.0f) {
+        nameSize *= maxNameW / nsz.x;
+        nsz = font->CalcTextSizeA(nameSize, FLT_MAX, 0.0f, name, nullptr);
+    }
     // v2.6: el texto del centro usa el color elegido (por defecto blanco)
     // v2.53: genero opcional; sin genero el nombre queda centrado (antes iba
     // desplazado arriba para dejar hueco al genero)
@@ -4686,69 +5788,233 @@ static void DrawWheel(float W, float H) {
     // la carpeta este escaneada (ut_tracks), asi aparecen al abrir la rueda
     // sin esperar a que cargue la primera pista; el nombre lo da
     // UT_TrackDisplayName (la que suena, o la siguiente si aun no arranco).
-    bool showTrack = (g_selected == 12 && !ut_tracks.empty());
-    bool showProg = (g_selected >= 1 && g_selected <= 11 && g_cfg.mostrarGenero);
+    bool showTrack = (g_selected == 12 && !ut_tracks.empty());  // v1: carpeta escaneada (reproductor propio)
+    // 2.0.19: en las emisoras normales (1-11) la tarjeta SIEMPRE se muestra
+    // (Daniel: "a veces la tarjeta desaparece"). Con la cancion que suena si
+    // hay titulo en la tabla fija emisora+ID -> titulo (como el tracks.txt
+    // de Pocket Radio), o con el programa/locutor si es un segmento hablado
+    // o el ID no esta en la tabla. Asi el centro no salta entre dos disenos
+    // y todo queda bien centrado. La linea suelta del programa ya no se usa
+    // (el programa vive dentro de la tarjeta cuando no hay cancion).
+    const char* songTitle = nullptr;
+    if (g_selected >= 1 && g_selected <= 11) {
+        int rtid = RadioTrackId();
+        if (rtid >= 0) songTitle = RadioSongTitle(g_selected, rtid);
+    }
+    bool showCard = (g_selected >= 1 && g_selected <= 11);
+    bool showSong = (songTitle != nullptr);
     float nameDy = 0.0f;
     if (g_cfg.mostrarGenero) nameDy -= H*0.015f;
-    if (showProg) nameDy -= H*0.012f;
     if (showTrack) nameDy -= H*0.015f;
-    dl->AddText(font, nameSize, ImVec2(c.x - nsz.x*0.5f, c.y - nsz.y*0.5f + nameDy), txtCol, name);
-    if (g_cfg.mostrarGenero) dl->AddText(font, tagSize, ImVec2(c.x - tsz.x*0.5f, c.y + nsz.y*0.5f + H*0.005f), tagCol, tag);
-    if (showProg) {
-        const char* prog = kStationProgram[g_selected];
-        float progSize = H * 0.02f;
-        ImVec2 psz = font->CalcTextSizeA(progSize, FLT_MAX, 0.0f, prog, nullptr);
-        float py = c.y + nsz.y*0.5f + H*0.005f + tsz.y + H*0.004f;
-        dl->AddText(font, progSize, ImVec2(c.x - psz.x*0.5f, py), tagCol, prog);
-    }
-    g_trkArrows = false;
-    if (showTrack) {
-        const char* trk = UT_TrackDisplayName();
-        float trkSize = H * 0.022f;
-        float ty = c.y + nsz.y*0.5f + H*0.005f;
-        if (g_cfg.mostrarGenero) ty += tsz.y + H*0.008f;
-        // Medir el nombre una vez por cancion (no cada cuadro).
-        static std::string trkMeas;
-        static ImVec2 trkSz;
-        if (trkMeas != trk) { trkMeas = trk; trkSz = font->CalcTextSizeA(trkSize, FLT_MAX, 0.0f, trk, nullptr); }
-        ImVec2 ksz = trkSz;
-        float ar = H * 0.022f;
-        float ax = H * 0.16f;  // flechas a distancia fija del centro
-        float ay = ty + ksz.y * 0.5f;
-        g_trkPrevC = ImVec2(c.x - ax, ay); g_trkNextC = ImVec2(c.x + ax, ay); g_trkArrowR = ar; g_trkArrows = true;
-        dl->AddCircleFilled(g_trkPrevC, ar, IM_COL32(255,255,255,(int)(60 * anim)), 24);
-        dl->AddCircleFilled(g_trkNextC, ar, IM_COL32(255,255,255,(int)(60 * anim)), 24);
-        float tr = ar * 0.55f;
-        dl->AddTriangleFilled(ImVec2(g_trkPrevC.x - tr*0.4f, ay - tr), ImVec2(g_trkPrevC.x - tr*0.4f, ay + tr), ImVec2(g_trkPrevC.x + tr*0.6f, ay), IM_COL32(255,255,255,(int)(230 * anim)));
-        dl->AddTriangleFilled(ImVec2(g_trkNextC.x + tr*0.4f, ay - tr), ImVec2(g_trkNextC.x + tr*0.4f, ay + tr), ImVec2(g_trkNextC.x - tr*0.6f, ay), IM_COL32(255,255,255,(int)(230 * anim)));
-        // Nombre: centrado si cabe entre las flechas; si no, marquesina.
-        float clipL = c.x - ax + ar + H*0.01f;
-        float clipR = c.x + ax - ar - H*0.01f;
-        float off = MarqueeOff(trk, ksz.x, clipR - clipL);
-        dl->PushClipRect(ImVec2(clipL, ty), ImVec2(clipR, ty + ksz.y), true);
-        if (off <= 0.0f) {
-            dl->AddText(font, trkSize, ImVec2(c.x - ksz.x*0.5f, ty), tagCol, trk);
-        } else {
-            float x0 = clipL - off;
-            dl->AddText(font, trkSize, ImVec2(x0, ty), tagCol, trk);
-            dl->AddText(font, trkSize, ImVec2(x0 + ksz.x + 60.0f, ty), tagCol, trk);
+    if (showCard) nameDy -= H*0.015f;
+    // 2.0.20: centrar TODO el bloque central verticalmente en la rueda.
+    // Antes el nombre iba en c.y y todo lo demas colgaba hacia abajo (el
+    // bloque quedaba ~0.05-0.07H por debajo del centro), por eso se veia muy
+    // abajo y tocaba las emisoras de abajo. Se calcula donde termina el
+    // ultimo elemento y se sube todo el bloque la mitad del exceso, para que
+    // el centro del bloque quede en c.y.
+    float vShift = 0.0f;
+    {
+        float blockTopY = c.y - nsz.y * 0.5f + nameDy;
+        float blockBotY = blockTopY + nsz.y;
+        if (g_cfg.mostrarGenero) blockBotY += H * 0.005f + tsz.y;
+        if (showTrack || showCard) {
+            float ty0 = c.y + nsz.y * 0.5f + H * 0.005f;
+            if (g_cfg.mostrarGenero) ty0 += tsz.y + H * 0.024f;
+            float tSize0 = H * 0.024f, aSize0 = H * 0.017f;
+            bool hasArt0 = false;
+            if (showTrack) {
+                // v1: el nombre lo da UT_TrackDisplayName (la que suena, o
+                // la siguiente si aun no arranco).
+                const char* nm0 = UT_TrackDisplayName();
+                char a0[256], t0[256];
+                SplitArtistTitle(nm0 ? nm0 : "", a0, sizeof a0, t0, sizeof t0);
+                hasArt0 = (a0[0] != 0);
+            } else if (showSong) {
+                char a0[256], t0[256];
+                SplitArtistTitle(songTitle, a0, sizeof a0, t0, sizeof t0);
+                hasArt0 = (a0[0] != 0);
+            }
+            float artY0 = ty0 + tSize0 + H * 0.004f;
+            if (showTrack) {
+                // v1: sin barra de progreso (el reproductor propio no
+                // expone posicion/duracion a la UI).
+                float bot0 = hasArt0 ? artY0 + aSize0 : ty0 + tSize0;
+                float cardBot0 = bot0 + H * 0.010f;
+                float rowY0 = cardBot0 + H * 0.012f;
+                ImVec2 ltsz0 = font->CalcTextSizeA(H * 0.02f, FLT_MAX, 0.0f, S(STR_TL_BTN), nullptr);
+                float bh0 = ltsz0.y + H * 0.012f;
+                blockBotY = rowY0 + bh0;
+            } else {
+                float liveY0 = artY0 + (hasArt0 ? aSize0 + H * 0.006f : H * 0.002f);
+                blockBotY = liveY0 + H * 0.017f + H * 0.010f;
+            }
         }
-        dl->PopClipRect();
-        // v1.4: boton "Lista de canciones" debajo del nombre (abre la lista
-        // como la de GTA V para elegir la pista).
+        vShift = (blockTopY + blockBotY) * 0.5f - c.y;
+        nameDy -= vShift;
+    }
+    if (g_selected == 13 && g_texGlyphNoStation) {  // 2.0.23: sin emisora (no-station.svg) sobre "Radio Off"
+        float gs = H * 0.045f;
+        float nameTop = c.y - nsz.y * 0.5f + nameDy;
+        dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphNoStation, ImVec2(c.x - gs * 0.5f, nameTop - H * 0.008f - gs), ImVec2(c.x + gs * 0.5f, nameTop - H * 0.008f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255 * anim)));
+    }
+    dl->AddText(font, nameSize, ImVec2(c.x - nsz.x*0.5f, c.y - nsz.y*0.5f + nameDy), txtCol, name);
+    if (g_cfg.mostrarGenero) dl->AddText(font, tagSize, ImVec2(c.x - tsz.x*0.5f, c.y + nsz.y*0.5f + H*0.005f - vShift), tagCol, tag);
+    g_trkArrows = false;
+    g_listBtn = false;
+    if (showTrack) {
+        // 2.0.15: centro en TARJETA (como la plantilla de Daniel): titulo +
+        // artista dentro de un rectangulo redondeado oscuro con borde claro,
+        // y debajo la fila < + [Lista de canciones] + > en circulos con
+        // BORDE (no rellenos: el circulo relleno de la 2.0.10 arruinaba el
+        // diseno). v1: sin barra de progreso (el reproductor propio no
+        // expone posicion/duracion) y sin pastilla detras del titulo: el
+        // titulo va dentro de la tarjeta.
+        static std::string trkName, trkArtist, trkTitle;
+        trkName = UT_TrackDisplayName();
         {
-            const char* lbl = S(STR_TL_BTN);  // v1.6: traducido segun el idioma
+            char a[256], t[256];
+            SplitArtistTitle(trkName.c_str(), a, sizeof a, t, sizeof t);
+            trkArtist = a; trkTitle = t;
+        }
+        // v1: sin barra de progreso (el reproductor propio no expone
+        // posicion/duracion a la UI; las funciones del juego leerian el
+        // stream nativo, que esta silenciado en la 12).
+        float progFrac = -1.0f;
+        float barW = H * 0.34f;
+        float barL = c.x - barW * 0.5f, barR = c.x + barW * 0.5f;
+        // Texto con marquesina centrado en [barL, barR] (si cabe, centrado).
+        auto drawCenterMarquee = [&](const char* txt, float sz, float y, ImU32 col) {
+            ImVec2 mSz = font->CalcTextSizeA(sz, FLT_MAX, 0.0f, txt, nullptr);
+            float off = MarqueeOff(txt, mSz.x, barW);
+            dl->PushClipRect(ImVec2(barL, y), ImVec2(barR, y + mSz.y), true);
+            if (off <= 0.0f) {
+                dl->AddText(font, sz, ImVec2(barL + (barW - mSz.x) * 0.5f, y), col, txt);
+            } else {
+                float x0 = barL - off;
+                dl->AddText(font, sz, ImVec2(x0, y), col, txt);
+                dl->AddText(font, sz, ImVec2(x0 + mSz.x + 60.0f, y), col, txt);
+            }
+            dl->PopClipRect();
+        };
+        // Posiciones (se calculan antes de dibujar para poner la tarjeta detras)
+        float ty = c.y + nsz.y*0.5f + H*0.005f - vShift;
+        if (g_cfg.mostrarGenero) ty += tsz.y + H*0.024f;  // 2.0.17: mas aire entre el genero y la tarjeta (Daniel)
+        float titleSize = H * 0.024f;
+        float artSize = H * 0.017f;
+        bool hasArtist = !trkArtist.empty();
+        float artistY = ty + titleSize + H*0.004f;
+        float progY = artistY + (hasArtist ? artSize + H*0.006f : H*0.002f);
+        float barH = H * 0.007f;
+        bool hasBar = (progFrac >= 0.0f);
+        float contentBot = hasBar ? progY + barH : (hasArtist ? artistY + artSize : ty + titleSize);
+        float cardTop = ty - H*0.010f;
+        float cardBot = contentBot + H*0.010f;
+        float rowY = cardBot + H*0.012f;
+        // Tarjeta: rectangulo redondeado oscuro y semitransparente, borde claro
+        float cardPad = H * 0.012f;
+        dl->AddRectFilled(ImVec2(barL - cardPad, cardTop), ImVec2(barR + cardPad, cardBot), IM_COL32(18, 20, 28, (int)(190 * anim)), H*0.010f);
+        dl->AddRect(ImVec2(barL - cardPad, cardTop), ImVec2(barR + cardPad, cardBot), IM_COL32(255, 255, 255, (int)(70 * anim)), H*0.010f, 0, 1.5f);
+        // Titulo y artista
+        drawCenterMarquee(trkTitle.c_str(), titleSize, ty, txtCol);
+        if (hasArtist) drawCenterMarquee(trkArtist.c_str(), artSize, artistY, tagCol);
+        // Barra de progreso (solo si hay valores validos; el relleno es del
+        // color del anillo, como el brillo de la seleccionada en la plantilla)
+        if (hasBar) {
+            dl->AddRectFilled(ImVec2(barL, progY), ImVec2(barR, progY + barH), IM_COL32(255,255,255,(int)(40 * anim)), H*0.004f);
+            if (progFrac > 0.0f) dl->AddRectFilled(ImVec2(barL, progY), ImVec2(barL + barW * progFrac, progY + barH), IM_COL32(g_cfg.ringR, g_cfg.ringG, g_cfg.ringB, (int)(230 * anim)), H*0.004f);
+        }
+        // Fila: < (anterior) + [Lista de canciones] + > (siguiente).
+        // v1 TIENE anterior (el reproductor propio salta atras; en JPatch
+        // solo hay > porque la cola del juego solo avanza).
+        float ar = H * 0.022f;
+        {
+            const char* lbl = S(STR_TL_BTN);
             float lsz = H * 0.02f;
             ImVec2 ltsz = font->CalcTextSizeA(lsz, FLT_MAX, 0.0f, lbl, nullptr);
             float bw = ltsz.x + H * 0.03f, bh = ltsz.y + H * 0.012f;
-            float bx = c.x - bw * 0.5f, by = ty + ksz.y + H * 0.012f;
-            g_listBtn = true; g_listBtnRect = ImVec4(bx, by, bw, bh);
-            dl->AddRectFilled(ImVec2(bx, by), ImVec2(bx + bw, by + bh), IM_COL32(255,255,255,(int)(40 * anim)), H * 0.008f);
-            dl->AddRect(ImVec2(bx, by), ImVec2(bx + bw, by + bh), IM_COL32(255,255,255,(int)(150 * anim)), H * 0.008f, 0, 1.5f);
-            dl->AddText(font, lsz, ImVec2(c.x - ltsz.x * 0.5f, by + H * 0.006f), IM_COL32(255,255,255,(int)(230 * anim)), lbl);
+            float gap = H * 0.012f;
+            float rowW = ar * 2.0f + gap + bw + gap + ar * 2.0f;
+            float bx = c.x - rowW * 0.5f, by = rowY;
+            float ay = by + bh * 0.5f;
+            float tr = ar * 0.68f;
+            g_trkPrevC = ImVec2(bx + ar, ay);
+            dl->AddCircle(g_trkPrevC, ar, IM_COL32(255, 255, 255, (int)(200 * anim)), 32, 1.5f);
+            dl->AddTriangleFilled(ImVec2(g_trkPrevC.x - tr*0.4f, ay - tr), ImVec2(g_trkPrevC.x - tr*0.4f, ay + tr), ImVec2(g_trkPrevC.x + tr*0.6f, ay), IM_COL32(255,255,255,(int)(230 * anim)));
+            float lbx = bx + ar * 2.0f + gap;
+            g_listBtn = true; g_listBtnRect = ImVec4(lbx, by, bw, bh);
+            dl->AddRectFilled(ImVec2(lbx, by), ImVec2(lbx + bw, by + bh), IM_COL32(255,255,255,(int)(40 * anim)), H * 0.008f);
+            dl->AddRect(ImVec2(lbx, by), ImVec2(lbx + bw, by + bh), IM_COL32(255,255,255,(int)(150 * anim)), H * 0.008f, 0, 1.5f);
+            dl->AddText(font, lsz, ImVec2(lbx + (bw - ltsz.x) * 0.5f, by + H * 0.006f), IM_COL32(255,255,255,(int)(230 * anim)), lbl);
+            // 2.0.15: la flecha > va en un circulo con BORDE (como la
+            // plantilla), no relleno. El triangulo es un poco mas grande
+            // para que se lea bien.
+            g_trkNextC = ImVec2(lbx + bw + gap + ar, ay); g_trkArrowR = ar; g_trkArrows = true;
+            dl->AddCircle(g_trkNextC, ar, IM_COL32(255, 255, 255, (int)(200 * anim)), 32, 1.5f);
+            dl->AddTriangleFilled(ImVec2(g_trkNextC.x + tr*0.4f, ay - tr), ImVec2(g_trkNextC.x + tr*0.4f, ay + tr), ImVec2(g_trkNextC.x - tr*0.6f, ay), IM_COL32(255,255,255,(int)(230 * anim)));
         }
-    } else {
-        g_listBtn = false;
+    }
+    if (showCard) {
+        // 2.0.19: tarjeta en las emisoras normales (1-11), SIEMPRE visible:
+        // la cancion que suena (titulo + artista + EN VIVO) si hay titulo en
+        // la tabla, o el programa/locutor + EN VIVO si es un segmento
+        // hablado o el ID no esta en la tabla. Sin barra de progreso (es
+        // radio en vivo) y sin [Lista] ni > (son solo de la 12). Si el titulo
+        // no tiene " - ", todo es titulo.
+        static std::string sgArtist, sgTitle;
+        if (showSong) {
+            char a[256], t[256];
+            SplitArtistTitle(songTitle, a, sizeof a, t, sizeof t);
+            sgArtist = a; sgTitle = t;
+        }
+        else { sgTitle = kStationProgram[g_selected]; sgArtist.clear(); }
+        float barW = H * 0.34f;
+        float barL = c.x - barW * 0.5f, barR = c.x + barW * 0.5f;
+        auto drawSongMarquee = [&](const char* txt, float sz, float y, ImU32 col) {
+            ImVec2 mSz = font->CalcTextSizeA(sz, FLT_MAX, 0.0f, txt, nullptr);
+            float off = MarqueeOff(txt, mSz.x, barW);
+            dl->PushClipRect(ImVec2(barL, y), ImVec2(barR, y + mSz.y), true);
+            if (off <= 0.0f) {
+                dl->AddText(font, sz, ImVec2(barL + (barW - mSz.x) * 0.5f, y), col, txt);
+            } else {
+                float x0 = barL - off;
+                dl->AddText(font, sz, ImVec2(x0, y), col, txt);
+                dl->AddText(font, sz, ImVec2(x0 + mSz.x + 60.0f, y), col, txt);
+            }
+            dl->PopClipRect();
+        };
+        float ty = c.y + nsz.y*0.5f + H*0.005f - vShift;
+        if (g_cfg.mostrarGenero) ty += tsz.y + H*0.024f;  // 2.0.17: aire entre genero y tarjeta
+        float titleSize = H * 0.024f;
+        float artSize = H * 0.017f;
+        float liveSize = H * 0.017f;
+        bool hasArtist = !sgArtist.empty();
+        float artistY = ty + titleSize + H*0.004f;
+        float liveY = artistY + (hasArtist ? artSize + H*0.006f : H*0.002f);
+        float contentBot = liveY + liveSize;
+        float cardTop = ty - H*0.010f;
+        float cardBot = contentBot + H*0.010f;
+        float cardPad = H * 0.012f;
+        dl->AddRectFilled(ImVec2(barL - cardPad, cardTop), ImVec2(barR + cardPad, cardBot), IM_COL32(18, 20, 28, (int)(190 * anim)), H*0.010f);
+        dl->AddRect(ImVec2(barL - cardPad, cardTop), ImVec2(barR + cardPad, cardBot), IM_COL32(255, 255, 255, (int)(70 * anim)), H*0.010f, 0, 1.5f);
+        drawSongMarquee(sgTitle.c_str(), titleSize, ty, txtCol);
+        if (hasArtist) drawSongMarquee(sgArtist.c_str(), artSize, artistY, tagCol);
+        // EN VIVO en verde, con un punto verde delante (como la plantilla).
+        // 2.0.19: el punto + el texto se centran JUNTOS como una unidad
+        // (antes solo se centraba el texto y el punto lo desplazaba a la
+        // izquierda, por eso se veia descentrado).
+        const char* live = S(STR_EN_VIVO);
+        ImVec2 lsz = font->CalcTextSizeA(liveSize, FLT_MAX, 0.0f, live, nullptr);
+        float dotR = H * 0.005f;
+        float gapDot = H * 0.008f;
+        float unitW = dotR * 2.0f + gapDot + lsz.x;
+        float unitX = c.x - unitW * 0.5f;
+        if (g_texGlyphLiveDot) {  // 2.0.23: punto EN VIVO del kit (live-dot.svg, #2BD96A)
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphLiveDot, ImVec2(unitX, liveY + liveSize * 0.5f - dotR), ImVec2(unitX + dotR * 2.0f, liveY + liveSize * 0.5f + dotR), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(230 * anim)));
+        } else {
+            dl->AddCircleFilled(ImVec2(unitX + dotR, liveY + liveSize * 0.5f), dotR, IM_COL32(0, 255, 120, (int)(230 * anim)));
+        }
+        dl->AddText(font, liveSize, ImVec2(unitX + dotR * 2.0f + gapDot, liveY), IM_COL32(43, 217, 106, (int)(230 * anim)), live);  // 2.0.23: verde del kit #2BD96A
     }
     // v2.2: marca de vista previa
     if (g_preview) {
@@ -4764,21 +6030,22 @@ static void DrawWheel(float W, float H) {
     if (g_open && !g_preview && !g_cfg.botonVisible) {
         float gx, gy, gr; GearGeom(W, H, gx, gy, gr);
         ImVec2 gc(gx, gy);
-        if (g_texGear) {
+        GLuint gearTex = g_texGlyphGearKit ? g_texGlyphGearKit : g_texGear;  // 2.0.22: engranaje del kit (gear.svg); el PNG de Daniel queda de respaldo
+        if (gearTex) {
             float hr = gr * 1.25f;
-            dl->AddImage((ImTextureID)(uintptr_t)g_texGear, ImVec2(gc.x - hr, gc.y - hr), ImVec2(gc.x + hr, gc.y + hr), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255 * anim)));
+            dl->AddImage((ImTextureID)(uintptr_t)gearTex, ImVec2(gc.x - hr, gc.y - hr), ImVec2(gc.x + hr, gc.y + hr), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255 * anim * g_cfg.engranajeOpac / 100)));  // v2.0.8: opacidad del engranaje (engranajeOpac, 10..100%)
         } else {
-            dl->AddCircleFilled(gc, gr, IM_COL32(0, 0, 0, (int)(170 * anim)));
+            dl->AddCircleFilled(gc, gr, IM_COL32(0, 0, 0, (int)(170 * anim * g_cfg.engranajeOpac / 100)));
             for (int i = 0; i < 8; i++) {
                 float a = (float)i * 3.14159265f / 4.0f;
                 float dx = cosf(a), dy = sinf(a);
                 dl->AddLine(ImVec2(gc.x + dx * gr * 0.85f, gc.y + dy * gr * 0.85f),
                             ImVec2(gc.x + dx * gr * 1.25f, gc.y + dy * gr * 1.25f),
-                            IM_COL32(255, 255, 255, (int)(230 * anim)), gr * 0.18f);
+                            IM_COL32(255, 255, 255, (int)(230 * anim * g_cfg.engranajeOpac / 100)), gr * 0.18f);
             }
-            dl->AddCircle(gc, gr, IM_COL32(255, 255, 255, (int)(230 * anim)), 0, 2.0f);
-            dl->AddCircleFilled(gc, gr * 0.45f, IM_COL32(0, 0, 0, (int)(200 * anim)));
-            dl->AddCircle(gc, gr * 0.45f, IM_COL32(255, 255, 255, (int)(230 * anim)), 0, 1.5f);
+            dl->AddCircle(gc, gr, IM_COL32(255, 255, 255, (int)(230 * anim * g_cfg.engranajeOpac / 100)), 0, 2.0f);
+            dl->AddCircleFilled(gc, gr * 0.45f, IM_COL32(0, 0, 0, (int)(200 * anim * g_cfg.engranajeOpac / 100)));
+            dl->AddCircle(gc, gr * 0.45f, IM_COL32(255, 255, 255, (int)(230 * anim * g_cfg.engranajeOpac / 100)), 0, 1.5f);
         }
     }
 }
@@ -4789,10 +6056,31 @@ static ImVec4 Mix(const ImVec4& a, const ImVec4& b, float t) {
 }
 static float Clampf(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 static const ImVec4 kPanelAccent(0.10f, 0.45f, 1.0f, 1.0f);   // azul (v2.6: el panel ya no es violeta)
+// 2.0.15: ACENTO del panel (estilo Pocket Radio: botones y barras TAMBIEN
+// cambian de color con el color elegido). El acento es el color del panel
+// aclarado (V minima 0.75) para que se vea sobre el fondo oscuro.
+static ImVec4 PanelAccentVec() {
+    float h, s, v;
+    ImGui::ColorConvertRGBtoHSV(g_cfg.panelR / 255.0f, g_cfg.panelG / 255.0f, g_cfg.panelB / 255.0f, h, s, v);
+    if (v < 0.75f) v = 0.75f;
+    float r, g, b;
+    ImGui::ColorConvertHSVtoRGB(h, s, v, r, g, b);
+    return ImVec4(r, g, b, 1.0f);
+}
+// white = mezcla hacia blanco (0..1), scale = brillo (<1 oscurece). alpha 0..255.
+static ImU32 PanelAccentCol(float white, float scale, int alpha) {
+    ImVec4 a = PanelAccentVec();
+    float r = a.x * scale, g = a.y * scale, b = a.z * scale;
+    r += (1.0f - r) * white; g += (1.0f - g) * white; b += (1.0f - b) * white;
+    if (r > 1.0f) r = 1.0f; if (g > 1.0f) g = 1.0f; if (b > 1.0f) b = 1.0f;
+    return IM_COL32((int)(r * 255.0f + 0.5f), (int)(g * 255.0f + 0.5f), (int)(b * 255.0f + 0.5f), alpha);
+}
+static ImU32 PanelAccent(int alpha) { return PanelAccentCol(0.0f, 1.0f, alpha); }
+static ImU32 PanelAccentLight(int alpha) { return PanelAccentCol(0.45f, 1.0f, alpha); }
 static const ImVec4 kPanelGradBlue(0.05f, 0.55f, 1.00f, 1.0f); // azul del degradado del logo
 static const ImVec4 kPanelGradCyan(0.10f, 0.65f, 1.0f, 1.0f); // azul claro del degradado
-static ImVec4 PanelGradL() { return Mix(kPanelAccent, kPanelGradBlue, 0.55f); }
-static ImVec4 PanelGradR() { return Mix(kPanelAccent, kPanelGradCyan, 0.55f); }
+static ImVec4 PanelGradL() { return Mix(PanelAccentVec(), kPanelGradBlue, 0.55f); }
+static ImVec4 PanelGradR() { return Mix(PanelAccentVec(), kPanelGradCyan, 0.55f); }
 // Borde con degradado (izquierda -> derecha) siguiendo un rectangulo redondeado.
 // Se dibuja como segmentos de linea gruesa con el color interpolado por la x;
 // un circulo en cada union evita huecos en las esquinas (igual que en ARCX).
@@ -4834,6 +6122,7 @@ static void PickerSyncFromRGB() {
     if (g_pickTarget == 1) { r = g_cfg.textoR; g = g_cfg.textoG; b = g_cfg.textoB; }
     else if (g_pickTarget == 2) { r = g_cfg.fondoR; g = g_cfg.fondoG; b = g_cfg.fondoB; }  // v2.17: color del fondo
     else if (g_pickTarget == 3) { r = g_cfg.fondoIconoR; g = g_cfg.fondoIconoG; b = g_cfg.fondoIconoB; }  // v2.53: fondo del icono
+    else if (g_pickTarget == 4) { r = g_cfg.panelR; g = g_cfg.panelG; b = g_cfg.panelB; }  // 2.0.13: color del panel
     else { r = g_cfg.ringR; g = g_cfg.ringG; b = g_cfg.ringB; }
     float h, s, v;
     ImGui::ColorConvertRGBtoHSV(r / 255.0f, g / 255.0f, b / 255.0f, h, s, v);
@@ -4852,6 +6141,7 @@ static void PickerApplyToRGB() {
     if (g_pickTarget == 1) { g_cfg.textoR = ri; g_cfg.textoG = gi; g_cfg.textoB = bi; }
     else if (g_pickTarget == 2) { g_cfg.fondoR = ri; g_cfg.fondoG = gi; g_cfg.fondoB = bi; }  // v2.17: color del fondo
     else if (g_pickTarget == 3) { g_cfg.fondoIconoR = ri; g_cfg.fondoIconoG = gi; g_cfg.fondoIconoB = bi; }  // v2.53: fondo del icono
+    else if (g_pickTarget == 4) { g_cfg.panelR = ri; g_cfg.panelG = gi; g_cfg.panelB = bi; }  // 2.0.13: color del panel
     else { g_cfg.ringR = ri; g_cfg.ringG = gi; g_cfg.ringB = bi; }
 }
 // ---- controles propios del panel (no los de ImGui por defecto) ----------------
@@ -4889,23 +6179,35 @@ static void DrawPanelIcon(ImDrawList* dl, float cx, float cy, float r, int kind,
         dl->AddRectFilled(ImVec2(cx, cy), ImVec2(cx + s, cy + s), col, 0.0f);
         dl->AddRect(ImVec2(cx - s, cy - s), ImVec2(cx + s, cy + s), col, 0.0f, 0, th);
         break; }
-    case IC_LOCK: {  // candado: arco + cuerpo
-        dl->PathArcTo(ImVec2(cx, cy - r * 0.05f), r * 0.40f, 3.14159f, 6.28318f);
-        dl->PathStroke(col, 0, th);
-        dl->AddRectFilled(ImVec2(cx - r * 0.55f, cy - r * 0.05f), ImVec2(cx + r * 0.55f, cy + r * 0.70f), col, r * 0.15f);
+    case IC_LOCK: {  // 2.0.22: candado del kit (lock.svg); si no cargo, arco + cuerpo a mano
+        if (g_texGlyphLock) {
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphLock, ImVec2(cx - r, cy - r), ImVec2(cx + r, cy + r), ImVec2(0, 0), ImVec2(1, 1), col);
+        } else {
+            dl->PathArcTo(ImVec2(cx, cy - r * 0.05f), r * 0.40f, 3.14159f, 6.28318f);
+            dl->PathStroke(col, 0, th);
+            dl->AddRectFilled(ImVec2(cx - r * 0.55f, cy - r * 0.05f), ImVec2(cx + r * 0.55f, cy + r * 0.70f), col, r * 0.15f);
+        }
         break; }
-    case IC_RESET: {  // restablecer: arco casi completo + punta de flecha
-        float r0 = r * 0.70f, a0 = 0.6f, a1 = 5.6f;
-        dl->PathArcTo(ImVec2(cx, cy), r0, a0, a1);
-        dl->PathStroke(col, 0, th);
-        float ex = cx + cosf(a1) * r0, ey = cy + sinf(a1) * r0;
-        float tx = -sinf(a1), ty = cosf(a1), ah = r * 0.40f;
-        dl->AddLine(ImVec2(ex, ey), ImVec2(ex - tx * ah + ty * ah * 0.5f, ey - ty * ah - tx * ah * 0.5f), col, th);
-        dl->AddLine(ImVec2(ex, ey), ImVec2(ex - tx * ah - ty * ah * 0.5f, ey - ty * ah + tx * ah * 0.5f), col, th);
+    case IC_RESET: {  // 2.0.22: restablecer del kit (restore.svg); si no cargo, arco + flecha a mano
+        if (g_texGlyphRestore) {
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphRestore, ImVec2(cx - r, cy - r), ImVec2(cx + r, cy + r), ImVec2(0, 0), ImVec2(1, 1), col);
+        } else {
+            float r0 = r * 0.70f, a0 = 0.6f, a1 = 5.6f;
+            dl->PathArcTo(ImVec2(cx, cy), r0, a0, a1);
+            dl->PathStroke(col, 0, th);
+            float ex = cx + cosf(a1) * r0, ey = cy + sinf(a1) * r0;
+            float tx = -sinf(a1), ty = cosf(a1), ah = r * 0.40f;
+            dl->AddLine(ImVec2(ex, ey), ImVec2(ex - tx * ah + ty * ah * 0.5f, ey - ty * ah - tx * ah * 0.5f), col, th);
+            dl->AddLine(ImVec2(ex, ey), ImVec2(ex - tx * ah - ty * ah * 0.5f, ey - ty * ah + tx * ah * 0.5f), col, th);
+        }
         break; }
-    case IC_EYE: {  // ojo: circulo + pupila
-        dl->AddCircle(ImVec2(cx, cy), r * 0.70f, col, 24, th);
-        dl->AddCircleFilled(ImVec2(cx, cy), r * 0.30f, col, 16);
+    case IC_EYE: {  // 2.0.22: vista previa del kit (preview.svg); si no cargo, ojo a mano
+        if (g_texGlyphPreview) {
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphPreview, ImVec2(cx - r, cy - r), ImVec2(cx + r, cy + r), ImVec2(0, 0), ImVec2(1, 1), col);
+        } else {
+            dl->AddCircle(ImVec2(cx, cy), r * 0.70f, col, 24, th);
+            dl->AddCircleFilled(ImVec2(cx, cy), r * 0.30f, col, 16);
+        }
         break; }
     default: break;
     }
@@ -4914,50 +6216,89 @@ static bool PanelSlider(const char* label, int* v, int vmin, int vmax, const cha
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float w = ImGui::GetContentRegionAvail().x;
     ImVec2 lp = ImGui::GetCursorScreenPos();
-    // v2.23: icono a la izquierda + valor en pastilla a la derecha (como la imagen)
+    // etiqueta a la izquierda (+ icono) y valor a la derecha, en azul
     float ir = H * 0.013f;
     float lx = lp.x;
     if (icon != IC_NONE) {
-        DrawPanelIcon(dl, lp.x + ir, lp.y + ImGui::GetTextLineHeight() * 0.5f, ir, icon, IM_COL32(150, 190, 255, 255), H);
+        DrawPanelIcon(dl, lp.x + ir, lp.y + ImGui::GetTextLineHeight() * 0.5f, ir, icon, PanelAccentLight(255), H);
         lx = lp.x + ir * 2.0f + H*0.008f;
     }
-    dl->AddText(ImVec2(lx, lp.y), IM_COL32(150, 190, 255, 255), label);
+    dl->AddText(ImVec2(lx, lp.y), IM_COL32(220, 230, 255, 255), label);
     char vb[16]; snprintf(vb, sizeof vb, fmt, *v);
     ImVec2 vs = ImGui::CalcTextSize(vb);
-    dl->AddRectFilled(ImVec2(lp.x + w - vs.x - H*0.016f, lp.y - H*0.002f), ImVec2(lp.x + w, lp.y + vs.y + H*0.002f), IM_COL32(10, 18, 40, 255), H*0.006f);
-    dl->AddRect(ImVec2(lp.x + w - vs.x - H*0.016f, lp.y - H*0.002f), ImVec2(lp.x + w, lp.y + vs.y + H*0.002f), IM_COL32(120, 180, 255, 90), H*0.006f, 0, H*0.001f);
-    dl->AddText(ImVec2(lp.x + w - vs.x - H*0.008f, lp.y), IM_COL32(255, 255, 255, 255), vb);
+    dl->AddText(ImVec2(lp.x + w - vs.x, lp.y), PanelAccentLight(255), vb);
     ImGui::Dummy(ImVec2(w, ImGui::GetTextLineHeight()));
-    ImVec2 p0 = ImGui::GetCursorScreenPos();
+    // fila: [-] [barra] [+]
     float zoneH = H * 0.050f;  // v2.50: barra mas alta al tacto
-    ImGui::InvisibleButton(label, ImVec2(w, zoneH));
-    bool active = ImGui::IsItemActive();
+    float btnS = H * 0.055f;
+    float gap = H * 0.012f;
+    float trackW = w - 2.0f * btnS - 2.0f * gap;
+    if (trackW < H * 0.10f) trackW = H * 0.10f;
     ImGuiIO& io = ImGui::GetIO();
     bool changed = false;
+    int step = (vmax - vmin) / 20; if (step < 1) step = 1;
     // v2.20: valor antes de pulsar (si el arrastre acaba siendo un
     // desplazamiento del panel, se restaura para que la barra no se mueva)
     static int* savedPtr = nullptr; static int savedVal = 0;
     if (g_panelJustOpened) savedPtr = nullptr;  // v2.48: al reabrir, olvidar el valor guardado de la sesion anterior
-    if (ImGui::IsItemActivated()) { savedPtr = v; savedVal = *v; }
-    if (g_panelScrolling && savedPtr == v) *v = savedVal;
-    // v2.25: al soltar se olvida el valor guardado; si no, un desplazamiento
-    // posterior (tocando otra parte del panel) restauraba la ultima barra
-    // ajustada a su valor anterior y se regresaba a su mismo lugar
-    if (!io.MouseDown[0]) savedPtr = nullptr;
-    if (active && io.MouseDown[0] && !g_panelScrolling) {
-        float f = (io.MousePos.x - p0.x) / w;
-        int nv = vmin + (int)(f * (float)(vmax - vmin) + 0.5f);
-        if (nv < vmin) nv = vmin; if (nv > vmax) nv = vmax;
-        if (nv != *v) { *v = nv; changed = true; }
+    // boton -
+    {
+        char idb[160]; snprintf(idb, sizeof idb, "##m-%s", label);
+        bool clicked = ImGui::InvisibleButton(idb, ImVec2(btnS, zoneH));
+        bool active = ImGui::IsItemActive();
+        ImVec2 c0 = ImGui::GetItemRectMin(), c1 = ImGui::GetItemRectMax();
+        dl->AddRectFilled(c0, c1, active ? IM_COL32(30, 45, 80, 255) : IM_COL32(16, 22, 44, 255), H*0.008f);
+        dl->AddRect(c0, c1, PanelAccentLight(90), H*0.008f, 0, H*0.0015f);
+        ImVec2 ts = ImGui::CalcTextSize("-");
+        dl->AddText(ImVec2(c0.x + (btnS - ts.x) * 0.5f, c0.y + (zoneH - ts.y) * 0.5f), IM_COL32(255, 255, 255, 255), "-");
+        if (clicked) { int nv = *v - step; if (nv < vmin) nv = vmin; if (nv != *v) { *v = nv; changed = true; } }
     }
-    float cy = p0.y + zoneH * 0.5f;
-    float r = H * 0.013f;
-    dl->AddRectFilled(ImVec2(p0.x, cy - r), ImVec2(p0.x + w, cy + r), IM_COL32(8, 14, 32, 255), r);
-    float f = (float)(*v - vmin) / (float)(vmax - vmin);
-    if (f > 0.0f) dl->AddRectFilled(ImVec2(p0.x, cy - r), ImVec2(p0.x + w * f, cy + r), IM_COL32(20, 110, 255, 255), r);
-    float hx = p0.x + w * f;
-    dl->AddCircleFilled(ImVec2(hx, cy), r + H*0.006f, IM_COL32(255, 255, 255, 255), 24);
-    dl->AddCircle(ImVec2(hx, cy), r + H*0.006f, IM_COL32(20, 110, 255, 255), 24, H*0.002f);
+    ImGui::SameLine(0, gap);
+    // barra (se arrastra)
+    {
+        char idb[160]; snprintf(idb, sizeof idb, "##t-%s", label);
+        ImGui::InvisibleButton(idb, ImVec2(trackW, zoneH));
+        bool active = ImGui::IsItemActive();
+        ImVec2 t0 = ImGui::GetItemRectMin();
+        // v2.25: al soltar se olvida el valor guardado; si no, un desplazamiento
+        // posterior (tocando otra parte del panel) restauraba la ultima barra
+        // ajustada a su valor anterior y se regresaba a su mismo lugar
+        if (ImGui::IsItemActivated()) { savedPtr = v; savedVal = *v; }
+        if (g_panelScrolling && savedPtr == v) *v = savedVal;
+        if (!io.MouseDown[0]) savedPtr = nullptr;
+        if (active && io.MouseDown[0] && !g_panelScrolling) {
+            float f = (io.MousePos.x - t0.x) / trackW;
+            int nv = vmin + (int)(f * (float)(vmax - vmin) + 0.5f);
+            if (nv < vmin) nv = vmin; if (nv > vmax) nv = vmax;
+            if (nv != *v) { *v = nv; changed = true; }
+        }
+        float cy = t0.y + zoneH * 0.5f;
+        float r = H * 0.013f;
+        dl->AddRectFilled(ImVec2(t0.x, cy - r), ImVec2(t0.x + trackW, cy + r), IM_COL32(8, 14, 32, 255), r);
+        float f = (float)(*v - vmin) / (float)(vmax - vmin);
+        if (f > 0.0f) dl->AddRectFilled(ImVec2(t0.x, cy - r), ImVec2(t0.x + trackW * f, cy + r), PanelAccent(255), r);
+        float hx = t0.x + trackW * f;
+        if (g_texGlyphSliderThumb) {  // 2.0.23: pomo del kit (slider-thumb.svg, circulo blanco)
+            float kr = r + H*0.006f;
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphSliderThumb, ImVec2(hx - kr, cy - kr), ImVec2(hx + kr, cy + kr), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+        } else {
+            dl->AddCircleFilled(ImVec2(hx, cy), r + H*0.006f, IM_COL32(255, 255, 255, 255), 24);
+        }
+        dl->AddCircle(ImVec2(hx, cy), r + H*0.006f, PanelAccent(255), 24, H*0.002f);
+    }
+    ImGui::SameLine(0, gap);
+    // boton +
+    {
+        char idb[160]; snprintf(idb, sizeof idb, "##p-%s", label);
+        bool clicked = ImGui::InvisibleButton(idb, ImVec2(btnS, zoneH));
+        bool active = ImGui::IsItemActive();
+        ImVec2 c0 = ImGui::GetItemRectMin(), c1 = ImGui::GetItemRectMax();
+        dl->AddRectFilled(c0, c1, active ? IM_COL32(30, 45, 80, 255) : IM_COL32(16, 22, 44, 255), H*0.008f);
+        dl->AddRect(c0, c1, PanelAccentLight(90), H*0.008f, 0, H*0.0015f);
+        ImVec2 ts = ImGui::CalcTextSize("+");
+        dl->AddText(ImVec2(c0.x + (btnS - ts.x) * 0.5f, c0.y + (zoneH - ts.y) * 0.5f), IM_COL32(255, 255, 255, 255), "+");
+        if (clicked) { int nv = *v + step; if (nv > vmax) nv = vmax; if (nv != *v) { *v = nv; changed = true; } }
+    }
     return changed;
 }
 // Boton propio: rectangulo redondeado con degradado azul y texto centrado.
@@ -4968,21 +6309,23 @@ static bool PanelSwitch(const char* label, bool* v, float H) {
     ImVec2 p0 = ImGui::GetCursorScreenPos();
     float w = ImGui::GetContentRegionAvail().x;
     float bh = H * 0.056f;  // v2.50: interruptor mas alto
-    float rd = H * 0.012f;
     bool clicked = ImGui::InvisibleButton(label, ImVec2(w, bh));
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh), IM_COL32(16, 90, 220, 255), rd);
-    dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh * 0.45f), IM_COL32(90, 170, 255, 110), rd, ImDrawFlags_RoundCornersTop);
-    dl->AddRect(p0, ImVec2(p0.x + w, p0.y + bh), IM_COL32(120, 180, 255, 130), rd, 0, H*0.0015f);
     ImVec2 ts = ImGui::CalcTextSize(label);
-    float tx = p0.x + H*0.016f;
-    DrawPanelIcon(dl, tx + H*0.013f, p0.y + bh * 0.5f, H*0.013f, IC_LOCK, IM_COL32(255, 255, 255, 255), H);
-    tx += H*0.013f * 2.0f + H*0.008f;
-    dl->AddText(ImVec2(tx, p0.y + (bh - ts.y) * 0.5f), IM_COL32(255, 255, 255, 255), label);
+    dl->AddText(ImVec2(p0.x + H*0.004f, p0.y + (bh - ts.y) * 0.5f), IM_COL32(255, 255, 255, 255), label);
     float sw = H * 0.075f, sh = H * 0.038f;  // pastilla del interruptor
-    float sx = p0.x + w - H*0.016f - sw, sy = p0.y + (bh - sh) * 0.5f;
-    dl->AddRectFilled(ImVec2(sx, sy), ImVec2(sx + sw, sy + sh), *v ? IM_COL32(20, 110, 255, 255) : IM_COL32(74, 76, 88, 255), sh * 0.5f);
-    dl->AddCircleFilled(ImVec2(*v ? sx + sw - sh * 0.5f : sx + sh * 0.5f, sy + sh * 0.5f), sh * 0.5f - H*0.004f, IM_COL32(255, 255, 255, 255), 24);
+    float sx = p0.x + w - H*0.004f - sw, sy = p0.y + (bh - sh) * 0.5f;
+    if (*v && g_texGlyphSwitchOn) {  // 2.0.23: interruptor del kit (switch-on.svg), tinado con el acento del panel
+        dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphSwitchOn, ImVec2(sx, sy), ImVec2(sx + sw, sy + sh), ImVec2(0, 0), ImVec2(1, 1), PanelAccent(255));
+        dl->AddCircleFilled(ImVec2(sx + sw * 0.725f, sy + sh * 0.5f), sh * 0.409f, IM_COL32(255, 255, 255, 255), 24);  // pomo blanco (el tinte lo habia coloreado)
+    } else if (!*v && g_texGlyphSwitchOff) {  // 2.0.23: interruptor del kit (switch-off.svg, gris)
+        dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphSwitchOff, ImVec2(sx, sy), ImVec2(sx + sw, sy + sh), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+    } else {
+        dl->AddRectFilled(ImVec2(sx, sy), ImVec2(sx + sw, sy + sh), *v ? PanelAccent(255) : IM_COL32(74, 76, 88, 255), sh * 0.5f);
+        dl->AddCircleFilled(ImVec2(*v ? sx + sw - sh * 0.5f : sx + sh * 0.5f, sy + sh * 0.5f), sh * 0.5f - H*0.004f, IM_COL32(255, 255, 255, 255), 24);
+    }
+    // separador fino debajo (como la plantilla)
+    dl->AddLine(ImVec2(p0.x, p0.y + bh), ImVec2(p0.x + w, p0.y + bh), IM_COL32(255, 255, 255, 28), H*0.0015f);
     // v2.54: solo se activa tocando la pastilla del interruptor (derecha, con
     // un poco de margen tactil). Antes el InvisibleButton cubria toda la fila
     // azul y al desplazar el panel o tocar la etiqueta se cambiaban solos.
@@ -5003,11 +6346,11 @@ static bool PanelButtonIcon(const char* label, float H, float w, int icon) {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     // v2.22: boton estilo ARCX - fila redondeada con brillo superior, borde
     // claro y estado al pulsar; ya no es un rectangulo plano de ImGui
-    ImU32 base = active ? IM_COL32(10, 70, 190, 255) : (hovered ? IM_COL32(24, 110, 235, 255) : IM_COL32(16, 90, 220, 255));
-    ImU32 hi = active ? IM_COL32(40, 120, 240, 120) : IM_COL32(90, 170, 255, 110);
+    ImU32 base = active ? PanelAccentCol(0.0f, 0.65f, 255) : (hovered ? PanelAccentCol(0.20f, 1.0f, 255) : PanelAccent(255));
+    ImU32 hi = active ? PanelAccentLight(120) : PanelAccentLight(110);
     dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh), base, rd);
     dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh * 0.45f), hi, rd, ImDrawFlags_RoundCornersTop);
-    dl->AddRect(p0, ImVec2(p0.x + w, p0.y + bh), active ? IM_COL32(150, 205, 255, 210) : IM_COL32(120, 180, 255, 130), rd, 0, H*0.0015f);
+    dl->AddRect(p0, ImVec2(p0.x + w, p0.y + bh), active ? PanelAccentLight(210) : PanelAccentLight(130), rd, 0, H*0.0015f);
     // v2.23: icono a la izquierda + texto centrado en lo que queda (como la imagen)
     float ix = p0.x + H*0.016f;
     float cy = p0.y + bh * 0.5f;
@@ -5022,18 +6365,45 @@ static bool PanelButtonIcon(const char* label, float H, float w, int icon) {
     return clicked;
 }
 static bool PanelButton(const char* label, float H) { return PanelButtonIcon(label, H, 0.0f, IC_NONE); }
-// Recuadro pequeno de color: al tocarlo se abre/cierra el panel RGB para ese color.
-static bool PanelSwatch(const char* label, ImVec4 col, bool active, float H) {
-    float s = H * 0.055f;
+static bool PanelButtonAlt(const char* label, float H, float w, bool red) {
     ImVec2 p0 = ImGui::GetCursorScreenPos();
-    bool clicked = ImGui::InvisibleButton(label, ImVec2(s, s));
+    if (w <= 0.0f) w = ImGui::GetContentRegionAvail().x;  // 0 = todo el ancho
+    float bh = H * 0.056f;
+    float rd = H * 0.012f;
+    bool clicked = ImGui::InvisibleButton(label, ImVec2(w, bh));
+    bool active = ImGui::IsItemActive();
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    dl->AddRectFilled(p0, ImVec2(p0.x + s, p0.y + s), ImGui::GetColorU32(col), H*0.008f);
-    if (active) dl->AddRect(p0, ImVec2(p0.x + s, p0.y + s), IM_COL32(255, 255, 255, 255), H*0.008f, 0, H*0.003f);
-    else dl->AddRect(p0, ImVec2(p0.x + s, p0.y + s), IM_COL32(255, 255, 255, 90), H*0.008f, 0, H*0.0015f);
+    ImVec2 ts = ImGui::CalcTextSize(label);
+    ImVec2 tp(p0.x + (w - ts.x) * 0.5f, p0.y + (bh - ts.y) * 0.5f);
+    if (red) {
+        dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh), active ? IM_COL32(60, 16, 20, 255) : IM_COL32(24, 10, 14, 255), rd);
+        dl->AddRect(p0, ImVec2(p0.x + w, p0.y + bh), IM_COL32(255, 90, 90, 255), rd, 0, H*0.002f);
+        dl->AddText(tp, IM_COL32(255, 110, 110, 255), label);
+    } else {
+        dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + bh), active ? IM_COL32(36, 44, 70, 255) : IM_COL32(18, 24, 44, 255), rd);
+        dl->AddRect(p0, ImVec2(p0.x + w, p0.y + bh), PanelAccentLight(90), rd, 0, H*0.0015f);
+        dl->AddText(tp, IM_COL32(255, 255, 255, 255), label);
+    }
     return clicked;
 }
 
+static std::string TruncEllipsis(ImFont* font, float size, const char* txt, float maxW) {
+    if (!txt || !*txt) return std::string();
+    if (!font) font = ImGui::GetFont();
+    if (font->CalcTextSizeA(size, FLT_MAX, 0.0f, txt, nullptr).x <= maxW) return std::string(txt);
+    std::string out(txt);
+    const char* ell = "…";
+    while (!out.empty()) {
+        size_t n = out.size();
+        while (n > 0 && (out[n - 1] & 0xC0) == 0x80) n--;
+        if (n > 0) n--;
+        out.resize(n);
+        if (font->CalcTextSizeA(size, FLT_MAX, 0.0f, (out + ell).c_str(), nullptr).x <= maxW) return out + ell;
+        if (out.empty()) return std::string(ell);
+    }
+    return std::string(ell);
+}
+// Recuadro pequeno de color: al tocarlo se abre/cierra el panel RGB para ese color.
 // v2.2: panel de personalizacion (se abre con doble toque al boton flotante)
 // v1.6: dividir el nombre de la pista en artista y titulo ("Artista -
 // Titulo", como en la imagen de GTA V). Si no hay " - ", todo es titulo.
@@ -5076,7 +6446,9 @@ static void DrawTrackList(float W, float H) {
     ImVec2 wp = ImGui::GetWindowPos(); ImVec2 ws = ImGui::GetWindowSize();
     g_trackListRectX = wp.x; g_trackListRectY = wp.y; g_trackListRectW = ws.x; g_trackListRectH = ws.y;
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    // Cabecera: icono de User Track + TRACK LIST + X.
+    int cur = UT_CurrentTrackIdx();
+    int total = (int)ut_tracks.size();
+    // --- Cabecera: icono + titulo + contador + X ---
     float iconS = H * 0.045f;
     GLuint it = IconTex(12);
     if (it) {
@@ -5086,32 +6458,79 @@ static void DrawTrackList(float W, float H) {
         ImGui::SameLine();
     }
     ImGui::BeginGroup();
-    ImGui::Text("%s", S(STR_TL_TITLE));  // v1.6: traducido segun el idioma
+    ImGui::Text("%s", S(STR_TL_TITLE));
     ImGui::Text("User Track Player");
     ImGui::EndGroup();
+    char cnt[32];
+    if (cur >= 0) snprintf(cnt, sizeof cnt, "%d / %d", cur + 1, total);
+    else snprintf(cnt, sizeof cnt, "- / %d", total);
+    ImVec2 cntSz = ImGui::CalcTextSize(cnt);
+    float xBtnW = H * 0.04f;
+    float cntX = wp.x + ws.x - H * 0.016f - xBtnW - H * 0.012f - cntSz.x;
+    float cntY = wp.y + H * 0.014f + (iconS - cntSz.y) * 0.5f;
+    dl->AddText(ImVec2(cntX, cntY), IM_COL32(140, 170, 255, 255), cnt);
     ImGui::SameLine(ImGui::GetWindowWidth() - H * 0.05f);
-    if (ImGui::Button("X", ImVec2(H * 0.04f, H * 0.04f))) { g_trackList = false; Log("lista de canciones cerrada"); }
+    ImVec2 xPos = ImGui::GetCursorScreenPos();
+    if (ImGui::InvisibleButton("##closeList", ImVec2(H * 0.04f, H * 0.04f))) { g_trackList = false; Log("lista de canciones cerrada"); }
+    if (g_texGlyphClose) {  // 2.0.22: X del kit (close.svg)
+        float xs = H * 0.04f * 0.6f;
+        dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphClose, ImVec2(xPos.x + (H * 0.04f - xs) * 0.5f, xPos.y + (H * 0.04f - xs) * 0.5f), ImVec2(xPos.x + (H * 0.04f + xs) * 0.5f, xPos.y + (H * 0.04f + xs) * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+    } else {
+        dl->AddText(ImVec2(xPos.x + H * 0.012f, xPos.y + H * 0.008f), IM_COL32(255, 255, 255, 255), "X");
+    }
     ImGui::Separator();
-    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, H * 0.03f);  // v1.9.84: barra mas gruesa para agarrarla con el dedo (Daniel)
-    ImGui::BeginChild("##tracks", ImVec2(0, 0), false);
-    ImDrawList* dlc = ImGui::GetWindowDrawList();  // v1.9.8: la del HIJO, con recorte; la de fuera (dl) no recorta y las filas traspasaban el encabezado
-    // v1.9.6 (Daniel): la lista se desliza con el dedo si hay muchas canciones.
-    // El scroll propio de ImGui no responde al toque (como pasaba en el panel),
-    // asi que es manual, igual que el del panel: arrastre vertical para
-    // desplazar, con inercia al soltar. Un toque (sin arrastre) salta a la
-    // cancion; un arrastre solo desplaza, no salta.
+    // --- Buscador (filtra en vivo, sin distinguir mayusculas ASCII) ---
+    static char s_search[128] = "";
+    static bool s_gotoCur = false;
+    static bool s_gotoVisible = false;  // 2.0.21: la cancion que suena esta fuera de la vista (el boton solo aparece entonces)
+    ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.07f, 0.09f, 0.20f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, ImVec4(0.09f, 0.12f, 0.26f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_FrameBgActive, ImVec4(0.10f, 0.14f, 0.30f, 1.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, H * 0.008f);
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(H * 0.030f, H * 0.010f));
+    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
+    ImGui::InputTextWithHint("##buscar", S(STR_TL_SEARCH), s_search, sizeof s_search);
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor(3);
+    {
+        ImVec2 bMin = ImGui::GetItemRectMin();
+        ImVec2 bSz = ImGui::GetItemRectSize();
+        float cx = bMin.x + H * 0.014f, cy = bMin.y + bSz.y * 0.5f;
+        float r = H * 0.007f;
+        if (g_texGlyphSearch) {  // 2.0.22: lupa del kit (search.svg)
+            dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphSearch, ImVec2(cx - r, cy - r), ImVec2(cx + r, cy + r), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(140, 150, 180, 255));
+        } else {
+            dl->AddCircle(ImVec2(cx, cy), r, IM_COL32(140, 150, 180, 255), 20, 1.5f);
+            dl->AddLine(ImVec2(cx + r * 0.7f, cy + r * 0.7f), ImVec2(cx + r * 1.5f, cy + r * 1.5f), IM_COL32(140, 150, 180, 255), 1.5f);
+        }
+    }
+    ImGui::Separator();
+    std::string q = s_search;
+    for (char& ch : q) if (ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
+    std::vector<int> vis;
+    vis.reserve(total);
+    for (int i = 0; i < total; i++) {
+        if (q.empty()) { vis.push_back(i); continue; }
+        std::string base = UT_TrackNameFor(i);
+        std::string low = base;
+        for (char& ch : low) if (ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
+        if (low.find(q) != std::string::npos) vis.push_back(i);
+    }
+    // --- Lista (scroll tactil + inercia, como antes) ---
+    float footH = ImGui::GetTextLineHeight() + ImGui::GetStyle().ItemSpacing.y;
+    ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, H * 0.03f);
+    ImGui::BeginChild("##tracks", ImVec2(0, -footH), false);
+    ImDrawList* dlc = ImGui::GetWindowDrawList();
     ImGuiIO& lio = ImGui::GetIO();
     float rowH = H * 0.085f;
     float numW = H * 0.045f;
     static bool listScrolling = false; static bool listScrollDecided = false;
+    static bool listScrolled = false;  // v1: si se desplazo, el toque no salta de cancion
     static ImVec2 listScrollStart; static float listScrollStartY = 0.0f; static float listScrollVel = 0.0f;
-    static bool listScrolled = false;
-    static bool listOnScrollbar = false;  // v1.9.85: el arrastre empezo sobre la barra
+    static bool listOnScrollbar = false;
     if (lio.MouseClicked[0]) {
         listScrollStart = lio.MousePos; listScrollDecided = false; listScrolling = false; listScrollVel = 0.0f; listScrolled = false;
         listScrollStartY = ImGui::GetScrollY();
-        // v1.9.85: si el toque cae sobre la barra (borde derecho del hijo),
-        // el arrastre mueve la barra, no el contenido.
         ImVec2 cpos = ImGui::GetWindowPos(); ImVec2 csize = ImGui::GetWindowSize();
         listOnScrollbar = (lio.MousePos.x >= cpos.x + csize.x - H * 0.04f);
     }
@@ -5123,10 +6542,7 @@ static void DrawTrackList(float W, float H) {
     if (!lio.MouseDown[0]) { listScrolling = false; listScrollDecided = false; }
     if (listScrolling) {
         if (listOnScrollbar) {
-            // Barra: bajar el dedo baja la lista (como una barra normal), en
-            // proporcion al contenido (el contenido es mucho mas alto que la
-            // ventana). Sin inercia al soltar: la barra queda donde se deja.
-            float contentH = (float)ut_tracks.size() * (rowH + ImGui::GetStyle().ItemSpacing.y);
+            float contentH = (float)vis.size() * (rowH + ImGui::GetStyle().ItemSpacing.y);
             float trackH = ImGui::GetWindowHeight();
             float factor = (trackH > 0.0f) ? contentH / trackH : 1.0f;
             if (factor < 1.0f) factor = 1.0f;
@@ -5143,26 +6559,31 @@ static void DrawTrackList(float W, float H) {
     } else if (!lio.MouseDown[0]) {
         listScrollVel = 0.0f;
     }
-    int cur = UT_CurrentTrackIdx();
-    // v1.6: cada fila es titulo + artista debajo, con linea divisora entre
-    // canciones (como en la imagen de GTA V). Se dibuja a mano para poder
-    // poner el titulo en blanco y el artista en gris.
-    // (rowH/numW se definen arriba, antes del scroll, porque el arrastre de
-    // la barra los usa para la proporcion.)
-    // v1.9.84: con mas de 50 canciones la lista dibujaba TODAS las filas cada
-    // cuadro (titulo + artista + boton), aunque solo se ven 7-8. El clipper
-    // solo procesa las filas visibles, asi que el costo ya no depende del
-    // total de canciones. El scroll manual (arrastre + inercia) sigue igual:
-    // el clipper lee la posicion de scroll actual. El paso es fila + el
-    // espaciado vertical del estilo, para que las filas queden donde van.
+    // Ir a la actual: centra la fila que suena (si el buscador la oculta, el boton limpia la busqueda)
+    if (s_gotoCur) {
+        s_gotoCur = false;
+        listScrollVel = 0.0f;  // 2.0.21: matar la inercia, si no la velocidad residual vuelve a alejar la lista
+        int pos = -1;
+        for (int i = 0; i < (int)vis.size(); i++) if (vis[i] == cur) { pos = i; break; }
+        if (pos >= 0) {
+            float sp = ImGui::GetStyle().ItemSpacing.y;
+            float childH = ImGui::GetWindowHeight();
+            float target = pos * (rowH + sp) - (childH - rowH) * 0.5f;
+            float maxS = ImGui::GetScrollMaxY();
+            if (target < 0.0f) target = 0.0f;
+            if (target > maxS) target = maxS;
+            ImGui::SetScrollY(target);
+        }
+    }
     ImGuiListClipper clipper;
-    clipper.Begin((int)ut_tracks.size(), rowH + ImGui::GetStyle().ItemSpacing.y);
+    clipper.Begin((int)vis.size(), rowH + ImGui::GetStyle().ItemSpacing.y);
     while (clipper.Step()) {
-    for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++) {
-        const char* nm = UT_TrackNameFor(i);
+    for (int vi = clipper.DisplayStart; vi < clipper.DisplayEnd; vi++) {
+        int i = vis[vi];
+        std::string base = UT_TrackNameFor(i);
         bool isCur = (i == cur);
         char artist[256], title[256];
-        SplitArtistTitle(nm, artist, sizeof artist, title, sizeof title);
+        SplitArtistTitle(base.c_str(), artist, sizeof artist, title, sizeof title);
         char id[32];
         snprintf(id, sizeof id, "##trk%d", i);
         ImGui::InvisibleButton(id, ImVec2(ImGui::GetContentRegionAvail().x, rowH));
@@ -5170,52 +6591,228 @@ static void DrawTrackList(float W, float H) {
         ImVec2 rMin = ImGui::GetItemRectMin(), rMax = ImGui::GetItemRectMax();
         if (isCur) dlc->AddRectFilled(rMin, rMax, IM_COL32(10, 60, 140, 255));
         else if (ImGui::IsItemHovered()) dlc->AddRectFilled(rMin, rMax, IM_COL32(255, 255, 255, 18));
+        if (isCur) dlc->AddRectFilled(ImVec2(rMin.x, rMin.y), ImVec2(rMin.x + H * 0.006f, rMax.y), IM_COL32(0, 140, 255, 255));
         char num[8];
         snprintf(num, sizeof num, "%d", i + 1);
         float tx = rMin.x + H * 0.012f;
         float ty = rMin.y + H * 0.010f;
         dlc->AddText(ImVec2(tx, ty), isCur ? IM_COL32(255, 200, 40, 255) : IM_COL32(150, 150, 150, 255), num);
-        dlc->AddText(ImVec2(tx + numW, ty), IM_COL32(255, 255, 255, 255), title);
-        if (artist[0]) dlc->AddText(ImVec2(tx + numW, ty + H * 0.030f), IM_COL32(165, 165, 165, 255), artist);
-        if (isCur) {
-            // Pastilla amarilla PLAYING a la derecha de la fila (como en GTA V).
-            const char* pill = S(STR_TL_PLAYING);  // v1.6: traducido segun el idioma
-            ImVec2 psz = ImGui::CalcTextSize(pill);
-            float pw2 = psz.x + H * 0.02f, ph2 = psz.y + H * 0.008f;
-            ImVec2 p0(rMax.x - pw2 - H * 0.008f, rMin.y + (rMax.y - rMin.y - ph2) * 0.5f);
-            dlc->AddRectFilled(p0, ImVec2(p0.x + pw2, p0.y + ph2), IM_COL32(255, 200, 40, 255), ph2 * 0.5f);
-            dlc->AddText(ImVec2(p0.x + H * 0.01f, p0.y + H * 0.004f), IM_COL32(20, 20, 20, 255), pill);
+        // 2.0.21: el titulo y el artista se recortan con "…" si no caben
+        // (antes se salian de la fila y tapaban el ecualizador).
+        float textR = rMax.x - H * 0.012f;
+        if (isCur) textR -= (H * 0.004f * 4.0f + H * 0.003f * 3.0f + H * 0.012f);
+        float availW = textR - (tx + numW);
+        std::string tTitle = TruncEllipsis(ImGui::GetFont(), ImGui::GetFont()->FontSize, title, availW);
+        dlc->AddText(ImVec2(tx + numW, ty), IM_COL32(255, 255, 255, 255), tTitle.c_str());
+        if (artist[0]) {
+            std::string tArtist = TruncEllipsis(ImGui::GetFont(), ImGui::GetFont()->FontSize, artist, availW);
+            dlc->AddText(ImVec2(tx + numW, ty + H * 0.030f), IM_COL32(165, 165, 165, 255), tArtist.c_str());
         }
-        // Division entre canciones (linea fina, como en la imagen).
+        if (isCur) {
+            // ecualizador a la derecha, en vez de la pastilla SONANDO
+            float eqH = H * 0.022f, eqW = H * 0.004f, eqGap = H * 0.003f;
+            float eqX = rMax.x - H * 0.012f - (eqW * 4.0f + eqGap * 3.0f);
+            float eqCy = (rMin.y + rMax.y) * 0.5f;
+            if (g_texGlyphEqualizer) {  // 2.0.22: ecualizador del kit (equalizer.svg)
+                dlc->AddImage((ImTextureID)(uintptr_t)g_texGlyphEqualizer, ImVec2(eqX, eqCy - eqH * 0.5f), ImVec2(eqX + eqW * 4.0f + eqGap * 3.0f, eqCy + eqH * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(90, 160, 255, 255));
+            } else {
+                float hFrac[4] = { 0.45f, 0.9f, 0.65f, 1.0f };
+                for (int b = 0; b < 4; b++) {
+                    float bh = eqH * hFrac[b];
+                    float bx = eqX + b * (eqW + eqGap);
+                    dlc->AddRectFilled(ImVec2(bx, eqCy - bh * 0.5f), ImVec2(bx + eqW, eqCy + bh * 0.5f), IM_COL32(90, 160, 255, 255));
+                }
+            }
+        }
         dlc->AddLine(ImVec2(rMin.x + H * 0.004f, rMax.y), ImVec2(rMax.x - H * 0.004f, rMax.y), IM_COL32(255, 255, 255, 35));
-        if (clicked && !listScrolled && std::chrono::steady_clock::now() - g_listOpenedAt > std::chrono::milliseconds(300)) {  // v1.9.7: el primer toque (el que abre la lista) no cambia la cancion
-            if (UT_JumpToTrack(i)) Log("lista de canciones: saltar a %s", nm);
+        // v1: tocar una pista la pone a sonar (la lista de JPatch es solo
+        // informativa; la de v1 salta a la cancion tocada).
+        if (clicked && !listScrolled && std::chrono::steady_clock::now() - g_listOpenedAt > std::chrono::milliseconds(300)) {
+            if (UT_JumpToTrack(i)) Log("lista de canciones: saltar a %s", UT_TrackNameFor(i));
         }
     }
+    }
+    // 2.0.21: el boton "Ir a la actual" solo aparece si la cancion que
+    // suena esta fuera de la vista (si ya se ve, no hace falta). Se calcula
+    // aqui, con el scroll y la altura del hijo ya conocidos.
+    {
+        int pos = -1;
+        for (int i = 0; i < (int)vis.size(); i++) if (vis[i] == cur) { pos = i; break; }
+        if (pos < 0) s_gotoVisible = false;
+        else {
+            float sp = ImGui::GetStyle().ItemSpacing.y;
+            float sy = ImGui::GetScrollY();
+            float ch = ImGui::GetWindowHeight();
+            float rTop = pos * (rowH + sp);
+            float rBot = rTop + rowH;
+            s_gotoVisible = (rBot < sy + 1.0f) || (rTop > sy + ch - 1.0f);
+        }
     }
     ImGui::EndChild();
-    ImGui::PopStyleVar();  // ScrollbarSize (v1.9.84)
+    ImGui::PopStyleVar();
+    // --- Pie informativo (centrado) ---
+    {
+        const char* foot = S(STR_TL_NOTE);
+        ImVec2 fSz = ImGui::CalcTextSize(foot);
+        float availW = ImGui::GetContentRegionAvail().x;
+        float off = (availW - fSz.x) * 0.5f;
+        if (off < 0.0f) off = 0.0f;
+        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + off);
+        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.65f, 0.68f, 0.78f, 1.0f));
+        ImGui::Text("%s", foot);
+        ImGui::PopStyleColor();
+    }
     ImGui::End();
+    // 2.0.21: el boton "Ir a la actual" va en su PROPIA ventana flotante,
+    // encima de la lista. En la 2.0.20 estaba en la ventana padre sobre el
+    // hijo desplazable y el hijo interceptaba el toque (por eso no
+    // funcionaba o costaba pulsarlo). Ahora es una ventana aparte (la mas
+    // reciente = la de arriba) y el toque llega al boton. Solo aparece si
+    // la cancion que suena esta fuera de la vista. Alto 44 px (area tactil
+    // minima, design tokens) para que sea facil de pulsar.
+    if (cur >= 0 && total > 0 && s_gotoVisible) {
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.10f, 0.45f, 1.0f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.15f, 0.55f, 1.0f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.05f, 0.35f, 0.85f, 1.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, H * 0.014f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+        if (g_fontUI) ImGui::PushFont(g_fontUI);
+        const char* gt = S(STR_TL_GOTO);
+        ImVec2 gtSz = ImGui::CalcTextSize(gt);
+        float gIco = H * 0.020f;  // 2.0.21: glifo go-to-current.svg del kit
+        float gW = gIco + H * 0.006f + gtSz.x + H * 0.028f;
+        float gH = fmaxf(H * 0.044f, 44.0f);  // 2.0.21: area tactil minima 44 px (kit de Daniel)
+        ImGui::SetNextWindowPos(ImVec2(wp.x + ws.x - H * 0.016f - gW, wp.y + ws.y - footH - H * 0.012f - gH), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(gW, gH), ImGuiCond_Always);
+        ImGui::Begin("##vhudgoto", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar);
+        ImVec2 bPos = ImGui::GetCursorScreenPos();
+        if (ImGui::Button("##gotoBtn", ImVec2(gW, gH))) {
+            bool inVis = false;
+            for (int v : vis) if (v == cur) { inVis = true; break; }
+            if (!inVis) s_search[0] = '\0';
+            s_gotoCur = true;
+            Log("lista: ir a la actual (cancion %d)", cur + 1);
+        }
+        // Contenido del boton: glifo del kit + texto, centrados (sin glifo, solo texto).
+        {
+            ImDrawList* dl = ImGui::GetWindowDrawList();
+            float contentW = (g_texGlyphGoTo ? gIco + H * 0.006f : 0.0f) + gtSz.x;
+            float cx = bPos.x + (gW - contentW) * 0.5f;
+            if (g_texGlyphGoTo) {
+                dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphGoTo, ImVec2(cx, bPos.y + (gH - gIco) * 0.5f), ImVec2(cx + gIco, bPos.y + (gH + gIco) * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+                cx += gIco + H * 0.006f;
+            }
+            dl->AddText(ImVec2(cx, bPos.y + (gH - gtSz.y) * 0.5f), IM_COL32(255, 255, 255, 255), gt);
+        }
+        ImGui::End();
+        if (g_fontUI) ImGui::PopFont();
+        ImGui::PopStyleVar(3);
+        ImGui::PopStyleColor(3);
+    }
     if (g_fontUI) ImGui::PopFont();
     ImGui::PopStyleColor(6);
     ImGui::PopStyleVar(4);
 }
 
+static int PanelDarkI(int v) { return (int)(v * 0.35f); }
+
+static void PanelColorPicker(ImDrawList* dl, ImGuiIO& io, float H, ImVec4 titleCol) {
+    ImGui::TextColored(titleCol, "%s", g_pickTarget == 1 ? S(STR_TEXTO) : (g_pickTarget == 2 ? S(STR_FONDO_LBL) : (g_pickTarget == 3 ? S(STR_FONDOICONO) : (g_pickTarget == 4 ? S(STR_PANELCOLOR) : S(STR_ANILLO)))));
+    // ---- panel RGB tactil (como ARCX 3.1.38): cuadro saturacion/valor + barra de tono ----
+    const float gap = H * 0.012f;
+    const float hueW = H * 0.045f;
+    float availW = ImGui::GetContentRegionAvail().x;
+    float sq = availW - hueW - gap;
+    if (sq > H * 0.20f) sq = H * 0.20f;   // que quepa el panel con el selector abierto
+    if (sq < H * 0.14f) sq = H * 0.14f;
+    float rowW = sq + gap + hueW;
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (availW - rowW) * 0.5f);
+    ImVec2 sq0 = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton("##sv", ImVec2(sq, sq));
+    bool svActive = ImGui::IsItemActive();
+    ImGui::SameLine(0, gap);
+    ImVec2 hue0 = ImGui::GetCursorScreenPos();
+    g_pickRect0 = sq0; g_pickRect1 = ImVec2(hue0.x + hueW, hue0.y + sq);  // v2.24: rect del selector para el desplazamiento
+    ImGui::InvisibleButton("##hue", ImVec2(hueW, sq));
+    bool hueActive = ImGui::IsItemActive();
+    bool dragging = (svActive || hueActive) && io.MouseDown[0];
+    if (!dragging) PickerSyncFromRGB();
+    if (svActive && io.MouseDown[0]) {
+        g_pickS = Clampf((io.MousePos.x - sq0.x) / sq, 0.0f, 1.0f);
+        g_pickV = Clampf(1.0f - (io.MousePos.y - sq0.y) / sq, 0.0f, 1.0f);
+        PickerApplyToRGB(); g_cfgDirty = true;
+    } else if (hueActive && io.MouseDown[0]) {
+        g_pickH = Clampf((io.MousePos.y - hue0.y) / sq, 0.0f, 1.0f);
+        // v2.24: con un color gris/blanco el tono no se ve (S=0); al
+        // mover la barra se pone saturado para que el color cambie
+        if (g_pickS < 0.05f) g_pickS = 1.0f;
+        PickerApplyToRGB(); g_cfgDirty = true;
+    }
+    float hr, hg, hb;
+    ImGui::ColorConvertHSVtoRGB(g_pickH, 1.0f, 1.0f, hr, hg, hb);
+    const ImU32 hueCol = IM_COL32((int)(hr * 255.0f), (int)(hg * 255.0f), (int)(hb * 255.0f), 255);
+    dl->AddRectFilledMultiColor(sq0, ImVec2(sq0.x + sq, sq0.y + sq),
+        IM_COL32(255, 255, 255, 255), hueCol, IM_COL32(0, 0, 0, 255), IM_COL32(0, 0, 0, 255));
+    dl->AddRect(sq0, ImVec2(sq0.x + sq, sq0.y + sq), IM_COL32(255, 255, 255, 60), H*0.006f, 0, H*0.0015f);
+    int cr, cg, cb;
+    if (g_pickTarget == 1) { cr = g_cfg.textoR; cg = g_cfg.textoG; cb = g_cfg.textoB; }
+    else if (g_pickTarget == 2) { cr = g_cfg.fondoR; cg = g_cfg.fondoG; cb = g_cfg.fondoB; }  // v2.17: color del fondo
+    else if (g_pickTarget == 3) { cr = g_cfg.fondoIconoR; cg = g_cfg.fondoIconoG; cb = g_cfg.fondoIconoB; }  // v2.53: fondo del icono
+    else if (g_pickTarget == 4) { cr = g_cfg.panelR; cg = g_cfg.panelG; cb = g_cfg.panelB; }  // 2.0.13: color del panel
+    else { cr = g_cfg.ringR; cg = g_cfg.ringG; cb = g_cfg.ringB; }
+    const ImU32 pickU = ImGui::GetColorU32(ImVec4(cr / 255.0f, cg / 255.0f, cb / 255.0f, 1.0f));
+    const ImVec2 mk(sq0.x + g_pickS * sq, sq0.y + (1.0f - g_pickV) * sq);
+    dl->AddCircleFilled(mk, H*0.011f, pickU, 24);
+    dl->AddCircle(mk, H*0.011f, IM_COL32(255, 255, 255, 255), 24, H*0.003f);
+    const float seg = sq / 24.0f;
+    for (int k = 0; k < 24; k++) {
+        float rr, gg, bb;
+        ImGui::ColorConvertHSVtoRGB((float)k / 24.0f, 1.0f, 1.0f, rr, gg, bb);
+        dl->AddRectFilled(ImVec2(hue0.x, hue0.y + k * seg), ImVec2(hue0.x + hueW, hue0.y + (k + 1) * seg + 0.5f),
+            IM_COL32((int)(rr * 255.0f), (int)(gg * 255.0f), (int)(bb * 255.0f), 255));
+    }
+    dl->AddRect(hue0, ImVec2(hue0.x + hueW, hue0.y + sq), IM_COL32(255, 255, 255, 60), H*0.006f, 0, H*0.0015f);
+    const float hy = hue0.y + g_pickH * sq;
+    dl->AddLine(ImVec2(hue0.x - H*0.004f, hy), ImVec2(hue0.x + hueW + H*0.004f, hy), IM_COL32(255, 255, 255, 255), H*0.003f);
+    // abajo: muestra del color + valores RGB y hexadecimal
+    const float readH = H * 0.045f;
+    ImVec2 sw0 = ImGui::GetCursorScreenPos();
+    ImGui::Dummy(ImVec2(H*0.040f, readH));
+    dl->AddRectFilled(sw0, ImVec2(sw0.x + H*0.040f, sw0.y + readH), pickU, H*0.008f);
+    dl->AddRect(sw0, ImVec2(sw0.x + H*0.040f, sw0.y + readH), IM_COL32(255, 255, 255, 255), H*0.008f, 0, H*0.002f);
+    ImGui::SameLine(0, H*0.016f);
+    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (readH - ImGui::GetTextLineHeight()) * 0.5f);
+    char vals[64];
+    snprintf(vals, sizeof vals, "R %d   G %d   B %d    #%02X%02X%02X", cr, cg, cb, cr, cg, cb);
+    ImGui::Text("%s", vals);
+}
 static void DrawSettings(float W, float H) {
-    // v2.6: panel propio (no la ventana de ImGui por defecto) - azul casi oscuro,
-    // sin barra de titulo, con deslizadores, recuadros y botones dibujados a mano
+    // 2.0.12: panel redisenado segun la plantilla de Daniel (dos capturas):
+    // pestanas Rueda/Boton/Aviso/Avanzado, estrecho y fijo a la izquierda
+    // (el juego se ve a la derecha), deslizadores con -/+ (PanelSlider),
+    // interruptores limpios (PanelSwitch), botones Vista previa (azul) /
+    // Restablecer (oscuro) y Restablecer todo... (borde rojo). NO se
+    // incluyen las vistas previas tachadas en amarillo (estados del boton
+    // flotante y aviso de emisora): Daniel les dara diseno despues.
+    // La cabecera (titulo + X + pestanas) es fija (primer plano, como
+    // antes); solo el contenido de la pestana se desplaza.
     const ImVec4 titleCol(0.75f, 0.85f, 1.0f, 1.0f);  // azul claro
-    const ImVec4 subCol(0.55f, 0.65f, 0.85f, 1.0f);   // azul grisaceo
-    // v2.17: el panel se puede mover y cambiar de ancho (como el menu de ARCX);
-    // la posicion y el ancho se guardan en el .ini (panelX/panelY/panelAncho)
-    if (g_cfg.panelX >= 0.0f && g_cfg.panelY >= 0.0f) ImGui::SetNextWindowPos(ImVec2(g_cfg.panelX * W, g_cfg.panelY * H), ImGuiCond_Always);
-    else ImGui::SetNextWindowPos(ImVec2(W * 0.5f, H * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-    ImGui::SetNextWindowSize(ImVec2(W * g_cfg.panelAncho, g_cfg.panelAlto >= 0.0f ? H * g_cfg.panelAlto : 0), ImGuiCond_Always);  // v2.18: alto ajustable (-1 = automatico)
+    // --- geometria fija: estrecho a la izquierda, juego visible a la derecha ---
+    // 2.0.14: panelTam escala ANCHO y ALTO (X,Y; Daniel), centrado vertical;
+    // el alto se limita para no salirse de la pantalla. A 100% queda igual.
+    float pw = W * 0.40f * g_cfg.panelTam / 100.0f;
+    float ph = H * 0.94f * g_cfg.panelTam / 100.0f;
+    if (ph > H * 0.96f) ph = H * 0.96f;
+    float px = W * 0.01f;
+    float py = (H - ph) * 0.5f;
+    ImGui::SetNextWindowPos(ImVec2(px, py), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(pw, ph), ImGuiCond_Always);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(H*0.014f, H*0.014f));
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(H*0.010f, H*0.016f));  // v2.50: mas aire entre controles (antes todo iba muy junto)
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(H*0.010f, H*0.012f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, H*0.015f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.02f, 0.05f, 0.13f, 0.97f));  // azul casi oscuro
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(PanelDarkI(g_cfg.panelR) / 255.0f, PanelDarkI(g_cfg.panelG) / 255.0f, PanelDarkI(g_cfg.panelB) / 255.0f, 0.97f));  // 2.0.14: version oscura del color (legible como Pocket Radio)
     ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1, 1, 1, 1));
     ImGui::PushStyleColor(ImGuiCol_Separator, ImVec4(0.10f, 0.45f, 1.0f, 0.5f));
     if (g_fontUI) ImGui::PushFont(g_fontUI);
@@ -5223,79 +6820,62 @@ static void DrawSettings(float W, float H) {
     if (!opened) { ImGui::End(); if (g_fontUI) ImGui::PopFont(); ImGui::PopStyleColor(3); ImGui::PopStyleVar(4); return; }
     ImDrawList* dl = ImGui::GetWindowDrawList();
     ImGuiIO& io = ImGui::GetIO();
-    // v2.22: cabecera fija (como ARCX) - el titulo, el subtitulo y la X se
-    // dibujan en primer plano y NO se desplazan con el contenido; arrastrar
-    // la cabecera mueve el panel y la X de arriba a la derecha lo cierra (ya
-    // no hay que bajar hasta "Cerrar"). La cabecera se comprueba a mano (como
-    // la esquina de redimensionado) porque esta en primer plano.
-    const char* title = S(STR_TITLE);
-    ImVec2 ts = ImGui::CalcTextSize(title);
-    float titleW = ImGui::GetContentRegionAvail().x;
-    ImVec2 wp = ImGui::GetWindowPos(); ImVec2 ws = ImGui::GetWindowSize();  // v2.22: se necesitan arriba (cabecera fija y desplazamiento)
+    ImVec2 wp = ImGui::GetWindowPos(); ImVec2 ws = ImGui::GetWindowSize();  // se necesitan arriba (cabecera fija y desplazamiento)
     g_panelRectX = wp.x; g_panelRectY = wp.y; g_panelRectW = ws.x; g_panelRectH = ws.y;  // v2.49: rect real del panel para repartir los toques
     float pad = H * 0.014f;  // relleno de la ventana
+    // --- cabecera fija: titulo + X + pestanas ---
+    const char* title = S(STR_TITLE);
+    ImVec2 ts = ImGui::CalcTextSize(title);
     float xr = H * 0.020f;   // v2.23: radio de la X (mas chica que en la v2.22)
     float titleY = wp.y + pad;  // titulo
-    ImVec2 xc(wp.x + ws.x - pad - xr, titleY + ts.y * 0.5f);  // v2.23: centro de la X en la linea del titulo
-    float gradY = titleY + ts.y + H*0.004f;  // linea en degradado
-    float subY = gradY + H*0.003f + H*0.010f;  // subtitulo
-    float headerH = (subY + ImGui::GetTextLineHeight() + H*0.012f) - wp.y;  // alto total de la cabecera
-    static bool panelMoved = false;
-    static bool panelMoving = false;  // v2.22: se esta arrastrando la cabecera
+    ImVec2 xc(wp.x + ws.x - pad - xr, titleY + ts.y * 0.5f);  // centro de la X en la linea del titulo
+    float tabBarY = titleY + ts.y + H*0.010f;  // pestanas debajo del titulo
+    float tabH = ImGui::GetTextLineHeight() + H*0.012f;
+    float headerH = (tabBarY + tabH + H*0.006f) - wp.y;  // alto total de la cabecera
+    static int g_panelTab = 0;  // 0 Rueda, 1 Boton, 2 Aviso, 3 Avanzado
     static bool xPressed = false;     // v2.22: se pulso la X (se cierra al soltar sobre ella)
-    static bool panelResizing = false; static ImVec2 gripOff;  // v2.19: se declaran aqui (los usa el desplazamiento tactil de abajo)
-    ImGui::Dummy(ImVec2(titleW, headerH - pad));  // reserva el hueco de la cabecera fija
-    // X de cerrar (arriba a la derecha, como ARCX): circulo oscuro con
-    // anillo azul y X blanca; se cierra al soltar el dedo sobre ella
+    ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x, headerH - pad));  // reserva el hueco de la cabecera fija
+    // X de cerrar (arriba a la derecha): se cierra al soltar el dedo sobre ella
     bool inX = io.MousePos.x >= xc.x - xr && io.MousePos.x <= xc.x + xr && io.MousePos.y >= xc.y - xr && io.MousePos.y <= xc.y + xr;
     if (io.MouseClicked[0] && inX) xPressed = true;
     if (io.MouseReleased[0]) {
         if (xPressed && inX) { g_settings = false; g_cfgDirty = false; SaveCfg(); Log("panel cerrado (ajustes guardados)"); }
         xPressed = false;
     }
-    // arrastrar la cabecera mueve el panel (como ARCX); si la posicion es
-    // -1 (centrado) toma la posicion real de la ventana al empezar
-    bool inHeader = io.MousePos.x >= wp.x && io.MousePos.x <= wp.x + ws.x && io.MousePos.y >= wp.y && io.MousePos.y <= wp.y + headerH;
-    if (io.MouseClicked[0] && inHeader && !inX) {
-        panelMoving = true;
-        if (g_cfg.panelX < 0.0f || g_cfg.panelY < 0.0f) { g_cfg.panelX = wp.x / W; g_cfg.panelY = wp.y / H; }
-    }
-    if (panelMoving) {
-        if (io.MouseDown[0] && ImGui::IsMouseDragging(0, 6.0f)) {
-            g_cfg.panelX += io.MouseDelta.x / W;
-            g_cfg.panelY += io.MouseDelta.y / H;
-            if (g_cfg.panelX < 0.0f) g_cfg.panelX = 0.0f; if (g_cfg.panelX > 1.0f - ws.x / W) g_cfg.panelX = 1.0f - ws.x / W;
-            if (g_cfg.panelY < 0.0f) g_cfg.panelY = 0.0f; if (g_cfg.panelY > 1.0f - ws.y / H) g_cfg.panelY = 1.0f - ws.y / H;
-            panelMoved = true; g_cfgDirty = true;
-        } else if (!io.MouseDown[0]) {
-            if (panelMoved) SaveCfg();
-            panelMoved = false; panelMoving = false;
+    // pestanas: tocar una cambia de pestana (se comprueba a mano, como la X,
+    // porque la cabecera esta en primer plano)
+    {
+        float tabW = (ws.x - 2.0f * pad) / 4.0f;
+        if (io.MouseClicked[0] && io.MousePos.y >= tabBarY && io.MousePos.y <= tabBarY + tabH) {
+            for (int i = 0; i < 4; i++) {
+                float tx0 = wp.x + pad + i * tabW, tx1 = tx0 + tabW;
+                if (io.MousePos.x >= tx0 && io.MousePos.x <= tx1 && g_panelTab != i) {
+                    g_panelTab = i; g_pickTarget = -1; PlayClick(false);
+                    Log("panel: pestana %d", i);
+                }
+            }
         }
     }
     // v2.21: desplazamiento tactil estilo ARCX - el menu de ARCX (ListView)
     // solo responde a toques DENTRO de su area (inView al pulsar) y el
     // desplazamiento sigue al dedo desde donde se pulso (scroll = scroll al
-    // pulsar - dy), con inercia al soltar (velocidad x0.93 por frame). La
-    // v2.20 no comprobaba donde empezaba el arrastre y un arrastre vertical
-    // en el juego (fuera del panel) tambien desplazaba el panel. La
-    // direccion sigue como en la v2.20: vertical = desplaza, horizontal =
-    // deslizador. Con el selector de color abierto SI hay desplazamiento,
-    // salvo si el arrastre empieza sobre el cuadro o la barra de tono (esos
-    // arrastres son del color). Tampoco si el arrastre es la cabecera (que
-    // mueve el panel), la X o la esquina (que lo redimensiona).
+    // pulsar - dy), con inercia al soltar (velocidad x0.93 por frame).
+    // 2.0.12: sin mover ni redimensionar (el panel es fijo a la izquierda);
+    // la cabecera (titulo + pestanas) no desplaza.
     static bool panelScrolling = false; static bool scrollDecided = false; static ImVec2 scrollStart;
     static bool scrollStartInPanel = false; static bool scrollStartOnPicker = false; static float scrollStartY = 0.0f; static float scrollVel = 0.0f;
-    if (g_panelJustOpened) { panelScrolling = false; scrollDecided = false; g_panelScrolling = false; scrollVel = 0.0f; panelMoving = false; panelMoved = false; xPressed = false; panelResizing = false; }  // v2.48: al reabrir, olvidar el arrastre/desplazamiento de la sesion anterior
+    static int s_panelTamEdit = 100;  // 2.0.14: tamano que se esta editando (se aplica al soltar, sin temblor)
+    if (g_panelJustOpened) { panelScrolling = false; scrollDecided = false; g_panelScrolling = false; scrollVel = 0.0f; xPressed = false; g_panelTab = 0; g_pickTarget = -1; s_panelTamEdit = g_cfg.panelTam; }  // v2.48: al reabrir, olvidar el arrastre/desplazamiento de la sesion anterior; siempre abre en la pestana Rueda
     if (io.MouseClicked[0]) {
         scrollStart = io.MousePos; scrollDecided = false; panelScrolling = false; g_panelScrolling = false; scrollVel = 0.0f;
         scrollStartY = ImGui::GetScrollY();
         ImVec2 wp0 = ImGui::GetWindowPos(); ImVec2 ws0 = ImGui::GetWindowSize();
-        scrollStartInPanel = io.MousePos.x >= wp0.x && io.MousePos.x <= wp0.x + ws0.x && io.MousePos.y >= wp0.y && io.MousePos.y <= wp0.y + ws0.y;
+        scrollStartInPanel = io.MousePos.x >= wp0.x && io.MousePos.x <= wp0.x + ws0.x && io.MousePos.y >= wp0.y + headerH && io.MousePos.y <= wp0.y + ws0.y;  // debajo de la cabecera
         // v2.24: el arrastre empezo sobre el selector de color (cuadro o barra)
         scrollStartOnPicker = g_pickTarget >= 0 && io.MousePos.x >= g_pickRect0.x && io.MousePos.x <= g_pickRect1.x && io.MousePos.y >= g_pickRect0.y && io.MousePos.y <= g_pickRect1.y;
     }
-    if (io.MouseDown[0] && !scrollDecided && !panelMoving && !xPressed && !panelResizing && !scrollStartOnPicker) {
-        if (!scrollStartInPanel) { scrollDecided = true; }  // el arrastre empezo fuera del panel: nunca desplaza
+    if (io.MouseDown[0] && !scrollDecided && !xPressed && !scrollStartOnPicker) {
+        if (!scrollStartInPanel) { scrollDecided = true; }  // el arrastre empezo fuera del panel o en la cabecera: nunca desplaza
         else {
             float dx = io.MousePos.x - scrollStart.x, dy = io.MousePos.y - scrollStart.y;
             if (fabsf(dy) > H*0.02f && fabsf(dy) > fabsf(dx)) { panelScrolling = true; scrollDecided = true; g_panelScrolling = true; }
@@ -5315,209 +6895,211 @@ static void DrawSettings(float W, float H) {
     } else if (!io.MouseDown[0]) {
         scrollVel = 0.0f;
     }
-    // v2.22: el titulo, el subtitulo y la linea van en primer plano (cabecera fija, abajo)
-    // v2.50: secciones con titulo (como ARCX) - Rueda de radio / Boton flotante
-    ImGui::TextColored(titleCol, "%s", S(STR_SEC_RUEDA));
-    ImGui::Separator();
-    if (PanelSlider(S(STR_FONDO), &g_cfg.fondo, 0, 100, "%d%%", H, IC_SUN)) g_cfgDirty = true;
-    // v2.56: barra del blur de fondo (0 = apagado)
-    if (PanelSlider(S(STR_BLUR), &g_cfg.blur, 0, 100, "%d%%", H, IC_SUN)) { g_cfgDirty = true; Log("desenfoque de fondo: %d%%", g_cfg.blur); }
-    // v1.9.86 (Rehan): volumen propio de User Tracks (multiplica al RADIO del juego)
-    // v1.9.99: la barra de volumen solo sale en el panel si SAUtils NO la
-    // tiene en Ajustes (Daniel: salia en los dos sitios). Con SAUtils, el
-    // volumen se cambia en la pestana VHudRadio de Ajustes; sin SAUtils,
-    // sigue aqui. g_saVolId >= 0 solo cuando el deslizador se registro.
-    if (g_saVolId < 0) {
-        if (PanelSlider(S(STR_VOLUT), &g_cfg.volUT, 0, 100, "%d%%", H, IC_OPAC)) { g_cfgDirty = true; ut_volUser = g_cfg.volUT / 100.0f; if (g_saVolPtr) *g_saVolPtr = g_cfg.volUT; Log("volumen User Tracks: %d%%", g_cfg.volUT); }
-    }
-    if (PanelSlider(S(STR_TAMANO), &g_cfg.tamano, 25, 45, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
-    // recuadros de color: al tocar uno se abre el panel RGB para ese color
-    ImGui::BeginGroup();
-    if (PanelSwatch("##swAnillo", ImVec4(g_cfg.ringR / 255.0f, g_cfg.ringG / 255.0f, g_cfg.ringB / 255.0f, 1.0f), g_pickTarget == 0, H)) { g_pickTarget = (g_pickTarget == 0) ? -1 : 0; PlayClick(false); }
-    ImGui::SameLine(0, H*0.012f);
-    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (H*0.055f - ImGui::GetTextLineHeight()) * 0.5f);
-    ImGui::Text("%s", S(STR_ANILLO));
-    ImGui::EndGroup();
-    ImGui::SameLine(0, H*0.05f);
-    ImGui::BeginGroup();
-    if (PanelSwatch("##swTexto", ImVec4(g_cfg.textoR / 255.0f, g_cfg.textoG / 255.0f, g_cfg.textoB / 255.0f, 1.0f), g_pickTarget == 1, H)) { g_pickTarget = (g_pickTarget == 1) ? -1 : 1; PlayClick(false); }
-    ImGui::SameLine(0, H*0.012f);
-    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (H*0.055f - ImGui::GetTextLineHeight()) * 0.5f);
-    ImGui::Text("%s", S(STR_TEXTO));
-    ImGui::EndGroup();
-    ImGui::SameLine(0, H*0.05f);
-    ImGui::BeginGroup();
-    if (PanelSwatch("##swFondo", ImVec4(g_cfg.fondoR / 255.0f, g_cfg.fondoG / 255.0f, g_cfg.fondoB / 255.0f, 1.0f), g_pickTarget == 2, H)) { g_pickTarget = (g_pickTarget == 2) ? -1 : 2; PlayClick(false); }
-    ImGui::SameLine(0, H*0.012f);
-    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (H*0.055f - ImGui::GetTextLineHeight()) * 0.5f);
-    ImGui::Text("%s", S(STR_FONDO_LBL));
-    ImGui::EndGroup();
-    ImGui::SameLine(0, H*0.05f);
-    ImGui::BeginGroup();
-    if (PanelSwatch("##swFondoIcono", ImVec4(g_cfg.fondoIconoR / 255.0f, g_cfg.fondoIconoG / 255.0f, g_cfg.fondoIconoB / 255.0f, 1.0f), g_pickTarget == 3, H)) { g_pickTarget = (g_pickTarget == 3) ? -1 : 3; PlayClick(false); }
-    ImGui::SameLine(0, H*0.012f);
-    ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (H*0.055f - ImGui::GetTextLineHeight()) * 0.5f);
-    ImGui::Text("%s", S(STR_FONDOICONO));
-    ImGui::EndGroup();
-    if (g_pickTarget >= 0) {
-        ImGui::TextColored(titleCol, "%s", g_pickTarget == 1 ? S(STR_TEXTO) : (g_pickTarget == 2 ? S(STR_FONDO_LBL) : (g_pickTarget == 3 ? S(STR_FONDOICONO) : S(STR_ANILLO))));
-        // ---- panel RGB tactil (como ARCX 3.1.38): cuadro saturacion/valor + barra de tono ----
-        const float gap = H * 0.012f;
-        const float hueW = H * 0.045f;
-        float availW = ImGui::GetContentRegionAvail().x;
-        float sq = availW - hueW - gap;
-        if (sq > H * 0.20f) sq = H * 0.20f;   // que quepa el panel con el selector abierto
-        if (sq < H * 0.14f) sq = H * 0.14f;
-        float rowW = sq + gap + hueW;
-        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (availW - rowW) * 0.5f);
-        ImVec2 sq0 = ImGui::GetCursorScreenPos();
-        ImGui::InvisibleButton("##sv", ImVec2(sq, sq));
-        bool svActive = ImGui::IsItemActive();
-        ImGui::SameLine(0, gap);
-        ImVec2 hue0 = ImGui::GetCursorScreenPos();
-        g_pickRect0 = sq0; g_pickRect1 = ImVec2(hue0.x + hueW, hue0.y + sq);  // v2.24: rect del selector para el desplazamiento
-        ImGui::InvisibleButton("##hue", ImVec2(hueW, sq));
-        bool hueActive = ImGui::IsItemActive();
-        bool dragging = (svActive || hueActive) && io.MouseDown[0];
-        if (!dragging) PickerSyncFromRGB();
-        if (svActive && io.MouseDown[0]) {
-            g_pickS = Clampf((io.MousePos.x - sq0.x) / sq, 0.0f, 1.0f);
-            g_pickV = Clampf(1.0f - (io.MousePos.y - sq0.y) / sq, 0.0f, 1.0f);
-            PickerApplyToRGB(); g_cfgDirty = true;
-        } else if (hueActive && io.MouseDown[0]) {
-            g_pickH = Clampf((io.MousePos.y - hue0.y) / sq, 0.0f, 1.0f);
-            // v2.24: con un color gris/blanco el tono no se ve (S=0); al
-            // mover la barra se pone saturado para que el color cambie
-            if (g_pickS < 0.05f) g_pickS = 1.0f;
-            PickerApplyToRGB(); g_cfgDirty = true;
+    // ---- contenido de la pestana activa ----
+    if (g_panelTab == 0) {
+        // RUEDA (plantilla: oscuridad, tamano, 4 colores, 2 interruptores)
+        if (PanelSlider(S(STR_FONDO), &g_cfg.fondo, 0, 100, "%d%%", H, IC_SUN)) g_cfgDirty = true;
+        if (PanelSlider(S(STR_BLUR), &g_cfg.blur, 0, 100, "%d%%", H, IC_SUN)) { g_cfgDirty = true; Log("desenfoque de fondo: %d%%", g_cfg.blur); }
+        // v1.9.86: volumen de User Tracks (propio, lineal-dB en el reproductor).
+        // 1.9.99: con SAUtils el deslizador vive solo en Ajustes del juego.
+        if (g_saVolId < 0) { if (PanelSlider(S(STR_VOLUT), &g_cfg.volUT, 0, 100, "%d%%", H, IC_OPAC)) { g_cfgDirty = true; ut_volUser = g_cfg.volUT / 100.0f; if (g_saVolPtr) *g_saVolPtr = g_cfg.volUT; Log("volumen User Tracks: %d%%", g_cfg.volUT); } }
+        if (PanelSlider(S(STR_TAMANO), &g_cfg.tamano, 25, 45, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
+        // fila de 4 muestras de color (plantilla): rectangulos anchos con
+        // la etiqueta debajo, centrada. Al tocar una se abre el panel RGB.
+        {
+            float availW = ImGui::GetContentRegionAvail().x;
+            float gap = H * 0.012f;
+            float swW = (availW - 3.0f * gap) / 4.0f;
+            float sh = H * 0.055f;
+            ImVec2 row0 = ImGui::GetCursorScreenPos();
+            const char* swLbl[4] = { S(STR_ANILLO), S(STR_TEXTO), S(STR_FONDO_LBL), S(STR_FONDOICONO) };
+            ImVec4 swCol[4] = { ImVec4(g_cfg.ringR / 255.0f, g_cfg.ringG / 255.0f, g_cfg.ringB / 255.0f, 1.0f),
+                                ImVec4(g_cfg.textoR / 255.0f, g_cfg.textoG / 255.0f, g_cfg.textoB / 255.0f, 1.0f),
+                                ImVec4(g_cfg.fondoR / 255.0f, g_cfg.fondoG / 255.0f, g_cfg.fondoB / 255.0f, 1.0f),
+                                ImVec4(g_cfg.fondoIconoR / 255.0f, g_cfg.fondoIconoG / 255.0f, g_cfg.fondoIconoB / 255.0f, 1.0f) };
+            for (int i = 0; i < 4; i++) {
+                ImVec2 p0 = ImVec2(row0.x + i * (swW + gap), row0.y);
+                char idb[64]; snprintf(idb, sizeof idb, "##sw%d", i);
+                ImGui::SetCursorScreenPos(p0);
+                bool clicked = ImGui::InvisibleButton(idb, ImVec2(swW, sh));
+                dl->AddRectFilled(p0, ImVec2(p0.x + swW, p0.y + sh), ImGui::GetColorU32(swCol[i]), H*0.008f);
+                if (g_pickTarget == i) dl->AddRect(p0, ImVec2(p0.x + swW, p0.y + sh), IM_COL32(255, 255, 255, 255), H*0.008f, 0, H*0.003f);
+                else dl->AddRect(p0, ImVec2(p0.x + swW, p0.y + sh), IM_COL32(255, 255, 255, 90), H*0.008f, 0, H*0.0015f);
+                ImVec2 ls = ImGui::CalcTextSize(swLbl[i]);
+                dl->AddText(ImVec2(p0.x + (swW - ls.x) * 0.5f, p0.y + sh + H*0.004f), IM_COL32(200, 210, 235, 255), swLbl[i]);
+                if (clicked) { g_pickTarget = (g_pickTarget == i) ? -1 : i; PlayClick(false); }
+            }
+            float lblH = ImGui::GetTextLineHeight();
+            ImGui::SetCursorScreenPos(ImVec2(row0.x, row0.y + sh + H*0.004f + lblH + H*0.008f));
         }
-        float hr, hg, hb;
-        ImGui::ColorConvertHSVtoRGB(g_pickH, 1.0f, 1.0f, hr, hg, hb);
-        const ImU32 hueCol = IM_COL32((int)(hr * 255.0f), (int)(hg * 255.0f), (int)(hb * 255.0f), 255);
-        dl->AddRectFilledMultiColor(sq0, ImVec2(sq0.x + sq, sq0.y + sq),
-            IM_COL32(255, 255, 255, 255), hueCol, IM_COL32(0, 0, 0, 255), IM_COL32(0, 0, 0, 255));
-        dl->AddRect(sq0, ImVec2(sq0.x + sq, sq0.y + sq), IM_COL32(255, 255, 255, 60), H*0.006f, 0, H*0.0015f);
-        int cr, cg, cb;
-        if (g_pickTarget == 1) { cr = g_cfg.textoR; cg = g_cfg.textoG; cb = g_cfg.textoB; }
-        else if (g_pickTarget == 2) { cr = g_cfg.fondoR; cg = g_cfg.fondoG; cb = g_cfg.fondoB; }  // v2.17: color del fondo
-        else if (g_pickTarget == 3) { cr = g_cfg.fondoIconoR; cg = g_cfg.fondoIconoG; cb = g_cfg.fondoIconoB; }  // v2.53: fondo del icono
-        else { cr = g_cfg.ringR; cg = g_cfg.ringG; cb = g_cfg.ringB; }
-        const ImU32 pickU = ImGui::GetColorU32(ImVec4(cr / 255.0f, cg / 255.0f, cb / 255.0f, 1.0f));
-        const ImVec2 mk(sq0.x + g_pickS * sq, sq0.y + (1.0f - g_pickV) * sq);
-        dl->AddCircleFilled(mk, H*0.011f, pickU, 24);
-        dl->AddCircle(mk, H*0.011f, IM_COL32(255, 255, 255, 255), 24, H*0.003f);
-        const float seg = sq / 24.0f;
-        for (int k = 0; k < 24; k++) {
-            float rr, gg, bb;
-            ImGui::ColorConvertHSVtoRGB((float)k / 24.0f, 1.0f, 1.0f, rr, gg, bb);
-            dl->AddRectFilled(ImVec2(hue0.x, hue0.y + k * seg), ImVec2(hue0.x + hueW, hue0.y + (k + 1) * seg + 0.5f),
-                IM_COL32((int)(rr * 255.0f), (int)(gg * 255.0f), (int)(bb * 255.0f), 255));
+        if (g_pickTarget >= 0 && g_pickTarget <= 3) PanelColorPicker(dl, io, H, titleCol);  // 2.0.13: selector extraido a funcion (tambien lo usa Avanzado, objetivo 4)
+        // interruptores de la rueda (la plantilla trae 2; genero y fondo
+        // de icono tambien son de la rueda y van aqui)
+        {
+            bool color = g_cfg.iconosColor != 0;
+            if (PanelSwitch(S(STR_ICONOSCOLOR), &color, H)) { g_cfg.iconosColor = color ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("iconos de las emisoras: %s", g_cfg.iconosColor ? "a color" : "normales"); }
+            bool lenta = g_cfg.camaraLenta != 0;
+            if (PanelSwitch(S(STR_CAMARALENTA), &lenta, H)) { g_cfg.camaraLenta = lenta ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("camara lenta: %s", g_cfg.camaraLenta ? "activada" : "apagada"); }
+            bool genero = g_cfg.mostrarGenero != 0;
+            if (PanelSwitch(S(STR_GENERO), &genero, H)) { g_cfg.mostrarGenero = genero ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("genero en la rueda: %s", g_cfg.mostrarGenero ? "visible" : "oculto"); }
+            bool fIco = g_cfg.fondoIcono != 0;
+            if (PanelSwitch(S(STR_FONDOICONO), &fIco, H)) { g_cfg.fondoIcono = fIco ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); ReloadIcons(); Log("fondo del icono: %s", g_cfg.fondoIcono ? "activado" : "apagado"); }
         }
-        dl->AddRect(hue0, ImVec2(hue0.x + hueW, hue0.y + sq), IM_COL32(255, 255, 255, 60), H*0.006f, 0, H*0.0015f);
-        const float hy = hue0.y + g_pickH * sq;
-        dl->AddLine(ImVec2(hue0.x - H*0.004f, hy), ImVec2(hue0.x + hueW + H*0.004f, hy), IM_COL32(255, 255, 255, 255), H*0.003f);
-        // abajo: muestra del color + valores RGB y hexadecimal
-        const float readH = H * 0.045f;
-        ImVec2 sw0 = ImGui::GetCursorScreenPos();
-        ImGui::Dummy(ImVec2(H*0.040f, readH));
-        dl->AddRectFilled(sw0, ImVec2(sw0.x + H*0.040f, sw0.y + readH), pickU, H*0.008f);
-        dl->AddRect(sw0, ImVec2(sw0.x + H*0.040f, sw0.y + readH), IM_COL32(255, 255, 255, 255), H*0.008f, 0, H*0.002f);
-        ImGui::SameLine(0, H*0.016f);
-        ImGui::SetCursorPosY(ImGui::GetCursorPosY() + (readH - ImGui::GetTextLineHeight()) * 0.5f);
-        char vals[64];
-        snprintf(vals, sizeof vals, "R %d   G %d   B %d    #%02X%02X%02X", cr, cg, cb, cr, cg, cb);
-        ImGui::Text("%s", vals);
-    }
-    // v2.55: interruptores de la rueda en su seccion (antes estaban todos
-    // amontonados bajo "Boton flotante").
-    {
-        bool color = g_cfg.iconosColor != 0;
-        if (PanelSwitch(S(STR_ICONOSCOLOR), &color, H)) { g_cfg.iconosColor = color ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("iconos de las emisoras: %s", g_cfg.iconosColor ? "a color" : "normales"); }
-        bool lenta = g_cfg.camaraLenta != 0;
-        if (PanelSwitch(S(STR_CAMARALENTA), &lenta, H)) { g_cfg.camaraLenta = lenta ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("camara lenta: %s", g_cfg.camaraLenta ? "activada" : "apagada"); }
-        bool genero = g_cfg.mostrarGenero != 0;
-        if (PanelSwitch(S(STR_GENERO), &genero, H)) { g_cfg.mostrarGenero = genero ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("genero en la rueda: %s", g_cfg.mostrarGenero ? "visible" : "oculto"); }
-        bool fIco = g_cfg.fondoIcono != 0;
-        if (PanelSwitch(S(STR_FONDOICONO), &fIco, H)) { g_cfg.fondoIcono = fIco ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); ReloadIcons(); Log("fondo del icono: %s", g_cfg.fondoIcono ? "activado" : "apagado"); }
-        bool anim = g_cfg.animacion != 0;
-        if (PanelSwitch(S(STR_ANIMACION), &anim, H)) { g_cfg.animacion = anim ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("animacion de la rueda: %s", g_cfg.animacion ? "activada" : "apagada"); }
-        bool bloqJ = g_cfg.bloquearJuego != 0;
-        if (PanelSwitch(S(STR_BLOQUEARJUEGO), &bloqJ, H)) { g_cfg.bloquearJuego = bloqJ ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("bloquear juego con la rueda abierta: %s", g_cfg.bloquearJuego ? "activado" : "apagado"); }
-    }
-    ImGui::Separator();
-    ImGui::TextColored(titleCol, "%s", S(STR_SEC_BOTON));
-    ImGui::Separator();
-    // v2.16: idioma + boton flotante (tamano, opacidad, bloqueo, posicion)
-    // v2.23: globo a la izquierda de "Idioma" (como la imagen)
-    {
-        ImVec2 ip = ImGui::GetCursorScreenPos();
-        float ir = H * 0.013f;
-        DrawPanelIcon(dl, ip.x + ir, ip.y + ImGui::GetTextLineHeight() * 0.5f, ir, IC_GLOBE, IM_COL32(150, 190, 255, 255), H);
-        ImGui::SetCursorScreenPos(ImVec2(ip.x + ir * 2.0f + H*0.008f, ip.y));
-    }
-    ImGui::Text("%s", S(STR_LANG));
-    ImGui::SameLine(0, H*0.012f);
-    {
-        int langIdx = g_cfg.idioma;
-        if (ImGui::Combo("##idioma", &langIdx, kLangNames, L_COUNT)) {
-            g_cfg.idioma = langIdx; g_cfgDirty = false; SaveCfg();
-            Log("idioma: %s", kLangCodes[g_cfg.idioma]);
+        // Vista previa (azul) + Restablecer (oscuro) de la pestana
+        {
+            float bw = (ImGui::GetContentRegionAvail().x - H*0.010f) * 0.5f;
+            if (PanelButtonIcon(S(STR_PREVIEW), H, bw, IC_EYE)) {
+                g_preview = true; g_open = true; g_wheelAnimStart = std::chrono::steady_clock::now(); g_selected = g_current; g_settings = false;
+                PlayClick(false);
+                Log("vista previa de la rueda");
+            }
+            ImGui::SameLine(0, H*0.010f);
+            if (PanelButtonAlt(S(STR_RESET_TAB), H, bw, false)) {
+                g_cfg.fondo = 30; g_cfg.tamano = 36; g_cfg.blur = 0; g_cfg.ringR = 0; g_cfg.ringG = 210; g_cfg.ringB = 255; g_cfg.textoR = 255; g_cfg.textoG = 255; g_cfg.textoB = 255;
+                g_cfg.fondoR = 0; g_cfg.fondoG = 0; g_cfg.fondoB = 0; g_cfg.fondoIconoR = 20; g_cfg.fondoIconoG = 40; g_cfg.fondoIconoB = 80;
+                g_cfg.iconosColor = 0; g_cfg.camaraLenta = 1; g_cfg.mostrarGenero = 1; g_cfg.fondoIcono = 0; g_cfg.volUT = 100;
+                g_pickTarget = -1; g_cfgDirty = false; SaveCfg(); PlayClick(false); ReloadIcons();  // 2.0.13: el restablecer cambia fondoIcono sin recargar las texturas (eso dejaba los blancos "sin fondo")
+                Log("rueda: ajustes restablecidos");
+            }
         }
-    }
-    if (PanelSlider(S(STR_BTN_SIZE), &g_cfg.btnTam, 50, 150, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
-    if (PanelSlider(S(STR_BTN_OPAC), &g_cfg.btnOpac, 30, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
-    // v1.9.60: controles propios del boton de la rueda (tamano, opacidad y
-    // bloqueo de posicion, separados del boton flotante).
-    if (PanelSlider(S(STR_BTN_RUEDA_SIZE), &g_cfg.btnRuedaTam, 50, 200, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
-    if (PanelSlider(S(STR_BTN_RUEDA_OPAC), &g_cfg.btnRuedaOpac, 10, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
-    {
-        bool bloqR = g_cfg.btnRuedaBloq != 0;
-        if (PanelSwitch(S(STR_BTN_RUEDA_LOCK), &bloqR, H)) { g_cfg.btnRuedaBloq = bloqR ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton de la rueda: %s", g_cfg.btnRuedaBloq ? "bloqueado" : "libre"); }
-    }
-    // v1.9.84: el interruptor "Mostrar boton de la rueda" se quito del panel
-    // (Daniel); el boton queda siempre visible. La clave botonRuedaVisible
-    // del .ini sigue funcionando por si se quiere ocultar a mano.
-    {
-        // v2.23: el bloqueo es un interruptor (no un boton con ON/OFF)
-        bool bloq = g_cfg.btnBloq != 0;
-        if (PanelSwitch(S(STR_BTN_LOCK), &bloq, H)) { g_cfg.btnBloq = bloq ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.btnBloq ? "bloqueado" : "libre"); }
-    }
-    {
-        // v2.55: solo los interruptores del boton (los de la rueda estan en
-        // su seccion; el de iconos propios se quito).
-        // v2.56: "Ocultar ventana de emisora" va aqui (la ventana es la
-        // etiqueta junto al boton chiquito, no de la rueda).
-        // v1.9.99: el interruptor "Mostrar boton flotante" vuelve al panel
-        // (Daniel): al ocultarlo, el panel se abre desde el engranaje de la
-        // esquina de la rueda (no como antes, que no habia forma de abrirlo).
-        bool btnVis = g_cfg.botonVisible != 0;
-        if (PanelSwitch(S(STR_BOTONVIS), &btnVis, H)) { g_cfg.botonVisible = btnVis ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.botonVisible ? "visible" : "oculto"); }
-        bool ocNom = g_cfg.ocultarNombre != 0;
-        if (PanelSwitch(S(STR_OCULTARNOMBRE), &ocNom, H)) { g_cfg.ocultarNombre = ocNom ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("ventana de emisora: %s", g_cfg.ocultarNombre ? "oculta" : "visible"); }
-        bool popIco = g_cfg.popupIcono != 0;  // v1.9.73: icono en el aviso de emisora
-        if (PanelSwitch(S(STR_POPUPICONO), &popIco, H)) { g_cfg.popupIcono = popIco ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("aviso de emisora: icono %s", g_cfg.popupIcono ? "visible" : "oculto"); }
-        bool popTxt = g_cfg.popupTexto != 0;  // v1.9.73: texto en el aviso de emisora
-        if (PanelSwitch(S(STR_POPUPTEXTO), &popTxt, H)) { g_cfg.popupTexto = popTxt ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("aviso de emisora: texto %s", g_cfg.popupTexto ? "visible" : "oculto"); }
+    } else if (g_panelTab == 1) {
+        // BOTON (plantilla: tamano, opacidad en reposo, opacidad al tocar,
+        // tamano del boton central, mostrar y bloquear)
+        if (PanelSlider(S(STR_BTN_SIZE), &g_cfg.btnTam, 50, 150, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
+        if (PanelSlider(S(STR_BTN_OPAC), &g_cfg.btnOpac, 30, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
+        if (PanelSlider(S(STR_PILL_TIEMPO), &g_cfg.pillTiempo, 1, 10, "%ds", H, IC_OPAC)) g_cfgDirty = true;  // 2.0.23: segundos en completo
+        if (PanelSlider(S(STR_BTN_RUEDA_SIZE), &g_cfg.btnRuedaTam, 50, 200, "%d%%", H, IC_SIZE)) g_cfgDirty = true;
+        if (PanelSlider(S(STR_BTN_RUEDA_OPAC), &g_cfg.btnRuedaOpac, 10, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
+        {
+            bool btnVis = g_cfg.botonVisible != 0;
+            if (PanelSwitch(S(STR_BOTONVIS), &btnVis, H)) { g_cfg.botonVisible = btnVis ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.botonVisible ? "visible" : "oculto"); }
+            bool bloq = g_cfg.btnBloq != 0;
+            if (PanelSwitch(S(STR_BTN_LOCK), &bloq, H)) { g_cfg.btnBloq = bloq ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton flotante: %s", g_cfg.btnBloq ? "bloqueado" : "libre"); }
+            bool bloqR = g_cfg.btnRuedaBloq != 0;
+            if (PanelSwitch(S(STR_BTN_RUEDA_LOCK), &bloqR, H)) { g_cfg.btnRuedaBloq = bloqR ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("boton de la rueda: %s", g_cfg.btnRuedaBloq ? "bloqueado" : "libre"); }
+        }
+        // Vista previa (azul) + Restablecer (oscuro) de la pestana
+        {
+            float bw = (ImGui::GetContentRegionAvail().x - H*0.010f) * 0.5f;
+            if (PanelButtonIcon(S(STR_PREVIEW), H, bw, IC_EYE)) {
+                g_preview = true; g_open = true; g_wheelAnimStart = std::chrono::steady_clock::now(); g_selected = g_current; g_settings = false;
+                PlayClick(false);
+                Log("vista previa de la rueda");
+            }
+            ImGui::SameLine(0, H*0.010f);
+            if (PanelButtonAlt(S(STR_RESET_TAB), H, bw, false)) {
+                g_cfg.btnTam = 100; g_cfg.btnOpac = 100; g_cfg.btnRuedaTam = 100; g_cfg.btnRuedaOpac = 100; g_cfg.pillTiempo = 5;
+                g_cfg.btnBloq = 0; g_cfg.btnRuedaBloq = 0; g_cfg.botonVisible = 1;
+                g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnRuedaX = -1.0f; g_cfg.btnRuedaY = -1.0f;
+                g_cfgDirty = false; SaveCfg(); PlayClick(false);
+                Log("boton: ajustes restablecidos");
+            }
+        }
+    } else if (g_panelTab == 2) {
+        // AVISO (plantilla: icono, texto, tamano, se oculta tras, ocultar ventana)
+        {
+            bool popIco = g_cfg.popupIcono != 0;  // v1.9.73: icono en el aviso de emisora
+            if (PanelSwitch(S(STR_POPUPICONO), &popIco, H)) { g_cfg.popupIcono = popIco ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("aviso de emisora: icono %s", g_cfg.popupIcono ? "visible" : "oculto"); }
+            bool popTxt = g_cfg.popupTexto != 0;  // v1.9.73: texto en el aviso de emisora
+            if (PanelSwitch(S(STR_POPUPTEXTO), &popTxt, H)) { g_cfg.popupTexto = popTxt ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("aviso de emisora: texto %s", g_cfg.popupTexto ? "visible" : "oculto"); }
+        }
         if (PanelSlider(S(STR_POPUPTAM), &g_cfg.popupTam, 50, 200, "%d%%", H, IC_SIZE)) { g_cfgDirty = true; Log("aviso de emisora: tamano %d%%", g_cfg.popupTam); }  // v1.9.74: barra de tamano (vale con y sin AdvancedSettings)
-    }
-    // v2.23: botones en rejilla de 2 columnas con icono (como la imagen)
-    {
-        float bw = (ImGui::GetContentRegionAvail().x - H*0.010f) * 0.5f;
-        if (PanelButtonIcon(S(STR_BTN_RESET_POS), H, bw, IC_RESET)) { g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnRuedaX = -1.0f; g_cfg.btnRuedaY = -1.0f; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("posicion del boton restablecida"); }
-        ImGui::SameLine(0, H*0.010f);
-        if (PanelButtonIcon(S(STR_PREVIEW), H, bw, IC_EYE)) {
-            g_preview = true; g_open = true; g_wheelAnimStart = std::chrono::steady_clock::now(); g_selected = g_current; g_settings = false;
-            PlayClick(false);
-            Log("vista previa de la rueda");
+        {
+            bool ocNom = g_cfg.ocultarNombre != 0;
+            if (PanelSwitch(S(STR_OCULTARNOMBRE), &ocNom, H)) { g_cfg.ocultarNombre = ocNom ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("ventana de emisora: %s", g_cfg.ocultarNombre ? "oculta" : "visible"); }
         }
-    }
-    ImGui::Separator();
-    if (PanelButtonIcon(S(STR_RESET), H, 0.0f, IC_RESET)) {
-        g_cfg.fondo = 30; g_cfg.tamano = 36; g_cfg.ringR = 0; g_cfg.ringG = 210; g_cfg.ringB = 255; g_cfg.textoR = 255; g_cfg.textoG = 255; g_cfg.textoB = 255;
-        g_cfg.idioma = 0; g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnTam = 100; g_cfg.btnOpac = 100; g_cfg.btnBloq = 0;
-        g_cfg.fondoR = 0; g_cfg.fondoG = 0; g_cfg.fondoB = 0; g_cfg.panelX = -1.0f; g_cfg.panelY = -1.0f; g_cfg.panelAncho = 0.44f; g_cfg.panelAlto = -1.0f; g_cfg.iconosColor = 0; g_cfg.camaraLenta = 1; g_cfg.botonVisible = 1; g_cfg.mostrarGenero = 1; g_cfg.ocultarNombre = 0; g_cfg.popupIcono = 1; g_cfg.popupTexto = 1; g_cfg.popupTam = 100; g_cfg.fondoIcono = 0; g_cfg.fondoIconoR = 20; g_cfg.fondoIconoG = 40; g_cfg.fondoIconoB = 80; g_cfg.animacion = 1; g_cfg.blur = 0; g_cfg.bloquearJuego = 1; g_cfg.modoCambio = 0;
-        g_cfgDirty = false; SaveCfg();
-        Log("ajustes restablecidos");
+        // Vista previa (azul) + Restablecer (oscuro) de la pestana
+        {
+            float bw = (ImGui::GetContentRegionAvail().x - H*0.010f) * 0.5f;
+            if (PanelButtonIcon(S(STR_PREVIEW), H, bw, IC_EYE)) {
+                g_preview = true; g_open = true; g_wheelAnimStart = std::chrono::steady_clock::now(); g_selected = g_current; g_settings = false;
+                PlayClick(false);
+                Log("vista previa de la rueda");
+            }
+            ImGui::SameLine(0, H*0.010f);
+            if (PanelButtonAlt(S(STR_RESET_TAB), H, bw, false)) {
+                g_cfg.popupIcono = 1; g_cfg.popupTexto = 1; g_cfg.popupTam = 100; g_cfg.ocultarNombre = 0;
+                g_cfgDirty = false; SaveCfg(); PlayClick(false);
+                Log("aviso: ajustes restablecidos");
+            }
+        }
+    } else {
+        // AVANZADO (plantilla: idioma, opacidad del engranaje, animacion,
+        // bloquear juego, restablecer todo)
+        // 2.0.15: idioma como la plantilla (etiqueta arriba, caja desplegable
+        // a todo lo ancho): fondo azul oscuro bien visible, borde con el
+        // color de acento, redondeado, y la lista igual. (Daniel: en la
+        // 2.0.14 seguia viendose como la UI anterior.)
+        ImGui::Text("%s", S(STR_LANG));
+        {
+            ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.07f, 0.10f, 0.20f, 1.0f));
+            ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, ImVec4(0.10f, 0.14f, 0.28f, 1.0f));
+            ImGui::PushStyleColor(ImGuiCol_FrameBgActive, ImVec4(0.12f, 0.18f, 0.34f, 1.0f));
+            ImGui::PushStyleColor(ImGuiCol_PopupBg, ImVec4(0.07f, 0.10f, 0.20f, 1.0f));
+            ImGui::PushStyleColor(ImGuiCol_Border, PanelAccentLight(255));
+            ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.07f, 0.10f, 0.20f, 1.0f));
+            ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.10f, 0.14f, 0.28f, 1.0f));
+            ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, H*0.008f);
+            ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, H*0.0015f);
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(H*0.012f, H*0.010f));
+            ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
+            int langIdx = g_cfg.idioma;
+            if (ImGui::Combo("##idioma", &langIdx, kLangNames, L_COUNT)) {
+                g_cfg.idioma = langIdx; g_cfgDirty = false; SaveCfg();
+                Log("idioma: %s", kLangCodes[g_cfg.idioma]);
+            }
+            if (g_texGlyphChevron) {  // 2.0.22: chevron del kit (chevron-down.svg) sobre la flecha de ImGui
+                ImVec2 cMin = ImGui::GetItemRectMin(), cMax = ImGui::GetItemRectMax();
+                float ch = H * 0.016f;
+                ImVec2 cc(cMax.x - H * 0.012f - ch * 0.5f, (cMin.y + cMax.y) * 0.5f);
+                dl->AddRectFilled(ImVec2(cc.x - ch * 0.7f, cMin.y + H * 0.006f), ImVec2(cc.x + ch * 0.7f, cMax.y - H * 0.006f), IM_COL32(18, 26, 51, 255));
+                dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphChevron, ImVec2(cc.x - ch * 0.5f, cc.y - ch * 0.5f), ImVec2(cc.x + ch * 0.5f, cc.y + ch * 0.5f), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+            }
+            ImGui::PopStyleVar(3);
+            ImGui::PopStyleColor(7);
+        }
+        if (PanelSlider(S(STR_ENGRANAJE_OPAC), &g_cfg.engranajeOpac, 10, 100, "%d%%", H, IC_OPAC)) g_cfgDirty = true;
+        // 2.0.14: tamano del panel (ancho y alto, X e Y). Se edita en una
+        // copia y se aplica al SOLTAR: si el panel cambiara de tamano
+        // mientras se arrastra la barra, la barra se moveria bajo el dedo
+        // y el menu temblaria (Daniel). Ver el guardado al soltar abajo.
+        PanelSlider(S(STR_PANEL_TAM), &s_panelTamEdit, 70, 150, "%d%%", H, IC_SIZE);
+        // 2.0.14: muestra del color del panel MAS CORTA (Daniel: el recuadro
+        // estaba muy largo): mismo ancho que una muestra de Rueda (1/4),
+        // centrada; al tocarla se abre el selector RGB, objetivo 4.
+        {
+            float availW = ImGui::GetContentRegionAvail().x;
+            float gap = H * 0.012f;
+            float swW = (availW - 3.0f * gap) / 4.0f;
+            float sh = H * 0.055f;
+            ImVec2 row0 = ImGui::GetCursorScreenPos();
+            float swX = row0.x + (availW - swW) * 0.5f;
+            ImGui::SetCursorScreenPos(ImVec2(swX, row0.y));
+            bool clicked = ImGui::InvisibleButton("##swPanel", ImVec2(swW, sh));
+            dl->AddRectFilled(ImVec2(swX, row0.y), ImVec2(swX + swW, row0.y + sh), ImGui::GetColorU32(ImVec4(g_cfg.panelR / 255.0f, g_cfg.panelG / 255.0f, g_cfg.panelB / 255.0f, 1.0f)), H*0.008f);
+            if (g_pickTarget == 4) dl->AddRect(ImVec2(swX, row0.y), ImVec2(swX + swW, row0.y + sh), IM_COL32(255, 255, 255, 255), H*0.008f, 0, H*0.003f);
+            else dl->AddRect(ImVec2(swX, row0.y), ImVec2(swX + swW, row0.y + sh), IM_COL32(255, 255, 255, 90), H*0.008f, 0, H*0.0015f);
+            ImVec2 ls = ImGui::CalcTextSize(S(STR_PANELCOLOR));
+            dl->AddText(ImVec2(swX + (swW - ls.x) * 0.5f, row0.y + sh + H*0.004f), IM_COL32(200, 210, 235, 255), S(STR_PANELCOLOR));
+            if (clicked) { g_pickTarget = (g_pickTarget == 4) ? -1 : 4; PlayClick(false); }
+            float lblH = ImGui::GetTextLineHeight();
+            ImGui::SetCursorScreenPos(ImVec2(row0.x, row0.y + sh + H*0.004f + lblH + H*0.008f));
+        }
+        if (g_pickTarget == 4) PanelColorPicker(dl, io, H, titleCol);
+        {
+            bool anim = g_cfg.animacion != 0;
+            if (PanelSwitch(S(STR_ANIMACION), &anim, H)) { g_cfg.animacion = anim ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("animacion de la rueda: %s", g_cfg.animacion ? "activada" : "apagada"); }
+            bool bloqJ = g_cfg.bloquearJuego != 0;
+            if (PanelSwitch(S(STR_BLOQUEARJUEGO), &bloqJ, H)) { g_cfg.bloquearJuego = bloqJ ? 1 : 0; g_cfgDirty = false; SaveCfg(); PlayClick(false); Log("bloquear juego con la rueda abierta: %s", g_cfg.bloquearJuego ? "activado" : "apagado"); }
+        }
+        // Restablecer todo... (borde rojo, todo el ancho)
+        if (PanelButtonAlt(S(STR_RESET), H, 0.0f, true)) {
+            g_cfg.fondo = 30; g_cfg.tamano = 36; g_cfg.ringR = 0; g_cfg.ringG = 210; g_cfg.ringB = 255; g_cfg.textoR = 255; g_cfg.textoG = 255; g_cfg.textoB = 255;
+            g_cfg.idioma = 0; g_cfg.btnX = -1.0f; g_cfg.btnY = -1.0f; g_cfg.btnTam = 100; g_cfg.btnOpac = 100; g_cfg.btnBloq = 0;
+            g_cfg.fondoR = 0; g_cfg.fondoG = 0; g_cfg.fondoB = 0; g_cfg.panelX = -1.0f; g_cfg.panelY = -1.0f; g_cfg.panelAncho = 0.44f; g_cfg.panelAlto = -1.0f; g_cfg.iconosColor = 0; g_cfg.camaraLenta = 1; g_cfg.botonVisible = 1; g_cfg.mostrarGenero = 1; g_cfg.ocultarNombre = 0; g_cfg.popupIcono = 1; g_cfg.popupTexto = 1; g_cfg.popupTam = 100; g_cfg.fondoIcono = 0; g_cfg.fondoIconoR = 20; g_cfg.fondoIconoG = 40; g_cfg.fondoIconoB = 80; g_cfg.animacion = 1; g_cfg.blur = 0; g_cfg.bloquearJuego = 1; g_cfg.modoCambio = 0; g_cfg.panelTam = 100; g_cfg.panelR = 5; g_cfg.panelG = 13; g_cfg.panelB = 33; g_cfg.pillTiempo = 5; g_cfg.volUT = 100; g_cfg.btnRuedaX = -1.0f; g_cfg.btnRuedaY = -1.0f;
+            g_pickTarget = -1; g_cfgDirty = false; SaveCfg(); PlayClick(false); ReloadIcons();  // 2.0.13: igual que en Rueda (fondoIcono cambia sin recarga)
+            Log("ajustes restablecidos");
+        }
     }
     // v2.24: credito al final del contenido (abajo del todo, como el
     // "By Hunter09" del menu de ARCX) - v2.26: cambia con el idioma
@@ -5528,54 +7110,43 @@ static void DrawSettings(float W, float H) {
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (ImGui::GetContentRegionAvail().x - cw) * 0.5f);
         ImGui::TextColored(ImVec4(0.55f, 0.60f, 0.75f, 1.0f), "%s", credit);
     }
-    // v2.23: sin boton Cerrar abajo (se cierra con la X de arriba)
     // guardar al soltar (por si se arrastro el color o un deslizador y no se pulso Cerrar)
     if (g_cfgDirty && io.MouseReleased[0]) { SaveCfg(); g_cfgDirty = false; }
-    ImGui::Dummy(ImVec2(0, H*0.035f));  // v2.18: espacio para la esquina de redimensionado (el grip se dibuja en primer plano, en la esquina de la ventana)
+    // 2.0.14: aplicar el tamano del panel al soltar (sin temblor)
+    if (s_panelTamEdit != g_cfg.panelTam && io.MouseReleased[0]) { g_cfg.panelTam = s_panelTamEdit; SaveCfg(); Log("tamano del panel: %d%%", g_cfg.panelTam); }
+    ImGui::Dummy(ImVec2(0, H*0.035f));  // espacio abajo
     // borde en degradado azul alrededor de toda la ventana
     ImDrawList* fg = ImGui::GetForegroundDrawList();
     AddGradientBorder(fg, wp, ImVec2(wp.x + ws.x, wp.y + ws.y), H*0.015f, H*0.004f, PanelGradL(), PanelGradR());
-    // v2.22: cabecera fija en primer plano (titulo + subtitulo + X, como ARCX):
+    // v2.22: cabecera fija en primer plano (titulo + pestanas + X, como ARCX):
     // no se desplaza con el contenido; el contenido se desliza por debajo
-    // v2.23: fondo opaco de la cabecera (tapa el contenido que se desplaza
-    // por debajo; sin esto las funciones se veian detras del titulo)
-    fg->AddRectFilled(ImVec2(wp.x, wp.y), ImVec2(wp.x + ws.x, wp.y + headerH), IM_COL32(5, 13, 33, 255), H*0.015f, ImDrawFlags_RoundCornersTop);
-    fg->AddText(ImVec2(wp.x + pad + (titleW - ts.x) * 0.5f, titleY), ImGui::GetColorU32(titleCol), title);
-    fg->AddRectFilledMultiColor(ImVec2(wp.x + pad, gradY), ImVec2(wp.x + ws.x - pad, gradY + H*0.003f), IM_COL32(20, 110, 255, 255), IM_COL32(10, 200, 255, 255), IM_COL32(10, 200, 255, 255), IM_COL32(20, 110, 255, 255));
-    fg->AddText(ImVec2(wp.x + pad, subY), ImGui::GetColorU32(subCol), S(STR_HINT));
-    fg->AddLine(ImVec2(wp.x + pad, subY + ImGui::GetTextLineHeight() + H*0.006f), ImVec2(wp.x + ws.x - pad, subY + ImGui::GetTextLineHeight() + H*0.006f), ImGui::GetColorU32(ImVec4(0.10f, 0.45f, 1.0f, 0.5f)), H*0.0015f);
+    fg->AddRectFilled(ImVec2(wp.x, wp.y), ImVec2(wp.x + ws.x, wp.y + headerH), IM_COL32(PanelDarkI(g_cfg.panelR), PanelDarkI(g_cfg.panelG), PanelDarkI(g_cfg.panelB), 255), H*0.015f, ImDrawFlags_RoundCornersTop);  // 2.0.14: cabecera tambien oscura
+    fg->AddText(ImVec2(wp.x + pad, titleY), ImGui::GetColorU32(titleCol), title);
+    // pestanas (la activa en blanco con subrayado azul, las demas en gris)
+    {
+        const char* tabLbl[4] = { S(STR_TAB_RUEDA), S(STR_TAB_BOTON), S(STR_TAB_AVISO), S(STR_TAB_AVANZADO) };
+        float tabW = (ws.x - 2.0f * pad) / 4.0f;
+        for (int i = 0; i < 4; i++) {
+            ImVec2 t0(wp.x + pad + i * tabW, tabBarY);
+            ImVec2 tc = ImGui::CalcTextSize(tabLbl[i]);
+            ImVec2 tp(t0.x + (tabW - tc.x) * 0.5f, tabBarY + H*0.002f);
+            bool act = (g_panelTab == i);
+            fg->AddText(tp, ImGui::GetColorU32(act ? ImVec4(1, 1, 1, 1) : ImVec4(0.55f, 0.60f, 0.75f, 1.0f)), tabLbl[i]);
+            if (act) fg->AddRectFilled(ImVec2(t0.x + H*0.008f, tabBarY + tabH - H*0.004f), ImVec2(t0.x + tabW - H*0.008f, tabBarY + tabH), PanelAccent(255), H*0.002f);
+        }
+        fg->AddLine(ImVec2(wp.x + pad, tabBarY + tabH), ImVec2(wp.x + ws.x - pad, tabBarY + tabH), PanelAccent(128), H*0.0015f);
+    }
     // X de cerrar (circulo oscuro con anillo azul y X blanca, como ARCX)
     {
         bool xAct = xPressed && io.MouseDown[0];
         fg->AddCircleFilled(xc, xr, xAct ? IM_COL32(60, 60, 90, 255) : IM_COL32(22, 22, 30, 255), 32);
-        fg->AddCircle(xc, xr, IM_COL32(20, 110, 255, 255), 32, H*0.003f);
-        fg->AddLine(ImVec2(xc.x - xr * 0.34f, xc.y - xr * 0.34f), ImVec2(xc.x + xr * 0.34f, xc.y + xr * 0.34f), IM_COL32(255, 255, 255, 255), H*0.003f);
-        fg->AddLine(ImVec2(xc.x + xr * 0.34f, xc.y - xr * 0.34f), ImVec2(xc.x - xr * 0.34f, xc.y + xr * 0.34f), IM_COL32(255, 255, 255, 255), H*0.003f);
-    }
-    // v2.18: esquina de redimensionado en la esquina de la ventana (como en ARCX):
-    // se dibuja en primer plano y se arrastra a mano para que nunca se pierda
-    // al hacer scroll (el alto es ajustable y el contenido puede ser mas alto
-    // que el panel). Cambia el ancho Y el alto (la v2.17 solo cambiaba el ancho).
-    {
-        float gripS = H * 0.035f;
-        ImVec2 gp(wp.x + ws.x - gripS, wp.y + ws.y - gripS);
-        if (!panelResizing && io.MouseClicked[0] && io.MousePos.x >= gp.x && io.MousePos.x <= gp.x + gripS && io.MousePos.y >= gp.y && io.MousePos.y <= gp.y + gripS) {
-            panelResizing = true;
-            gripOff = ImVec2(wp.x + ws.x - io.MousePos.x, wp.y + ws.y - io.MousePos.y);
-        }
-        if (panelResizing) {
-            if (io.MouseDown[0]) {
-                g_cfg.panelAncho = Clampf((io.MousePos.x + gripOff.x - wp.x) / W, 0.36f, 0.70f);
-                g_cfg.panelAlto = Clampf((io.MousePos.y + gripOff.y - wp.y) / H, 0.30f, 0.95f);
-            } else {
-                panelResizing = false; SaveCfg(); Log("panel: ancho=%.2f alto=%.2f", g_cfg.panelAncho, g_cfg.panelAlto);
-            }
-        }
-        const ImU32 gc = panelResizing ? IM_COL32(10, 200, 255, 255) : IM_COL32(190, 192, 205, 200);
-        const float e = gripS * 0.82f;
-        for (int k = 0; k < 3; k++) {
-            const float o = e * (0.30f + 0.28f * (float)k);
-            fg->AddLine(ImVec2(gp.x + gripS - H*0.006f, gp.y + gripS - o), ImVec2(gp.x + gripS - o, gp.y + gripS - H*0.006f), gc, H*0.003f);
+        fg->AddCircle(xc, xr, PanelAccent(255), 32, H*0.003f);
+        if (g_texGlyphClose) {  // 2.0.22: X del kit (close.svg)
+            float xs = xr * 0.9f;
+            fg->AddImage((ImTextureID)(uintptr_t)g_texGlyphClose, ImVec2(xc.x - xs, xc.y - xs), ImVec2(xc.x + xs, xc.y + xs), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, 255));
+        } else {
+            fg->AddLine(ImVec2(xc.x - xr * 0.34f, xc.y - xr * 0.34f), ImVec2(xc.x + xr * 0.34f, xc.y + xr * 0.34f), IM_COL32(255, 255, 255, 255), H*0.003f);
+            fg->AddLine(ImVec2(xc.x + xr * 0.34f, xc.y - xr * 0.34f), ImVec2(xc.x - xr * 0.34f, xc.y + xr * 0.34f), IM_COL32(255, 255, 255, 255), H*0.003f);
         }
     }
     // v2.21: "Desliza para ver mas" (como ARCX) - si el contenido no cabe y
@@ -5585,7 +7156,7 @@ static void DrawSettings(float W, float H) {
         ImVec2 ts2 = ImGui::CalcTextSize(S(STR_DESLIZA));
         float hx = wp.x + (ws.x - ts2.x) * 0.5f;
         float hy = wp.y + ws.y - ts2.y - H*0.012f;
-        fg->AddText(ImVec2(hx, hy), IM_COL32(150, 190, 255, 220), S(STR_DESLIZA));
+        fg->AddText(ImVec2(hx, hy), PanelAccentLight(220), S(STR_DESLIZA));
     }
     ImGui::End();
     if (g_fontUI) ImGui::PopFont();
@@ -5719,6 +7290,13 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
     bool wasPaused = g_paused;
     g_paused = MenuActive() || (g_userPause && *g_userPause) || (g_codePause && *g_codePause) || fe;
     if (g_paused != wasPaused) { Log("menu de pausa: %s (byte=%d user=%d code=%d frontEnd=%d)", g_paused ? "abierto (UI oculta)" : "cerrado", MenuActive() ? 1 : 0, (g_userPause && *g_userPause) ? 1 : 0, (g_codePause && *g_codePause) ? 1 : 0, fe ? 1 : 0); if (g_menuCheck == 0) g_menuCheck = 1; }  // v2.4: el byte cambio: el offset es valido
+    // 2.0.12: al pausar se cierran rueda, panel y lista (asi no se bloquea
+    // el menu de pausa por la camara lenta); la ralentizacion se restaura
+    // sola al cerrar la rueda (g_open/g_wheelClosing a false).
+    if (g_paused && !wasPaused) {
+        if (g_settings) { g_settings = false; g_cfgDirty = false; SaveCfg(); Log("menu de pausa: panel cerrado (ajustes guardados)"); }
+        if (g_open || g_preview || g_trackList || g_wheelClosing) { g_open = false; g_preview = false; g_trackList = false; g_wheelClosing = false; g_btnDrag = false; g_wheelBtnDown = false; g_wheelTouch = false; g_trackBtn = 0; g_listBtnTap = false; g_wheelCenterTap = false; }
+    }
     // v2.7: ralentizacion estilo GTA V - la v2.6 solo escribia los valores al
     // abrir/cerrar y el juego los borraba en el siguiente frame (el log decia
     // "activada" pero no se veia nada). Ahora se escriben EN CADA FRAME
@@ -5916,7 +7494,7 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
             }
             if (!arrowTap && !g_wheelBtnDown && !g_open && !g_preview && !g_settings && !g_trackList && !g_paused && g_inVehicle && g_hasRadio && g_cfg.botonVisible) {
                 if (FloatBtnHit(g_touchX, g_touchY, (float)w, (float)h)) {
-                    g_btnDrag = true; g_btnMoved = false;
+                    g_btnDrag = true; g_btnMoved = false; g_btnDragStart = std::chrono::steady_clock::now(); g_lockShook = false;  // 2.0.21: inicio del arrastre (temblor del candado a los 400 ms)
                     g_dragSX = g_touchX; g_dragSY = g_touchY;
                     ImVec2 ip, lp, ls; float bs;
                     FloatBtnGeom((float)w, (float)h, ip, lp, ls, bs);
@@ -5981,6 +7559,16 @@ static void DrawFrame(EGLDisplay dpy, EGLSurface surf) {
             g_wheelCenterTap = false;
             mouseDown = false; }
     }
+    // 2.0.21: si el boton esta bloqueado y el dedo lleva 400 ms quieto
+    // sobre el, temblor + candado (avisa de que esta bloqueado).
+    if (g_btnDrag && g_cfg.btnBloq && !g_btnMoved && !g_lockShook) {
+        if (std::chrono::steady_clock::now() - g_btnDragStart > std::chrono::milliseconds(400)) {
+            g_lockShook = true; g_lockShakeStart = std::chrono::steady_clock::now(); g_lockShakeInit = true;
+            Log("boton flotante: bloqueado (candado)");
+        }
+    }
+    // 2.0.14: el panel se cerro por tocar fuera (Touch_hook): guardar y registrar aqui.
+    if (g_panelClosedOutside) { g_panelClosedOutside = false; g_cfgDirty = false; SaveCfg(); Log("panel cerrado (toque fuera)"); }
     // v2.1: un solo toque al boton flotante = siguiente estacion (si no llega un segundo toque en 600 ms)
     if (g_btnPending) {
         if (g_open || g_settings || g_trackList || g_paused || !g_hasRadio || !g_cfg.botonVisible) g_btnPending = false;  // rueda, panel, pausa, sin radio o boton oculto: no cambiar de estacion
