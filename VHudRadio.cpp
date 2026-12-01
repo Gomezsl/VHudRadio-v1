@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.105-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.106-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.105-beta"
+#define VHUDRADIO_VERSION "1.9.106-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -3967,7 +3967,7 @@ static void WheelBtnGeom(float W, float H, ImVec2& wp, float& ws) {
     if (g_cfg.btnRuedaX >= 0.0f && g_cfg.btnRuedaY >= 0.0f) {
         wx = g_cfg.btnRuedaX * W; wy = g_cfg.btnRuedaY * H;
     } else {
-        float gap = H * 0.012f;
+        float gap = H * 0.03f;  // 1.9.106: separacion clara de la pastilla (la 0.012 la dejaba pegada)
         wx = ip.x; wy = ip.y - ws - gap;
     }
     if (wy < 0.0f) wy = 0.0f;
@@ -4846,12 +4846,12 @@ static bool DrawButtonGL(float W, float H) {
     float logoScale = PillCompact() ? 1.0f : 1.25f;  // 2.0.22: logo grande en completo, normal en compacto (Daniel)
     float bsP = bs * pulseF * logoScale;  // logo con pulso (y escala)
     ImVec2 bpP(bp.x + (bs - bsP) * 0.5f + shakeX, bp.y + (bs - bsP) * 0.5f);
-    std::vector<GLBtnVert> vBg, vTxt, vIco, vTrk, vWheel, vGlyphNext, vGlyphMusic;  // v1.3: vTrk = nombre de la cancion (se dibuja con tijera); v1.9.54: vWheel = icono del boton de la rueda; 2.0.21: vGlyphNext/vGlyphMusic = glifos del kit (cada uno con su textura)
+    std::vector<GLBtnVert> vBg, vTxt, vIco, vTrk, vWheel, vGlyphNext, vGlyphPrev, vGlyphMusic;  // v1.3: vTrk = nombre de la cancion (se dibuja con tijera); v1.9.54: vWheel = icono del boton de la rueda; 2.0.21: vGlyphNext/vGlyphMusic = glifos del kit (cada uno con su textura); 1.9.106: vGlyphPrev = < con el glifo next espejado
     // v1.9.60 (optimizar): reservar capacidad para no realocar los vectores
     // varias veces por cuadro al ir anadiendo vertices; y la geometria del
     // boton de la rueda se calcula UNA vez aqui (antes se calculaba 2 veces
     // por cuadro: disco/icono y contorno).
-    vBg.reserve(256); vTxt.reserve(64); vIco.reserve(12); vTrk.reserve(64); vWheel.reserve(12); vGlyphNext.reserve(6); vGlyphMusic.reserve(6);
+    vBg.reserve(256); vTxt.reserve(64); vIco.reserve(12); vTrk.reserve(64); vWheel.reserve(12); vGlyphNext.reserve(6); vGlyphPrev.reserve(6); vGlyphMusic.reserve(6);
     ImVec2 wp; float ws;
     WheelBtnGeom(W, H, wp, ws);
     float trkSubY = 0;  // v1.3: Y de la linea de la cancion (para la tijera)
@@ -5018,9 +5018,14 @@ static bool DrawButtonGL(float W, float H) {
             ImVec2 an = g_lblPrevC;
             float ar = g_lblArrowR;
             float tr = ar * 0.68f;
-            vBg.push_back({an.x - tr*0.4f, an.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
-            vBg.push_back({an.x - tr*0.4f, an.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
-            vBg.push_back({an.x + tr*0.6f, an.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            if (g_texGlyphNext) {  // 1.9.106: < con el glifo next del kit espejado (el kit no trae "previous")
+                float gs = tr * 2.0f;
+                quadTo(vGlyphPrev, an.x - gs * 0.5f, an.y - gs * 0.5f, an.x + gs * 0.5f, an.y + gs * 0.5f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f);
+            } else {
+                vBg.push_back({an.x - tr*0.4f, an.y - tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+                vBg.push_back({an.x - tr*0.4f, an.y + tr, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+                vBg.push_back({an.x + tr*0.6f, an.y, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 230.0f * pillOp / 255.0f});
+            }
         }
         ImVec2 an = g_lblNextC;
         float ar = g_lblArrowR;
@@ -5117,6 +5122,7 @@ static bool DrawButtonGL(float W, float H) {
     }
     drawVerts(vIco, it ? it : g_glBtnWhite);
     if (!vGlyphNext.empty()) drawVerts(vGlyphNext, g_texGlyphNext);  // 2.0.21: glifo > del kit
+    if (!vGlyphPrev.empty()) drawVerts(vGlyphPrev, g_texGlyphNext);  // 1.9.106: < espejado del glifo next del kit
     if (!vGlyphMusic.empty()) drawVerts(vGlyphMusic, g_texGlyphMusic);  // 2.0.21: nota musical del kit
     if (!vWheel.empty()) drawVerts(vWheel, g_texWheel ? g_texWheel : (it ? it : g_glBtnWhite));  // v1.9.54: icono del boton de la rueda
     // 2.0.21: circulo blanco de 3 px alrededor del icono (kit UI), con
@@ -5659,7 +5665,12 @@ static void DrawWheel(float W, float H) {
                 float ar = g_lblArrowR;
                 dl->AddCircle(an, ar, IM_COL32(255,255,255,(int)(200.0f * pillOp)), 0, 2.0f);
                 float tr = ar * 0.68f;
-                dl->AddTriangleFilled(ImVec2(an.x - tr*0.4f, an.y - tr), ImVec2(an.x - tr*0.4f, an.y + tr), ImVec2(an.x + tr*0.6f, an.y), IM_COL32(255,255,255,(int)(230.0f * pillOp)));
+                if (g_texGlyphNext) {  // 1.9.106: < con el glifo next del kit espejado (el kit no trae "previous")
+                    float gs = tr * 2.0f;
+                    dl->AddImage((ImTextureID)(uintptr_t)g_texGlyphNext, ImVec2(an.x - gs * 0.5f, an.y - gs * 0.5f), ImVec2(an.x + gs * 0.5f, an.y + gs * 0.5f), ImVec2(1, 0), ImVec2(0, 1), IM_COL32(255, 255, 255, (int)(230.0f * pillOp)));
+                } else {
+                    dl->AddTriangleFilled(ImVec2(an.x - tr*0.4f, an.y - tr), ImVec2(an.x - tr*0.4f, an.y + tr), ImVec2(an.x + tr*0.6f, an.y), IM_COL32(255,255,255,(int)(230.0f * pillOp)));
+                }
             }
             // 2.0.21: boton circular > de la 12 (anillo blanco 2 px + triangulo).
             if (g_lblArrows && pillOp > 0.01f) {
