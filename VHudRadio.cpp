@@ -952,9 +952,9 @@
 #include "stb_image.h"
 #include "icons_embedded.h"  // v2.29: PNGs incrustados en el .so (base64)
 
-MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.107-beta, Hunter09)
+MYMODCFG(net.hunter09.vhudradio, VHud Radio Wheel, 1.9.108-beta, Hunter09)
 NEEDGAME(com.rockstargames.gtasa)
-#define VHUDRADIO_VERSION "1.9.107-beta"
+#define VHUDRADIO_VERSION "1.9.108-beta"
 
 // ---- log: VHudRadioLog.txt junto al .ini (en VHudRadio/) ----
 static std::string g_logPath;
@@ -2045,7 +2045,7 @@ static GLuint g_texGlyphEqualizer = 0;  // 2.0.22: glifo ecualizador (fila actua
 static GLuint g_texGlyphSearch = 0;     // 2.0.22: glifo lupa (buscador de la lista)
 static GLuint g_texGlyphPreview = 0;    // 2.0.22: glifo vista previa (boton del panel)
 static GLuint g_texGlyphRestore = 0;    // 2.0.22: glifo restablecer (boton del panel)
-static GLuint g_texGlyphGearKit = 0;    // 2.0.22: glifo engranaje del kit (rueda; reemplaza el PNG de Daniel)
+static GLuint g_texGlyphGearKit = 0;    // 2.0.22: glifo engranaje del kit (rueda; 1.9.108: solo respaldo del PNG de Daniel)
 static GLuint g_texGlyphChevron = 0;    // 2.0.22: glifo chevron abajo (combo de idioma)
 static GLuint g_texGlyphLiveDot = 0;    // 2.0.23: glifo punto EN VIVO (rueda)
 static GLuint g_texGlyphNoStation = 0;  // 2.0.23: glifo sin emisora (rueda, estacion 13)
@@ -6056,7 +6056,7 @@ static void DrawWheel(float W, float H) {
     if (g_open && !g_preview && !g_cfg.botonVisible) {
         float gx, gy, gr; GearGeom(W, H, gx, gy, gr);
         ImVec2 gc(gx, gy);
-        GLuint gearTex = g_texGlyphGearKit ? g_texGlyphGearKit : g_texGear;  // 2.0.22: engranaje del kit (gear.svg); el PNG de Daniel queda de respaldo
+        GLuint gearTex = g_texGear ? g_texGear : g_texGlyphGearKit;  // 1.9.108: PNG de Daniel (1.9.102) otra vez primario; el glifo del kit solo es respaldo
         if (gearTex) {
             float hr = gr * 1.25f;
             dl->AddImage((ImTextureID)(uintptr_t)gearTex, ImVec2(gc.x - hr, gc.y - hr), ImVec2(gc.x + hr, gc.y + hr), ImVec2(0, 0), ImVec2(1, 1), IM_COL32(255, 255, 255, (int)(255 * anim * g_cfg.engranajeOpac / 100)));  // v2.0.8: opacidad del engranaje (engranajeOpac, 10..100%)
@@ -6452,7 +6452,92 @@ static void SplitArtistTitle(const char* name, char* artist, size_t aCap, char* 
 // fondo azul y pastilla amarilla PLAYING como en GTA V, filas mas altas).
 // v1.6: cada cancion tiene DIVISION (linea separadora), titulo + artista
 // debajo (como en la imagen), y todo traducido segun el idioma.
+// 1.9.108: teclado en pantalla propio para el buscador de la lista. El mod
+// ImGuiKeyboard no inyecta texto en el InputText de VHudRadio (trae su
+// propio contexto ImGui 1.92.6, distinto del 1.89.7 del mod), asi que el
+// teclado escribe directamente en el buffer de busqueda; el filtro de la
+// lista se actualiza en vivo en el mismo cuadro.
+static void KbAppend(char* buf, size_t bufSize, const char* s, bool& changed) {
+    size_t cur = strlen(buf), add = strlen(s);
+    if (cur + add >= bufSize) return;
+    memcpy(buf + cur, s, add + 1);
+    changed = true;
+}
+static void KbBackspace(char* buf, bool& changed) {
+    size_t n = strlen(buf);
+    if (!n) return;
+    size_t cut = n - 1;
+    while (cut > 0 && ((unsigned char)buf[cut] & 0xC0) == 0x80) cut--;  // inicio del ultimo caracter UTF-8 (p. ej. la Ñ)
+    buf[cut] = '\0';
+    changed = true;
+}
+// Dibuja el teclado (5 filas en inglés, 6 en español: acentos, numeros,
+// QWERTY x3, acciones). Dos layouts: Español México (por defecto, con Ñ y
+// vocales acentuadas) e Inglés (QWERTY estándar, con apóstrofe). La tecla
+// EN/ES cambia de layout sin borrar el texto ya escrito. Devuelve true si
+// el usuario pulso CERRAR.
+static bool DrawSearchKeyboard(float H, char* buf, size_t bufSize, bool& changed) {
+    static bool s_kbES = true;  // 1.9.108: layout actual (true = Español México, por defecto)
+    bool closeReq = false;
+    float kh = H * 0.045f;
+    if (kh < 44.0f) kh = 44.0f;  // area tactil minima
+    float avail = ImGui::GetContentRegionAvail().x;
+    float sp = ImGui::GetStyle().ItemSpacing.x;
+    float unit = (avail - 9.0f * sp) / 10.0f;  // 10 teclas por fila
+    ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.16f, 0.20f, 0.38f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.20f, 0.28f, 0.52f, 1.0f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.10f, 0.45f, 1.0f, 1.0f));
+    auto Key = [&](const char* label, float w, const char* ins) {
+        if (ImGui::Button(label, ImVec2(w, kh)) && ins) KbAppend(buf, bufSize, ins, changed);
+    };
+    if (s_kbES) {   // fila de acentos (solo Español México)
+        const char* keys[] = { "á", "é", "í", "ó", "ú", "¿", "¡", "'", "-", "." };
+        for (int i = 0; i < 10; i++) { if (i) ImGui::SameLine(0.0f, sp); Key(keys[i], unit, keys[i]); }
+    }
+    {   // fila de numeros
+        const char* keys[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" };
+        for (int i = 0; i < 10; i++) { if (i) ImGui::SameLine(0.0f, sp); Key(keys[i], unit, keys[i]); }
+    }
+    {   // fila QWERTY
+        const char* keys[] = { "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P" };
+        const char* ins[] = { "q", "w", "e", "r", "t", "y", "u", "i", "o", "p" };
+        for (int i = 0; i < 10; i++) { if (i) ImGui::SameLine(0.0f, sp); Key(keys[i], unit, ins[i]); }
+    }
+    {   // fila ASDF (ES: Ñ; EN: apóstrofe para títulos en inglés)
+        const char* keys[] = { "A", "S", "D", "F", "G", "H", "J", "K", "L", s_kbES ? "Ñ" : "'" };
+        const char* ins[] = { "a", "s", "d", "f", "g", "h", "j", "k", "l", s_kbES ? "Ñ" : "'" };
+        for (int i = 0; i < 10; i++) { if (i) ImGui::SameLine(0.0f, sp); Key(keys[i], unit, ins[i]); }
+    }
+    {   // fila ZXCV + cambio de layout + borrar (ancho de 2 teclas)
+        const char* keys[] = { "Z", "X", "C", "V", "B", "N", "M" };
+        const char* ins[] = { "z", "x", "c", "v", "b", "n", "m" };
+        for (int i = 0; i < 7; i++) { if (i) ImGui::SameLine(0.0f, sp); Key(keys[i], unit, ins[i]); }
+        ImGui::SameLine(0.0f, sp);
+        // Tecla de layout: muestra el idioma al que se cambia (ámbar, distinta
+        // de las letras); no borra el texto ya escrito.
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.85f, 0.55f, 0.10f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.95f, 0.65f, 0.15f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.70f, 0.45f, 0.05f, 1.0f));
+        if (ImGui::Button(s_kbES ? "EN" : "ES", ImVec2(unit, kh))) { s_kbES = !s_kbES; Log("buscador: teclado %s", s_kbES ? "español" : "inglés"); }
+        ImGui::PopStyleColor(3);
+        ImGui::SameLine(0.0f, sp);
+        if (ImGui::Button("BORRAR", ImVec2(2.0f * unit + sp, kh))) KbBackspace(buf, changed);
+    }
+    if (ImGui::Button("LIMPIAR", ImVec2(2.0f * unit + sp, kh))) { buf[0] = '\0'; changed = true; }
+    ImGui::SameLine(0.0f, sp);
+    if (ImGui::Button("ESPACIO", ImVec2(6.0f * unit + 5.0f * sp, kh))) KbAppend(buf, bufSize, " ", changed);
+    ImGui::SameLine(0.0f, sp);
+    if (ImGui::Button("CERRAR", ImVec2(2.0f * unit + sp, kh))) closeReq = true;
+    ImGui::PopStyleColor(3);
+    return closeReq;
+}
+
 static void DrawTrackList(float W, float H) {
+    // 1.9.108: teclado propio del buscador (se cierra solo al abrir la lista)
+    static bool s_kbOpen = false;
+    static bool s_kbChanged = false;
+    static std::chrono::steady_clock::time_point s_kbListOpenedAt{};
+    if (g_listOpenedAt != s_kbListOpenedAt) { s_kbListOpenedAt = g_listOpenedAt; s_kbOpen = false; }
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, H * 0.012f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(H * 0.016f, H * 0.014f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
@@ -6464,7 +6549,7 @@ static void DrawTrackList(float W, float H) {
     ImGui::PushStyleColor(ImGuiCol_HeaderActive, ImVec4(0.10f, 0.45f, 1.0f, 0.85f));
     ImGui::PushStyleColor(ImGuiCol_Separator, ImVec4(0.10f, 0.45f, 1.0f, 0.4f));
     if (g_fontUI) ImGui::PushFont(g_fontUI);
-    float pw = W * 0.46f, ph = H * 0.72f;
+    float pw = W * 0.46f, ph = s_kbOpen ? H * 0.86f : H * 0.72f;  // 1.9.108: mas alta con el teclado, para que la lista siga mostrando canciones
     ImGui::SetNextWindowSize(ImVec2(pw, ph), ImGuiCond_Always);
     ImGui::SetNextWindowPos(ImVec2((W - pw) * 0.5f, (H - ph) * 0.5f), ImGuiCond_Always);
     bool opened = ImGui::Begin("##vhudtracklist", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
@@ -6514,14 +6599,22 @@ static void DrawTrackList(float W, float H) {
     ImGui::PushStyleColor(ImGuiCol_FrameBgActive, ImVec4(0.10f, 0.14f, 0.30f, 1.0f));
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, H * 0.008f);
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(H * 0.030f, H * 0.010f));
-    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
+    float kbBtnW = H * 0.075f;  // 1.9.108: boton ABC (abre/cierra el teclado propio)
+    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - kbBtnW - ImGui::GetStyle().ItemSpacing.x);
     ImGui::InputTextWithHint("##buscar", S(STR_TL_SEARCH), s_search, sizeof s_search);
+    bool searchActive = ImGui::IsItemActive();  // 1.9.107: foco del buscador (diagnostico del teclado en pantalla; se registra abajo, con los resultados)
+    ImVec2 searchMin = ImGui::GetItemRectMin();
+    ImVec2 searchSz = ImGui::GetItemRectSize();
+    ImGui::SameLine();
+    bool kbWasOpen = s_kbOpen;  // 1.9.108: se captura antes del boton (el boton invierte s_kbOpen y el Pop debe usar el valor previo)
+    if (kbWasOpen) ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.10f, 0.45f, 1.0f, 1.0f));
+    if (ImGui::Button("ABC", ImVec2(kbBtnW, searchSz.y))) { s_kbOpen = !s_kbOpen; Log("buscador: teclado %s", s_kbOpen ? "abierto" : "cerrado"); }
+    if (kbWasOpen) ImGui::PopStyleColor();
     ImGui::PopStyleVar(2);
     ImGui::PopStyleColor(3);
-    bool searchActive = ImGui::IsItemActive();  // 1.9.107: foco del buscador (diagnostico del teclado en pantalla; se registra abajo, con los resultados)
     {
-        ImVec2 bMin = ImGui::GetItemRectMin();
-        ImVec2 bSz = ImGui::GetItemRectSize();
+        ImVec2 bMin = searchMin;
+        ImVec2 bSz = searchSz;
         float cx = bMin.x + H * 0.014f, cy = bMin.y + bSz.y * 0.5f;
         float r = H * 0.007f;
         if (g_texGlyphSearch) {  // 2.0.22: lupa del kit (search.svg)
@@ -6532,6 +6625,14 @@ static void DrawTrackList(float W, float H) {
         }
     }
     ImGui::Separator();
+    // 1.9.108: teclado en pantalla propio (el mod ImGuiKeyboard no inyecta
+    // texto en este InputText); escribe directo en s_search y el filtro de
+    // abajo se actualiza en el mismo cuadro. Se abre solo al tocar el campo
+    // y se cierra con CERRAR, con el boton ABC o al saltar a una cancion.
+    if (s_kbOpen) {
+        if (DrawSearchKeyboard(H, s_search, sizeof s_search, s_kbChanged)) { s_kbOpen = false; Log("buscador: teclado cerrado"); }
+        ImGui::Separator();
+    }
     std::string q = s_search;
     for (char& ch : q) if (ch >= 'A' && ch <= 'Z') ch = (char)(ch + 32);
     std::vector<int> vis;
@@ -6552,11 +6653,12 @@ static void DrawTrackList(float W, float H) {
     {
         static bool searchWasActive = false;
         static std::string searchLast = "";
-        if (searchActive && !searchWasActive) Log("buscador: foco (teclado en pantalla deberia aparecer)");
+        if (searchActive && !searchWasActive) { Log("buscador: foco (teclado en pantalla deberia aparecer)"); s_kbOpen = true; }  // 1.9.108: al tocar el campo se abre el teclado propio
         if (!searchActive && searchWasActive) Log("buscador: sin foco");
         searchWasActive = searchActive;
         if (searchActive && searchLast != s_search) { searchLast = s_search; Log("buscador: texto=\"%s\" (%d resultados)", s_search, (int)vis.size()); }
         if (!searchActive) searchLast = "";
+        if (s_kbChanged) { s_kbChanged = false; Log("buscador: texto=\"%s\" (%d resultados)", s_search, (int)vis.size()); }  // 1.9.108: texto escrito con el teclado propio
     }
     // --- Lista (scroll tactil + inercia, como antes) ---
     float footH = ImGui::GetTextLineHeight() + ImGui::GetStyle().ItemSpacing.y;
@@ -6670,6 +6772,7 @@ static void DrawTrackList(float W, float H) {
         // v1: tocar una pista la pone a sonar (la lista de JPatch es solo
         // informativa; la de v1 salta a la cancion tocada).
         if (clicked && !listScrolled && std::chrono::steady_clock::now() - g_listOpenedAt > std::chrono::milliseconds(300)) {
+            s_kbOpen = false;  // 1.9.108: al elegir cancion se cierra el teclado
             if (UT_JumpToTrack(i)) Log("lista de canciones: saltar a %s", UT_TrackNameFor(i));
         }
     }
